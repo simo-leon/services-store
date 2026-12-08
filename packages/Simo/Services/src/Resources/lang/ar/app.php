@@ -100,6 +100,7 @@ return [
     'shop' => [
         'nav' => [
             'services' => 'الخدمات',
+            'catalogues' => 'الكتالوجات',
             'how-it-works' => 'كيف نعمل',
             'realisations' => 'أعمالنا',
             'reviews' => 'آراء الزبائن',
@@ -483,6 +484,7 @@ return [
             'title' => 'كتالوجات الخدمات',
             'subtitle' => 'حمّل كتالوج كل خدمة بصيغة PDF على هاتفك: كل الخدمات والأثمنة، مع التركيب والتوصيل. احتفظ به واقرأه بدون إنترنت.',
             'download' => 'تحميل PDF',
+            'download-pillar' => 'تحميل كتالوج :name',
             'services-count' => ':count خدمات',
             'services-title' => 'الخدمات والأثمنة',
             'cover-title' => 'كتالوج :name',

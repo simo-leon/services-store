@@ -94,6 +94,32 @@
             </div>
         </div>
 
+        <section class="mt-10 md:mt-14" id="catalogues">
+            <div class="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+                        @lang('simo-services::app.shop.hub.catalogues-title')
+                    </h2>
+
+                    <p class="mt-2 max-w-2xl text-sm text-gray-600 dark:text-gray-300">
+                        @lang('simo-services::app.shop.hub.catalogues-subtitle')
+                    </p>
+                </div>
+
+                <a href="{{ route('simo.catalogues.index') }}" class="text-sm font-medium text-gray-900 underline dark:text-white">
+                    @lang('simo-services::app.shop.hub.catalogues-cta')
+                </a>
+            </div>
+
+            <div class="mt-6 flex gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:overflow-visible">
+                @foreach ($catalogues as $catalogue)
+                    <div class="w-64 shrink-0 md:w-auto">
+                        @include('simo-services::shop.partials.catalogue-card', ['catalogue' => $catalogue])
+                    </div>
+                @endforeach
+            </div>
+        </section>
+
         <section class="mt-10 overflow-hidden rounded-2xl border border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/40 md:mt-14">
             <div class="grid md:grid-cols-2">
                 <img src="{{ asset('vendor/simo-services/images/design.jpg') }}" alt="@lang('simo-services::app.shop.hub.design')" class="h-56 w-full object-cover md:h-full" />
@@ -203,26 +229,6 @@
                 </section>
             @endforeach
         @endif
-
-        <section class="mt-12 overflow-hidden rounded-2xl border border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/40 md:mt-16">
-            <div class="grid items-center gap-6 p-6 md:grid-cols-2 md:p-8">
-                <div>
-                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
-                        @lang('simo-services::app.shop.hub.catalogues-title')
-                    </h2>
-
-                    <p class="mt-3 text-base text-gray-600 dark:text-gray-300">
-                        @lang('simo-services::app.shop.hub.catalogues-subtitle')
-                    </p>
-
-                    <a href="{{ route('simo.catalogues.index') }}" class="mt-5 inline-block rounded-md bg-amber-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-amber-600">
-                        @lang('simo-services::app.shop.hub.catalogues-cta')
-                    </a>
-                </div>
-
-                <img src="{{ asset('vendor/simo-services/images/salon.jpg') }}" alt="@lang('simo-services::app.shop.hub.catalogues-title')" class="w-full rounded-xl object-cover" />
-            </div>
-        </section>
 
         @include('simo-services::shop.partials.inquiry-form')
 

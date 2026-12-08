@@ -5,6 +5,7 @@ namespace Simo\Services\Http\Controllers\Shop;
 use Simo\Services\Models\Service;
 use Simo\Services\Repositories\CityPageRepository;
 use Simo\Services\Repositories\ServiceRepository;
+use Simo\Services\Support\CatalogueList;
 use Webkul\Category\Repositories\CategoryRepository;
 use Webkul\Product\Repositories\ProductRepository;
 use Webkul\Shop\Http\Controllers\Controller;
@@ -15,7 +16,8 @@ class ServiceController extends Controller
         protected ServiceRepository $serviceRepository,
         protected CityPageRepository $cityPageRepository,
         protected ProductRepository $productRepository,
-        protected CategoryRepository $categoryRepository
+        protected CategoryRepository $categoryRepository,
+        protected CatalogueList $catalogueList
     ) {}
 
     public function index()
@@ -26,6 +28,7 @@ class ServiceController extends Controller
             ]),
             'shopCategories' => $this->getShopCategories(),
             'cities' => $this->cityPageRepository->getAllActiveOrdered(),
+            'catalogues' => $this->catalogueList->all(),
         ]);
     }
 

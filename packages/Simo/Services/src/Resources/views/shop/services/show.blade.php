@@ -166,6 +166,10 @@
                         @include('simo-services::shop.partials.whatsapp-button')
                     </div>
 
+                    <a href="{{ asset('vendor/simo-services/catalogues/catalogue-'.$service->category.'.pdf') }}" download target="_blank" rel="noopener" class="mt-3 block rounded-md bg-amber-500 px-4 py-3 text-center text-sm font-semibold text-white hover:bg-amber-600">
+                        @lang('simo-services::app.shop.catalogues.download-pillar', ['name' => trans('simo-services::app.shop.categories.'.$service->category)])
+                    </a>
+
                     <p class="mt-4 text-xs text-gray-500 dark:text-gray-400">
                         @lang('simo-services::app.shop.common.no-payment')
                     </p>
