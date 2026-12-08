@@ -3,7 +3,7 @@
 @foreach ($urls as $url)
     <url>
         <loc>{{ $url['loc'] }}</loc>
-@foreach ($url['alternates'] as $locale => $alternate)
+@foreach ($url['alternates'] ?? [] as $locale => $alternate)
         <xhtml:link rel="alternate" hreflang="{{ $locale }}" href="{{ $alternate }}" />
 @endforeach
     </url>

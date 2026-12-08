@@ -29,7 +29,7 @@
             </div>
         @endif
 
-        <form method="POST" action="{{ route('simo.reservations.store') }}" class="mt-8 space-y-6 rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+        <form method="POST" action="{{ route('simo.reservations.store') }}" enctype="multipart/form-data" class="mt-8 space-y-6 rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
             @csrf
 
             <div>
@@ -99,6 +99,16 @@
                     @lang('simo-services::app.shop.reservations.form.notes')
                 </label>
                 <textarea name="notes" id="notes" rows="3" maxlength="1000" placeholder="@lang('simo-services::app.shop.reservations.form.notes-placeholder')" class="mt-1 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white">{{ old('notes') }}</textarea>
+            </div>
+
+            <div>
+                <label for="design_files" class="block text-sm font-medium text-gray-900 dark:text-white">
+                    @lang('simo-services::app.shop.reservations.form.design-files')
+                </label>
+                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                    @lang('simo-services::app.shop.reservations.form.design-files-hint')
+                </p>
+                <input type="file" name="design_files[]" id="design_files" multiple accept=".jpg,.jpeg,.png,.webp,.pdf" class="mt-2 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 file:me-3 file:rounded-md file:border-0 file:bg-gray-900 file:px-3 file:py-2 file:text-sm file:font-medium file:text-white dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:file:bg-white dark:file:text-gray-900" />
             </div>
 
             <button type="submit" class="w-full rounded-md bg-amber-500 px-4 py-3 text-sm font-semibold text-white hover:bg-amber-600">

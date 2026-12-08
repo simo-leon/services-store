@@ -28,6 +28,8 @@ class ReservationRequest extends FormRequest
             'customer_name' => ['required', 'string', 'max:100'],
             'phone' => ['required', 'regex:/^(\+212|0)(6|7)\d{8}$/'],
             'notes' => ['nullable', 'string', 'max:1000'],
+            'design_files' => ['nullable', 'array', 'max:5'],
+            'design_files.*' => ['file', 'mimes:jpg,jpeg,png,webp,pdf', 'max:5120'],
         ];
     }
 

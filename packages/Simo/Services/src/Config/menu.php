@@ -14,10 +14,16 @@ return [
         'sort' => 1,
         'icon' => '',
     ], [
+        'key' => 'services.inquiries',
+        'name' => 'simo-services::app.admin.menu.inquiries',
+        'route' => 'admin.simo.services.inquiries.index',
+        'sort' => 2,
+        'icon' => '',
+    ], [
         'key' => 'services.catalogue',
         'name' => 'simo-services::app.admin.menu.catalogue',
         'route' => 'admin.simo.services.services.index',
-        'sort' => 2,
+        'sort' => 3,
         'icon' => '',
     ],
 ];

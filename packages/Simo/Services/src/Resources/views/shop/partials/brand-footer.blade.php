@@ -1,0 +1,29 @@
+<div class="bg-darlux-navy text-white">
+    <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 md:flex-row md:items-center md:justify-between">
+        <div class="flex items-center gap-4">
+            <img src="{{ asset('vendor/simo-services/images/logo-mark.png') }}" alt="DarLux" class="h-12 w-12 rounded-lg bg-white p-1" />
+
+            <div>
+                <p class="text-lg font-bold">DarLux</p>
+                <p class="text-sm text-gray-300">@lang('simo-services::app.shop.brand.tagline')</p>
+                <p class="mt-1 text-xs text-gray-400">@lang('simo-services::app.shop.brand.quality-title') — @lang('simo-services::app.shop.brand.quality-text')</p>
+            </div>
+        </div>
+
+        <div class="text-sm">
+            <p>
+                <span class="text-gray-400">@lang('simo-services::app.shop.common.address-label'):</span>
+                @lang('simo-services::app.shop.common.address')
+            </p>
+
+            <p class="mt-1">
+                <span class="text-gray-400">@lang('simo-services::app.shop.common.phone-label'):</span>
+                <a href="tel:+212664880065" class="font-semibold underline">@lang('simo-services::app.shop.common.phone')</a>
+            </p>
+
+            <p class="mt-2">
+                @include('simo-services::shop.partials.whatsapp-button')
+            </p>
+        </div>
+    </div>
+</div>

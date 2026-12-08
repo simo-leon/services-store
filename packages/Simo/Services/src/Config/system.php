@@ -18,7 +18,7 @@ return [
                 'title' => 'simo-services::app.configuration.services.business.business-name',
                 'info' => 'simo-services::app.configuration.services.business.business-name-info',
                 'type' => 'text',
-                'default' => '[Nom de l\u2019entreprise]',
+                'default' => '[Nom de l’entreprise]',
                 'channel_based' => true,
             ], [
                 'name' => 'whatsapp_number',

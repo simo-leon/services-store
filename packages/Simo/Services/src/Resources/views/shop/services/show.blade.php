@@ -1,10 +1,48 @@
 @push('meta')
     <meta name="title" content="@lang('simo-services::app.shop.seo.service.title', ['name' => $service->nameFor(), 'price' => $service->price_from])" />
     <meta name="description" content="@lang('simo-services::app.shop.seo.service.description', ['name' => $service->nameFor(), 'description' => $service->descriptionFor()])" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DarLux" />
+    <meta property="og:title" content="@lang('simo-services::app.shop.seo.service.title', ['name' => $service->nameFor(), 'price' => $service->price_from])" />
+    <meta property="og:description" content="@lang('simo-services::app.shop.seo.service.description', ['name' => $service->nameFor(), 'description' => $service->descriptionFor()])" />
+    <meta property="og:image" content="{{ $service->imageUrl() }}" />
     <link rel="alternate" hreflang="fr" href="{{ route('simo.services.show', ['slug' => $service->slug]) }}?locale=fr" />
     <link rel="alternate" hreflang="ar" href="{{ route('simo.services.show', ['slug' => $service->slug]) }}?locale=ar" />
     <link rel="alternate" hreflang="en" href="{{ route('simo.services.show', ['slug' => $service->slug]) }}?locale=en" />
 @endPush
+
+@php
+    $serviceSchema = [
+        '@type' => 'Service',
+        'name' => $service->nameFor(),
+        'description' => $service->descriptionFor(),
+        'areaServed' => $cities->map(fn ($city) => $city->nameFor())->all(),
+        'provider' => [
+            '@type' => 'LocalBusiness',
+            'name' => 'DarLux',
+            'telephone' => '+212664880065',
+            'address' => [
+                '@type' => 'PostalAddress',
+                'streetAddress' => trans('simo-services::app.shop.common.address'),
+                'addressLocality' => 'Casablanca',
+                'addressCountry' => 'MA',
+            ],
+        ],
+    ];
+
+    if ($service->price_from) {
+        $serviceSchema['offers'] = [
+            '@type' => 'Offer',
+            'price' => $service->price_from,
+            'priceCurrency' => 'MAD',
+            'priceSpecification' => [
+                '@type' => 'PriceSpecification',
+                'price' => $service->price_from,
+                'priceCurrency' => 'MAD',
+            ],
+        ];
+    }
+@endphp
 
 <x-shop::layouts :has-feature="false">
     <x-slot:title>
@@ -15,22 +53,7 @@
         {!! json_encode([
             '@context' => 'https://schema.org',
             '@graph' => [
-                [
-                    '@type' => 'Service',
-                    'name' => $service->nameFor('fr'),
-                    'description' => $service->descriptionFor('fr'),
-                    'areaServed' => $cities->map(fn ($city) => $city->nameFor('fr'))->all(),
-                    'offers' => [
-                        '@type' => 'Offer',
-                        'price' => $service->price_from,
-                        'priceCurrency' => 'MAD',
-                        'priceSpecification' => [
-                            '@type' => 'PriceSpecification',
-                            'price' => $service->price_from,
-                            'priceCurrency' => 'MAD',
-                        ],
-                    ],
-                ],
+                $serviceSchema,
                 [
                     '@type' => 'FAQPage',
                     'mainEntity' => [
@@ -44,7 +67,7 @@
                     'itemListElement' => [
                         ['@type' => 'ListItem', 'position' => 1, 'name' => trans('simo-services::app.shop.nav.services'), 'item' => route('simo.services.index')],
                         ['@type' => 'ListItem', 'position' => 2, 'name' => trans('simo-services::app.shop.categories.'.$service->category), 'item' => route('simo.services.pillar.'.$service->category)],
-                        ['@type' => 'ListItem', 'position' => 3, 'name' => $service->nameFor('fr'), 'item' => url()->current()],
+                        ['@type' => 'ListItem', 'position' => 3, 'name' => $service->nameFor(), 'item' => url()->current()],
                     ],
                 ],
             ],
@@ -149,6 +172,8 @@
                 </div>
             </div>
         </div>
+
+        @include('simo-services::shop.partials.inquiry-form')
 
         @if ($related->count())
             <section class="mt-12">

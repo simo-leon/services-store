@@ -6,11 +6,13 @@ return [
             'services' => 'Services',
             'reservations' => 'Réservations',
             'catalogue' => 'Catalogue des services',
+            'inquiries' => 'Consultations gratuites',
         ],
         'menu' => [
             'services' => 'Services',
             'reservations' => 'Réservations',
             'catalogue' => 'Catalogue des services',
+            'inquiries' => 'Consultations gratuites',
         ],
         'reservations' => [
             'title' => 'Réservations',
@@ -37,6 +39,7 @@ return [
                 'done' => 'Terminée',
                 'cancelled' => 'Annulée',
             ],
+            'files' => 'Fichiers du design',
         ],
         'services' => [
             'title' => 'Catalogue des services',
@@ -50,18 +53,35 @@ return [
                 'active' => 'Actif',
             ],
         ],
+        'inquiries' => [
+            'title' => 'Consultations gratuites',
+            'empty' => 'Aucune consultation pour le moment.',
+            'updated' => 'Consultation mise à jour.',
+            'mark-answered' => 'Marquer comme répondue',
+            'table' => [
+                'name' => 'Nom',
+                'phone' => 'Téléphone',
+                'question' => 'Question',
+                'status' => 'Statut',
+                'created' => 'Créée le',
+            ],
+            'status' => [
+                'new' => 'Nouvelle',
+                'answered' => 'Répondue',
+            ],
+        ],
     ],
     'configuration' => [
         'services' => [
             'title' => 'Entreprise de services',
-            'info' => 'Coordonnées de l\u2019entreprise et réglages Meta du site de services.',
+            'info' => 'Coordonnées de l’entreprise et réglages Meta du site de services.',
             'business' => [
                 'title' => 'Entreprise',
-                'title-info' => 'Nom de l\u2019entreprise, numéro WhatsApp, téléphone et adresse.',
-                'business-name' => 'Nom de l\u2019entreprise',
-                'business-name-info' => 'Affiché dans l\u2019en-tête et le pied de page du site.',
+                'title-info' => 'Nom de l’entreprise, numéro WhatsApp, téléphone et adresse.',
+                'business-name' => 'Nom de l’entreprise',
+                'business-name-info' => 'Affiché dans l’en-tête et le pied de page du site.',
                 'whatsapp-number' => 'Numéro WhatsApp',
-                'whatsapp-number-info' => 'Avec l\u2019indicatif, ex. 2126XXXXXXXX. Le bouton WhatsApp est masqué si vide.',
+                'whatsapp-number-info' => 'Avec l’indicatif, ex. 2126XXXXXXXX. Le bouton WhatsApp est masqué si vide.',
                 'phone' => 'Téléphone',
                 'phone-info' => 'Numéro de téléphone affiché sur le site.',
                 'address' => 'Adresse',
@@ -69,7 +89,7 @@ return [
             ],
             'meta' => [
                 'title' => 'Meta (Facebook)',
-                'title-info' => 'Pixel Meta et vérification de domaine. Laisser vide jusqu\u2019à la mise en place des publicités.',
+                'title-info' => 'Pixel Meta et vérification de domaine. Laisser vide jusqu’à la mise en place des publicités.',
                 'pixel-id' => 'ID du Pixel Meta',
                 'pixel-id-info' => 'Quand il est rempli, le Pixel se charge sur toutes les pages. Laisser vide pour le moment.',
                 'domain-verification' => 'Code de vérification du domaine',
@@ -83,12 +103,12 @@ return [
             'how-it-works' => 'Comment ça marche',
             'realisations' => 'Nos réalisations',
             'reviews' => 'Avis',
-            'zones' => 'Zones d\u2019intervention',
+            'zones' => 'Zones d’intervention',
             'reservation' => 'Réserver',
             'home' => 'Accueil',
         ],
         'hub' => [
-            'title' => 'Électricité, menuiserie MDF, climatisation et design de maison à Casablanca',
+            'title' => 'DarLux | Électricité, menuiserie MDF, climatisation et design de maisons à Casablanca',
             'subtitle' => 'Une seule entreprise, une seule équipe. Réservez une visite, recevez un devis écrit sous 24 h, payez à la livraison — aucun paiement en ligne.',
             'electricite' => 'Électricité',
             'electricite-desc' => 'Réparations, nouveaux points, spots LED, tableaux et sécurité.',
@@ -128,6 +148,12 @@ return [
             'how-title' => 'Comment ça marche',
             'cta' => 'Réserver une visite',
             'cities-title' => 'Où nous intervenons',
+            'catalogues-title' => 'Catalogues PDF à télécharger',
+            'catalogues-subtitle' => 'Téléchargez le catalogue de chaque service sur votre téléphone : services et prix, à garder sans internet.',
+            'catalogues-cta' => 'Voir les catalogues',
+            'inquiry-title' => 'Consultation gratuite — demandez avant de décider',
+            'inquiry-subtitle' => 'Une question sur un service ou un prix ? Envoyez-la gratuitement, sans engagement. Nous répondons par WhatsApp ou par téléphone.',
+            'inquiry-whatsapp' => 'Ou demandez directement par WhatsApp',
         ],
         'categories' => [
             'electricite' => 'Électricité',
@@ -207,6 +233,8 @@ return [
                 'notes' => 'Décrivez votre besoin (facultatif)',
                 'notes-placeholder' => 'Exemple : je veux un meuble TV de 2,5 m, avec LED cachée, à Maârif.',
                 'submit' => 'Confirmer ma réservation',
+                'design-files' => 'Envoyez votre design (facultatif)',
+                'design-files-hint' => 'Photo de votre salon, croquis ou plan PDF — jusqu’à 5 fichiers, 5 Mo chacun. Nous le revoyons avec vous avant de commencer.',
             ],
             'created' => 'Votre réservation est enregistrée. Nous vous appellerons pour confirmer la visite.',
             'phone-invalid' => 'Entrez un numéro marocain valide, ex. 06XXXXXXXX ou +2126XXXXXXXX.',
@@ -229,39 +257,75 @@ return [
         ],
         'guides' => [
             'prix-electricien-maroc' => [
-                'title' => 'Prix d\u2019un électricien au Maroc',
+                'title' => 'Prix d’un électricien au Maroc',
                 'intro' => 'Combien coûte un électricien au Maroc ? Les vrais prix de départ, ce qui est inclus, et ce qui fait changer le prix final.',
                 'sections' => [
-                    ['title' => 'Ce qui fait le prix', 'text' => 'Le prix dépend du travail demandé : un remplacement de prise prend 20 minutes, une recherche de panne peut prendre une heure. Le déplacement et le diagnostic sont inclus dans le devis, jamais facturés en surprise.'],
-                    ['title' => 'Ce qui est inclus', 'text' => 'Chaque prix de départ est la main-d\u2019œuvre. Le matériel (prise, spot, disjoncteur) est soit fourni par vous, soit ajouté au devis avec son prix exact, avant de commencer.'],
-                    ['title' => 'Comment comparer deux devis', 'text' => 'Comparez la même chose : main-d\u2019œuvre + matériel + déplacement + délai. Un devis sans ces quatre lignes n\u2019est pas un devis. Demandez-le toujours par écrit, sur WhatsApp.'],
+                    [
+                        'title' => 'Ce qui fait le prix',
+                        'text' => 'Le prix dépend du travail demandé : un remplacement de prise prend 20 minutes, une recherche de panne peut prendre une heure. Le déplacement et le diagnostic sont inclus dans le devis, jamais facturés en surprise.',
+                    ],
+                    [
+                        'title' => 'Ce qui est inclus',
+                        'text' => 'Chaque prix de départ est la main-d’œuvre. Le matériel (prise, spot, disjoncteur) est soit fourni par vous, soit ajouté au devis avec son prix exact, avant de commencer.',
+                    ],
+                    [
+                        'title' => 'Comment comparer deux devis',
+                        'text' => 'Comparez la même chose : main-d’œuvre + matériel + déplacement + délai. Un devis sans ces quatre lignes n’est pas un devis. Demandez-le toujours par écrit, sur WhatsApp.',
+                    ],
                 ],
             ],
             'prix-placard-dressing-maroc' => [
-                'title' => 'Prix d\u2019un placard et d\u2019un dressing au Maroc',
-                'intro' => 'Combien coûte un placard ou un dressing sur mesure ? Prix au m², matériaux et ce qu\u2019il faut vérifier avant de commander.',
+                'title' => 'Prix d’un placard et d’un dressing au Maroc',
+                'intro' => 'Combien coûte un placard ou un dressing sur mesure ? Prix au m², matériaux et ce qu’il faut vérifier avant de commander.',
                 'sections' => [
-                    ['title' => 'Le prix au m², c\u2019est quoi ?', 'text' => 'Le prix au m² compte la surface du meuble : largeur × hauteur. Un placard de 2 m × 2,40 m fait 4,8 m². C\u2019est la base du devis, avant les accessoires.'],
-                    ['title' => 'Mélaminé ou laqué ?', 'text' => 'Le mélaminé est le plus courant : solide et moins cher. Le laqué est plus lisse et plus élégant, mais plus cher. Les deux durent des années si la pose est bien faite.'],
-                    ['title' => 'Ce qu\u2019il faut vérifier', 'text' => 'Vérifiez l\u2019aménagement intérieur (penderie, tiroirs, étagères), les charnières, et le délai. Un bon devis liste chaque élément avec son prix.'],
+                    [
+                        'title' => 'Le prix au m², c’est quoi ?',
+                        'text' => 'Le prix au m² compte la surface du meuble : largeur × hauteur. Un placard de 2 m × 2,40 m fait 4,8 m². C’est la base du devis, avant les accessoires.',
+                    ],
+                    [
+                        'title' => 'Mélaminé ou laqué ?',
+                        'text' => 'Le mélaminé est le plus courant : solide et moins cher. Le laqué est plus lisse et plus élégant, mais plus cher. Les deux durent des années si la pose est bien faite.',
+                    ],
+                    [
+                        'title' => 'Ce qu’il faut vérifier',
+                        'text' => 'Vérifiez l’aménagement intérieur (penderie, tiroirs, étagères), les charnières, et le délai. Un bon devis liste chaque élément avec son prix.',
+                    ],
                 ],
             ],
             'prix-salon-marocain-maroc' => [
-                'title' => 'Prix d\u2019aménagement d\u2019un salon marocain',
-                'intro' => 'Combien coûte l\u2019aménagement d\u2019un salon marocain ? Packs, MDF, électricité et éclairage — avec les vrais prix de départ.',
+                'title' => 'Prix d’aménagement d’un salon marocain',
+                'intro' => 'Combien coûte l’aménagement d’un salon marocain ? Packs, MDF, électricité et éclairage — avec les vrais prix de départ.',
                 'sections' => [
-                    ['title' => 'Qu\u2019est-ce qu\u2019un pack salon ?', 'text' => 'Un pack regroupe le meuble TV, l\u2019habillage mural, l\u2019éclairage et l\u2019électricité en une seule offre, avec un seul prix et un seul devis. C\u2019est moins cher que chaque élément séparé.'],
-                    ['title' => 'Essentiel, Confort ou Premium ?', 'text' => 'Essentiel (7 900 DH) : le nécessaire, bien fini. Confort (14 900 DH) : le salon complet, le plus demandé. Premium (24 900 DH) : le salon complet avec finitions laquées et placard ou bibliothèque.'],
-                    ['title' => 'Le délai', 'text' => 'Comptez 1 à 2 semaines entre la visite et la livraison, selon la taille du salon et les finitions. Le devis écrit donne le délai exact avant de commencer.'],
+                    [
+                        'title' => 'Qu’est-ce qu’un pack salon ?',
+                        'text' => 'Un pack regroupe le meuble TV, l’habillage mural, l’éclairage et l’électricité en une seule offre, avec un seul prix et un seul devis. C’est moins cher que chaque élément séparé.',
+                    ],
+                    [
+                        'title' => 'Essentiel, Confort ou Premium ?',
+                        'text' => 'Essentiel (7 900 DH) : le nécessaire, bien fini. Confort (14 900 DH) : le salon complet, le plus demandé. Premium (24 900 DH) : le salon complet avec finitions laquées et placard ou bibliothèque.',
+                    ],
+                    [
+                        'title' => 'Le délai',
+                        'text' => 'Comptez 1 à 2 semaines entre la visite et la livraison, selon la taille du salon et les finitions. Le devis écrit donne le délai exact avant de commencer.',
+                    ],
                 ],
             ],
             'comment-lire-un-devis' => [
                 'title' => 'Comment lire un devis',
-                'intro' => 'Un bon devis dit le prix, le délai, ce qui est inclus et ce qui ne l\u2019est pas. Voici comment le lire — et quoi demander avant de signer.',
+                'intro' => 'Un bon devis dit le prix, le délai, ce qui est inclus et ce qui ne l’est pas. Voici comment le lire — et quoi demander avant de signer.',
                 'sections' => [
-                    ['title' => 'Les 4 lignes obligatoires', 'text' => 'Un devis doit dire : le prix total, le délai, ce qui est inclus, ce qui ne l\u2019est pas. S\u2019il manque une ligne, demandez-la avant de signer.'],
-                    ['title' => 'L\u2019acompte MDF de 50 %', 'text' => 'Le MDF est découpé sur mesure et ne peut pas être repris : l\u2019acompte de 50 % paie la matière et la découpe. Le reste se paie à la livraison, après vérification.'],
-                    ['title' => 'Les questions à poser', 'text' => 'Demandez : qui fournit le matériel ? Quel est le délai exact ? Que se passe-t-il si quelque chose ne va pas après la livraison ? Un bon artisan répond clairement, par écrit.'],
+                    [
+                        'title' => 'Les 4 lignes obligatoires',
+                        'text' => 'Un devis doit dire : le prix total, le délai, ce qui est inclus, ce qui ne l’est pas. S’il manque une ligne, demandez-la avant de signer.',
+                    ],
+                    [
+                        'title' => 'L’acompte MDF de 50 %',
+                        'text' => 'Le MDF est découpé sur mesure et ne peut pas être repris : l’acompte de 50 % paie la matière et la découpe. Le reste se paie à la livraison, après vérification.',
+                    ],
+                    [
+                        'title' => 'Les questions à poser',
+                        'text' => 'Demandez : qui fournit le matériel ? Quel est le délai exact ? Que se passe-t-il si quelque chose ne va pas après la livraison ? Un bon artisan répond clairement, par écrit.',
+                    ],
                 ],
             ],
         ],
@@ -273,22 +337,22 @@ return [
                 'step-2-title' => '2. Visite et devis écrit',
                 'step-2-text' => 'On visite, on prend les mesures et on vous remet un devis écrit sous 24 h.',
                 'step-3-title' => '3. Acompte 50 % pour le MDF',
-                'step-3-text' => 'Le MDF est découpé sur mesure et ne peut pas être repris : acompte de 50 % avant de commencer. L\u2019électricité se paie après les travaux.',
+                'step-3-text' => 'Le MDF est découpé sur mesure et ne peut pas être repris : acompte de 50 % avant de commencer. L’électricité se paie après les travaux.',
                 'step-4-title' => '4. Travaux et paiement à la livraison',
                 'step-4-text' => 'On fait les travaux, vous vérifiez, et vous payez à la livraison. Aucun paiement en ligne, jamais.',
             ],
             'realisations' => [
                 'title' => 'Nos réalisations',
-                'text' => 'De vrais travaux terminés, photographiés sur place — aucune photo d\u2019illustration.',
+                'text' => 'De vrais travaux terminés, photographiés sur place — aucune photo d’illustration.',
                 'caption' => 'Salon terminé le 4 décembre 2026 — banquettes, table basse MDF, niches avec éclairage.',
-                'empty' => 'D\u2019autres photos de travaux terminés arrivent bientôt.',
+                'empty' => 'D’autres photos de travaux terminés arrivent bientôt.',
             ],
             'reviews' => [
                 'title' => 'Avis',
                 'empty' => 'Aucun avis pour le moment. Les premiers avis seront publiés ici après nos premiers travaux sur ce site.',
             ],
             'zones' => [
-                'title' => 'Zones d\u2019intervention',
+                'title' => 'Zones d’intervention',
                 'intro' => 'Basés à Casablanca, nous intervenons dans 11 villes. Les frais de déplacement dépendent de la ville — voir chaque page ville pour le montant exact.',
             ],
         ],
@@ -298,61 +362,66 @@ return [
             'no-payment' => 'Aucun paiement en ligne — vous payez à la livraison, après les travaux.',
             'devis-24h' => 'Devis écrit sous 24 h',
             'from-price' => 'À partir de :price DH',
+            'address' => 'Hay El Fellah, Casablanca',
+            'address-label' => 'Adresse',
+            'phone' => '0664880065',
+            'phone-label' => 'Téléphone',
+            'free-consultation' => 'Consultation gratuite',
         ],
         'seo' => [
             'hub' => [
-                'title' => 'Électricien & menuisier MDF à Casablanca | Climatisation & design de maison',
-                'description' => 'Électricité, MDF sur mesure, climatisation et design de maison complète à Casablanca et dans 10 villes. Réservez une visite, devis écrit sous 24 h, paiement à la livraison.',
+                'title' => 'DarLux — Électricien et menuisier MDF à Casablanca | Climatisation et design de maisons',
+                'description' => 'DarLux : électricité, MDF sur mesure, climatisation et design de maison complète à Casablanca et dans 10 villes. Réservez une visite, devis écrit en 24 h, paiement à la livraison.',
             ],
             'pillar' => [
                 'electricite' => [
-                    'title' => 'Électricien à Casablanca | Réparations, LED, tableaux',
+                    'title' => 'DarLux — Électricien à Casablanca | Réparations, LED, tableaux',
                     'description' => 'Électricien à Casablanca : réparations, nouveaux points, spots LED et tableaux. À partir de 50 DH. Réservez une visite, devis écrit en 24 h.',
                 ],
                 'mdf' => [
-                    'title' => 'Menuisier MDF à Casablanca | Meuble TV, placard, dressing',
+                    'title' => 'DarLux — Menuisier MDF à Casablanca | Meuble TV, placard, dressing',
                     'description' => 'MDF sur mesure à Casablanca : meuble TV à partir de 2 500 DH, placard à partir de 2 200 DH/m², dressing à partir de 2 800 DH/m². Réservez une visite.',
                 ],
                 'salon' => [
-                    'title' => 'Aménagement salon à Casablanca | Packs dès 7 900 DH',
+                    'title' => 'DarLux — Aménagement salon à Casablanca | Packs dès 7 900 DH',
                     'description' => 'Aménagement complet de salon marocain à Casablanca : MDF + électricité + LED. Packs dès 7 900 DH. Réservez une visite, devis écrit en 24 h.',
                 ],
                 'climatisation' => [
-                    'title' => 'Climatisation à Casablanca | Installation, entretien, dépannage',
+                    'title' => 'DarLux — Climatisation à Casablanca | Installation, entretien, dépannage',
                     'description' => 'Installation de climatiseur à partir de 400 DH à Casablanca : pose de split, entretien à partir de 200 DH, dépannage à partir de 150 DH. Réservez une visite, devis écrit sous 24 h.',
                 ],
                 'design' => [
-                    'title' => 'Design de maison complète à Casablanca | Conçue de zéro, entièrement meublée',
+                    'title' => 'DarLux — Design de maison complète à Casablanca | Conçue de zéro, entièrement meublée',
                     'description' => 'Design de maison complète à Casablanca : votre maison entière conçue de zéro avec tout l\'ameublement. Une seule équipe, un seul plan, un seul devis. Réservez une visite.',
                 ],
                 'industrie' => [
-                    'title' => 'Électricité industrielle à Casablanca | Installations, tableaux, câblage',
+                    'title' => 'DarLux — Électricité industrielle à Casablanca | Installations, tableaux, câblage',
                     'description' => 'Travaux électriques industriels à Casablanca : installations, tableaux et câblage pour ateliers et usines. Devis après visite technique.',
                 ],
                 'maintenance' => [
-                    'title' => 'Maintenance à Casablanca | Contrats, contrôles, dépannage urgent',
+                    'title' => 'DarLux — Maintenance à Casablanca | Contrats, contrôles, dépannage urgent',
                     'description' => 'Maintenance à Casablanca : contrats de maintenance, contrôles préventifs à partir de 300 DH et dépannages urgents à partir de 200 DH. Réservez une visite.',
                 ],
                 'piscines' => [
-                    'title' => 'Piscines à Casablanca | Construction, nettoyage, entretien',
+                    'title' => 'DarLux — Piscines à Casablanca | Construction, nettoyage, entretien',
                     'description' => 'Piscines à Casablanca : construction, nettoyage à partir de 300 DH et entretien de pompe à partir de 200 DH. Réservez une visite, devis écrit sous 24 h.',
                 ],
                 'puits' => [
-                    'title' => 'Puits à Casablanca | Réparation de puits & pompe',
+                    'title' => 'DarLux — Puits à Casablanca | Réparation de puits & pompe',
                     'description' => 'Réparation de puits à partir de 500 DH et installation de pompe de puits à partir de 800 DH à Casablanca. Réservez une visite, devis écrit sous 24 h.',
                 ],
             ],
             'service' => [
-                'title' => ':name à Casablanca — dès :price DH',
-                'description' => ':name à Casablanca et dans 10 villes. :description',
+                'title' => ':name | DarLux — Casablanca, dès :price DH',
+                'description' => 'DarLux — :name à Casablanca et dans 10 villes. :description',
             ],
             'city' => [
-                'title' => 'Électricien & menuisier MDF à :city',
+                'title' => 'DarLux — Électricien & menuisier MDF à :city',
                 'description' => 'Électricité, menuiserie MDF et aménagement de salon à :city. Déplacement : :travel_fee. Réservez une visite, devis écrit en 24 h.',
             ],
             'reservation' => [
-                'title' => 'Réserver une visite | Électricien & MDF à Casablanca',
-                'description' => 'Réservez une visite d\u2019électricien ou de menuisier MDF à Casablanca et dans 10 villes. Choisissez une date et un créneau — aucun paiement en ligne.',
+                'title' => 'DarLux — Réserver une visite | Électricien & MDF à Casablanca',
+                'description' => 'Réservez une visite d’électricien ou de menuisier MDF à Casablanca et dans 10 villes. Choisissez une date et un créneau — aucun paiement en ligne.',
             ],
             'how-it-works' => [
                 'title' => 'Comment ça marche | Réservation, devis en 24 h, paiement à la livraison',
@@ -364,10 +433,10 @@ return [
             ],
             'reviews' => [
                 'title' => 'Avis | Électricien & MDF à Casablanca',
-                'description' => 'Avis clients sur nos travaux d\u2019électricité, de MDF et d\u2019aménagement de salon à Casablanca.',
+                'description' => 'Avis clients sur nos travaux d’électricité, de MDF et d’aménagement de salon à Casablanca.',
             ],
             'zones' => [
-                'title' => 'Zones d\u2019intervention | Casablanca, Rabat, Mohammedia…',
+                'title' => 'Zones d’intervention | Casablanca, Rabat, Mohammedia…',
                 'description' => 'Nous intervenons à Casablanca, Rabat, Salé, Temara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kenitra et Khemisset.',
             ],
             'guide' => [
@@ -381,13 +450,47 @@ return [
                 ],
                 'prix-salon-marocain-maroc' => [
                     'title' => 'Prix aménagement salon marocain (2026)',
-                    'description' => 'Aménager un salon marocain : packs dès 7 900 DH. MDF, électricité et LED — les vrais prix de départ et ce qu\u2019ils incluent.',
+                    'description' => 'Aménager un salon marocain : packs dès 7 900 DH. MDF, électricité et LED — les vrais prix de départ et ce qu’ils incluent.',
                 ],
                 'comment-lire-un-devis' => [
                     'title' => 'Comment lire un devis | Électricien & MDF',
-                    'description' => 'Prix, délai, inclus et exclus : comment lire un devis d\u2019électricité ou de MDF — et quoi demander avant de signer.',
+                    'description' => 'Prix, délai, inclus et exclus : comment lire un devis d’électricité ou de MDF — et quoi demander avant de signer.',
                 ],
             ],
+            'catalogues' => [
+                'title' => 'Catalogues des services PDF | DarLux — Casablanca',
+                'description' => 'Téléchargez les catalogues DarLux en PDF : électricité, MDF, salons, climatisation et design de maisons à Casablanca — services et prix, paiement à la livraison.',
+            ],
+        ],
+        'brand' => [
+            'name' => 'DarLux',
+            'name-latin' => 'DarLux',
+            'tagline' => 'La maison, notre métier',
+            'quality-title' => 'La qualité d’abord',
+            'quality-text' => 'Nous nous engageons sur la qualité à chaque intervention : matériaux choisis, finitions soignées et travail garanti.',
+        ],
+        'inquiries' => [
+            'form' => [
+                'name' => 'Votre nom',
+                'phone' => 'Téléphone (WhatsApp)',
+                'question' => 'Votre question',
+                'question-placeholder' => 'Exemple : combien coûte l’installation d’un climatiseur à Maârif ?',
+                'submit' => 'Envoyer ma question gratuitement',
+            ],
+            'created' => 'Votre question a bien été reçue. Nous vous répondrons bientôt par WhatsApp ou par téléphone.',
+        ],
+        'catalogues' => [
+            'title' => 'Catalogues des services',
+            'subtitle' => 'Téléchargez le catalogue de chaque service en PDF sur votre téléphone : tous les services et les prix, avec installation et livraison. Gardez-le et lisez-le hors ligne.',
+            'download' => 'Télécharger le PDF',
+            'services-count' => ':count services',
+            'services-title' => 'Services et prix',
+            'cover-title' => 'Catalogue :name',
+            'meta-title' => 'Catalogue :name | DarLux — Télécharger le PDF',
+            'meta-description' => 'Téléchargez le catalogue :name en PDF : tous les services et les prix, avec installation et livraison. DarLux — Casablanca. Paiement à la livraison.',
+            'contact-title' => 'Contactez-nous',
+            'contact-site' => 'Site : squidlux.com',
+            'contact-whatsapp' => 'WhatsApp / téléphone : 0664880065 — Hay El Fellah, Casablanca',
         ],
     ],
 ];

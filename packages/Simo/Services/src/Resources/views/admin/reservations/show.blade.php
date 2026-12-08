@@ -49,6 +49,25 @@
                     </div>
                 @endif
             </dl>
+
+            @if ($reservation->files->count())
+                <div class="mt-6 border-t border-gray-100 pt-4 dark:border-gray-700">
+                    <p class="font-medium text-gray-500 dark:text-gray-400">@lang('simo-services::app.admin.reservations.files')</p>
+
+                    <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                        @foreach ($reservation->files as $file)
+                            <a href="{{ $file->url() }}" target="_blank" class="group overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700">
+                                @if ($file->isImage())
+                                    <img src="{{ $file->url() }}" alt="{{ $file->original_name }}" class="aspect-square w-full object-cover transition group-hover:scale-105" />
+                                @else
+                                    <span class="flex aspect-square w-full items-center justify-center bg-gray-100 text-sm font-bold text-gray-600 dark:bg-gray-700 dark:text-gray-300">PDF</span>
+                                @endif
+                                <span class="block truncate px-2 py-1.5 text-xs text-gray-700 dark:text-gray-300">{{ $file->original_name }}</span>
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
         </div>
 
         <div class="rounded-lg border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800">

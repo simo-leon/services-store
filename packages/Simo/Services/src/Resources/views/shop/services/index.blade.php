@@ -1,6 +1,11 @@
 @push('meta')
     <meta name="title" content="@lang('simo-services::app.shop.seo.hub.title')" />
     <meta name="description" content="@lang('simo-services::app.shop.seo.hub.description')" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DarLux" />
+    <meta property="og:title" content="@lang('simo-services::app.shop.seo.hub.title')" />
+    <meta property="og:description" content="@lang('simo-services::app.shop.seo.hub.description')" />
+    <meta property="og:image" content="{{ asset('vendor/simo-services/images/hero.jpg') }}" />
     <link rel="alternate" hreflang="fr" href="{{ route('simo.services.index') }}?locale=fr" />
     <link rel="alternate" hreflang="ar" href="{{ route('simo.services.index') }}?locale=ar" />
     <link rel="alternate" hreflang="en" href="{{ route('simo.services.index') }}?locale=en" />
@@ -15,9 +20,16 @@
         {!! json_encode([
             '@context' => 'https://schema.org',
             '@type' => 'LocalBusiness',
-            'name' => core()->getConfigData('general.services.business.business_name'),
+            'name' => 'DarLux',
             'description' => trans('simo-services::app.shop.seo.hub.description'),
-            'areaServed' => $cities->map(fn ($city) => $city->nameFor('fr'))->all(),
+            'telephone' => '+212664880065',
+            'address' => [
+                '@type' => 'PostalAddress',
+                'streetAddress' => trans('simo-services::app.shop.common.address'),
+                'addressLocality' => 'Casablanca',
+                'addressCountry' => 'MA',
+            ],
+            'areaServed' => $cities->map(fn ($city) => $city->nameFor())->all(),
             'priceRange' => '50 DH - 24,900 DH',
             'currenciesAccepted' => 'MAD',
             'paymentAccepted' => 'Cash',
@@ -52,6 +64,15 @@
 
                 <p class="mt-6 text-sm text-gray-200">
                     @lang('simo-services::app.shop.common.devis-24h') · @lang('simo-services::app.shop.common.no-payment')
+                </p>
+
+                <p class="mt-4">
+                    <span class="inline-block rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-white">
+                        @lang('simo-services::app.shop.brand.quality-title')
+                    </span>
+                    <span class="ms-2 text-sm text-gray-100">
+                        @lang('simo-services::app.shop.brand.quality-text')
+                    </span>
                 </p>
             </div>
         </section>
@@ -182,6 +203,28 @@
                 </section>
             @endforeach
         @endif
+
+        <section class="mt-12 overflow-hidden rounded-2xl border border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/40 md:mt-16">
+            <div class="grid items-center gap-6 p-6 md:grid-cols-2 md:p-8">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+                        @lang('simo-services::app.shop.hub.catalogues-title')
+                    </h2>
+
+                    <p class="mt-3 text-base text-gray-600 dark:text-gray-300">
+                        @lang('simo-services::app.shop.hub.catalogues-subtitle')
+                    </p>
+
+                    <a href="{{ route('simo.catalogues.index') }}" class="mt-5 inline-block rounded-md bg-amber-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-amber-600">
+                        @lang('simo-services::app.shop.hub.catalogues-cta')
+                    </a>
+                </div>
+
+                <img src="{{ asset('vendor/simo-services/images/salon.jpg') }}" alt="@lang('simo-services::app.shop.hub.catalogues-title')" class="w-full rounded-xl object-cover" />
+            </div>
+        </section>
+
+        @include('simo-services::shop.partials.inquiry-form')
 
         <section class="mt-12 md:mt-16">
             <h2 class="text-2xl font-bold text-gray-900 dark:text-white">

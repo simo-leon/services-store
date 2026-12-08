@@ -16,6 +16,15 @@ return [
         ],
         'sort' => 1,
     ], [
+        'key' => 'services.inquiries',
+        'name' => 'simo-services::app.admin.acl.inquiries',
+        'route' => [
+            'admin.simo.services.inquiries.index',
+            'admin.simo.services.inquiries.show',
+            'admin.simo.services.inquiries.update',
+        ],
+        'sort' => 2,
+    ], [
         'key' => 'services.catalogue',
         'name' => 'simo-services::app.admin.acl.catalogue',
         'route' => [
@@ -23,6 +32,6 @@ return [
             'admin.simo.services.services.edit',
             'admin.simo.services.services.update',
         ],
-        'sort' => 2,
+        'sort' => 3,
     ],
 ];
