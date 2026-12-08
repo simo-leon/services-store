@@ -1,5 +1,5 @@
 <div class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800">
-    <img src="{{ $service->imageUrl() }}" alt="{{ $service->nameFor() }}" class="h-40 w-full object-cover" />
+    <img src="{{ $service->imageUrl() }}" alt="{{ $service->nameFor() }}" class="simo-card-img-sm w-full object-cover" />
 
     <div class="p-5">
         <h3 class="text-lg font-semibold text-gray-900 dark:text-white">

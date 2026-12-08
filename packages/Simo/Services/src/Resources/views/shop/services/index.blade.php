@@ -111,9 +111,9 @@
                 </a>
             </div>
 
-            <div class="mt-6 flex gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:overflow-visible">
+            <div class="simo-catalogue-strip mt-6 flex gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:overflow-visible">
                 @foreach ($catalogues as $catalogue)
-                    <div class="w-64 shrink-0 md:w-auto">
+                    <div class="simo-catalogue-item">
                         @include('simo-services::shop.partials.catalogue-card', ['catalogue' => $catalogue])
                     </div>
                 @endforeach
@@ -122,7 +122,7 @@
 
         <section class="mt-10 overflow-hidden rounded-2xl border border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/40 md:mt-14">
             <div class="grid md:grid-cols-2">
-                <img src="{{ asset('vendor/simo-services/images/design.jpg') }}" alt="@lang('simo-services::app.shop.hub.design')" class="h-56 w-full object-cover md:h-full" />
+                <img src="{{ asset('vendor/simo-services/images/design.jpg') }}" alt="@lang('simo-services::app.shop.hub.design')" class="simo-hero-img w-full object-cover" />
 
                 <div class="p-6 md:p-10">
                     <p class="text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">

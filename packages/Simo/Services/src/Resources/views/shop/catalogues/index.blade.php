@@ -33,7 +33,7 @@
     </x-slot>
 
     <div class="mx-auto max-w-6xl px-4 py-6 md:py-10">
-        <img src="{{ asset('vendor/simo-services/images/hero.jpg') }}" alt="@lang('simo-services::app.shop.catalogues.title')" class="w-full rounded-2xl object-cover" />
+        <img src="{{ asset('vendor/simo-services/images/hero.jpg') }}" alt="@lang('simo-services::app.shop.catalogues.title')" class="simo-page-hero w-full rounded-2xl object-cover" />
 
         <h1 class="mt-6 text-3xl font-bold text-gray-900 dark:text-white">
             @lang('simo-services::app.shop.catalogues.title')
