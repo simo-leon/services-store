@@ -56,6 +56,23 @@
             </div>
         </section>
 
+        <div class="mt-6 grid grid-cols-3 gap-3">
+            <div class="rounded-xl border border-gray-200 bg-white px-3 py-4 text-center dark:border-gray-700 dark:bg-gray-800">
+                <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ $pillars->flatten()->count() }}</p>
+                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">@lang('simo-services::app.shop.hub.trust-services')</p>
+            </div>
+
+            <div class="rounded-xl border border-gray-200 bg-white px-3 py-4 text-center dark:border-gray-700 dark:bg-gray-800">
+                <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ $cities->count() }}</p>
+                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">@lang('simo-services::app.shop.hub.trust-cities')</p>
+            </div>
+
+            <div class="rounded-xl border border-gray-200 bg-white px-3 py-4 text-center dark:border-gray-700 dark:bg-gray-800">
+                <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ collect($shopCategories)->sum('count') }}</p>
+                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">@lang('simo-services::app.shop.hub.trust-products')</p>
+            </div>
+        </div>
+
         <section class="mt-10 overflow-hidden rounded-2xl border border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/40 md:mt-14">
             <div class="grid md:grid-cols-2">
                 <img src="{{ asset('vendor/simo-services/images/design.jpg') }}" alt="@lang('simo-services::app.shop.hub.design')" class="h-56 w-full object-cover md:h-full" />
@@ -116,30 +133,54 @@
             </div>
         </section>
 
-        @if ($products->count())
+        @if (count($shopCategories))
             <section class="mt-12 md:mt-16">
-                <div class="flex flex-wrap items-end justify-between gap-3">
-                    <div>
-                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
-                            @lang('simo-services::app.shop.hub.boutique-title')
-                        </h2>
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+                    @lang('simo-services::app.shop.hub.shop-by-category')
+                </h2>
 
-                        <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">
-                            @lang('simo-services::app.shop.hub.boutique-subtitle')
-                        </p>
-                    </div>
+                <div class="mt-6 flex gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-4 md:overflow-visible lg:grid-cols-8">
+                    @foreach ($shopCategories as $shopCategory)
+                        <a href="{{ $shopCategory['url'] }}" class="group w-40 shrink-0 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition hover:shadow-md dark:border-gray-700 dark:bg-gray-800 md:w-auto">
+                            @if ($shopCategory['image'])
+                                <img src="{{ $shopCategory['image'] }}" alt="{{ $shopCategory['name'] }}" class="aspect-square w-full object-cover transition group-hover:scale-105" loading="lazy" />
+                            @endif
 
-                    <a href="{{ route('shop.search.index') }}" class="text-sm font-medium text-gray-900 underline dark:text-white">
-                        @lang('simo-services::app.shop.hub.boutique-view-all')
-                    </a>
-                </div>
-
-                <div class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-                    @foreach ($products as $product)
-                        @include('simo-services::shop.partials.product-card', ['product' => $product])
+                            <div class="p-3">
+                                <p class="text-sm font-semibold leading-snug text-gray-900 dark:text-white">{{ $shopCategory['name'] }}</p>
+                                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">@lang('simo-services::app.shop.hub.products-count', ['count' => $shopCategory['count']])</p>
+                            </div>
+                        </a>
                     @endforeach
                 </div>
             </section>
+
+            <section class="mt-12 md:mt-16">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+                    @lang('simo-services::app.shop.hub.boutique-title')
+                </h2>
+
+                <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">
+                    @lang('simo-services::app.shop.hub.boutique-subtitle')
+                </p>
+            </section>
+
+            @foreach ($shopCategories as $shopCategory)
+                <section class="mt-10 md:mt-12">
+                    <div class="flex flex-wrap items-end justify-between gap-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">{{ $shopCategory['name'] }}</h3>
+                            <p class="mt-1 text-sm text-gray-600 dark:text-gray-300">@lang('simo-services::app.shop.hub.products-count', ['count' => $shopCategory['count']])</p>
+                        </div>
+
+                        <a href="{{ $shopCategory['url'] }}" class="text-sm font-medium text-gray-900 underline dark:text-white">
+                            @lang('simo-services::app.shop.hub.category-view-all')
+                        </a>
+                    </div>
+
+                    <v-shop-category-grid :category-id="{{ $shopCategory['id'] }}" :limit="4"></v-shop-category-grid>
+                </section>
+            @endforeach
         @endif
 
         <section class="mt-12 md:mt-16">
@@ -193,4 +234,70 @@
             </div>
         </section>
     </div>
+
+    @pushOnce('scripts')
+        <script type="text/x-template" id="v-shop-category-grid-template">
+            <div>
+                <template v-if="isLoading">
+                    <div class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+                        <x-shop::shimmer.products.cards.grid count="4" />
+                    </div>
+                </template>
+
+                <template v-else-if="products.length">
+                    <div class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+                        <x-shop::products.card ::mode="'grid'" v-for="product in products" />
+                    </div>
+                </template>
+            </div>
+        </script>
+
+        <script type="module">
+            app.component('v-shop-category-grid', {
+                template: '#v-shop-category-grid-template',
+
+                props: {
+                    categoryId: {
+                        type: Number,
+                        required: true,
+                    },
+
+                    limit: {
+                        type: Number,
+                        default: 4,
+                    },
+                },
+
+                data() {
+                    return {
+                        isLoading: true,
+
+                        products: [],
+                    };
+                },
+
+                mounted() {
+                    this.getProducts();
+                },
+
+                methods: {
+                    getProducts() {
+                        this.$axios.get("{{ route('shop.api.products.index') }}", {
+                            params: {
+                                category_id: this.categoryId,
+                            },
+                        })
+                            .then(response => {
+                                this.isLoading = false;
+
+                                this.products = (response.data.data ?? []).slice(0, this.limit);
+                            })
+                            .catch(() => {
+                                this.isLoading = false;
+                            });
+                    },
+                },
+            });
+        </script>
+    @endPushOnce
 </x-shop::layouts>

@@ -44,7 +44,7 @@ class SeedTestDataCommand extends Command
         $this->createProducts($categoryIds);
         $this->reindex();
 
-        $this->info('Test data ready: MAD + Arabic default, logo, 4 categories, 13 test products, demo catalogue deleted.');
+        $this->info('Test data ready: MAD + Arabic default, logo, 8 categories, 29 test products, demo catalogue deleted.');
 
         return self::SUCCESS;
     }
@@ -368,14 +368,20 @@ class SeedTestDataCommand extends Command
     }
 
     /**
-     * Add the installation and delivery checkbox options.
+     * Add the installation and delivery checkbox options. The installation
+     * option is skipped when a product has no installation price (tools).
      */
     protected function addCustomizableOptions(int $productId, array $product): void
     {
-        foreach ([
-            ['key' => 'installation', 'price' => $product['install_price'], 'sort' => 0],
-            ['key' => 'delivery', 'price' => $product['delivery_price'], 'sort' => 1],
-        ] as $option) {
+        $options = [];
+
+        if ($product['install_price'] !== null) {
+            $options[] = ['key' => 'installation', 'price' => $product['install_price'], 'sort' => 0];
+        }
+
+        $options[] = ['key' => 'delivery', 'price' => $product['delivery_price'], 'sort' => count($options)];
+
+        foreach ($options as $option) {
             $optionId = DB::table('product_customizable_options')->insertGetId([
                 'product_id' => $productId,
                 'type' => 'checkbox',
@@ -457,11 +463,43 @@ class SeedTestDataCommand extends Command
                     'en' => 'Split and floor-standing air conditioners, with installation and delivery.',
                 ],
             ],
+            'outillage' => [
+                'name' => ['fr' => 'Outillage électrique', 'ar' => 'أدوات كهربائية', 'en' => 'Electrical tools'],
+                'description' => [
+                    'fr' => 'Perceuses, appareils de mesure et outils à main pour électriciens et professionnels.',
+                    'ar' => 'مثاقب وأجهزة قياس وأدوات يدوية للكهربائيين والمحترفين.',
+                    'en' => 'Drills, measuring devices and hand tools for electricians and professionals.',
+                ],
+            ],
+            'prises-interrupteurs' => [
+                'name' => ['fr' => 'Prises et interrupteurs', 'ar' => 'مقابس ومفاتيح', 'en' => 'Sockets and switches'],
+                'description' => [
+                    'fr' => 'Prises, interrupteurs et variateurs modernes pour votre maison.',
+                    'ar' => 'مقابس ومفاتيح ومخفتات عصرية لمنزلك.',
+                    'en' => 'Modern sockets, switches and dimmers for your home.',
+                ],
+            ],
+            'pompes' => [
+                'name' => ['fr' => 'Pompes', 'ar' => 'مضخات', 'en' => 'Pumps'],
+                'description' => [
+                    'fr' => 'Pompes de puits, de piscine et de surpression, avec installation.',
+                    'ar' => 'مضخات آبار ومسابح وضغط الماء، مع التركيب.',
+                    'en' => 'Well, pool and booster pumps, with installation.',
+                ],
+            ],
+            'meubles-mdf' => [
+                'name' => ['fr' => 'Meubles MDF', 'ar' => 'أثاث MDF', 'en' => 'MDF furniture'],
+                'description' => [
+                    'fr' => 'Meubles MDF sur mesure : meubles TV, tables et étagères.',
+                    'ar' => 'أثاث MDF حسب الطلب: وحدات تلفاز وطاولات ورفوف.',
+                    'en' => 'Custom MDF furniture: TV units, tables and shelves.',
+                ],
+            ],
         ];
     }
 
     /**
-     * The thirteen test products. Prices are indicative test prices.
+     * The twenty-nine test products. Prices are indicative test prices.
      */
     protected function testProducts(): array
     {
@@ -724,6 +762,326 @@ class SeedTestDataCommand extends Command
                     'fr' => 'Un plafonnier LED rond ultra-fin, lumière blanche chaude et uniforme. Il éclaire une chambre, un salon ou un couloir sans éblouir.',
                     'ar' => 'مصباح سقف LED دائري فائق النحافة، إضاءة بيضاء دافئة وموحدة. يضيء غرفة أو صالونا أو ممرا دون إبهار.',
                     'en' => 'An ultra-slim round LED ceiling panel, warm and even white light. It lights a bedroom, living room or hallway without glare.',
+                ],
+            ],
+            [
+                'sku' => 'TEST-OUT-01',
+                'category' => 'outillage',
+                'url_key' => 'perceuse-visseuse-20v',
+                'price' => 550,
+                'image' => 'tool-1.jpg',
+                'install_price' => null,
+                'delivery_price' => 40,
+                'name' => ['fr' => 'Perceuse visseuse sans fil 20V', 'ar' => 'مثقاب ومفك لاسلكي 20V', 'en' => 'Cordless drill driver 20V'],
+                'short' => [
+                    'fr' => 'Perceuse visseuse 20V avec 2 batteries, mandrin 13 mm, 2 vitesses.',
+                    'ar' => 'مثقاب ومفك لاسلكي 20V مع بطاريتين، ظرف 13 مم، سرعتان.',
+                    'en' => 'Cordless drill driver 20V with 2 batteries, 13 mm chuck, 2 speeds.',
+                ],
+                'description' => [
+                    'fr' => 'Une perceuse visseuse sans fil 20V avec 2 batteries et un mandrin de 13 mm. Perce le bois, le métal et le plastique, visse sans effort.',
+                    'ar' => 'مثقاب ومفك لاسلكي 20V مع بطاريتين وظرف 13 مم. يثقب الخشب والمعدن والبلاستيك ويربط البراغي بسهولة.',
+                    'en' => 'A cordless drill driver 20V with 2 batteries and a 13 mm chuck. Drills wood, metal and plastic, drives screws effortlessly.',
+                ],
+            ],
+            [
+                'sku' => 'TEST-OUT-02',
+                'category' => 'outillage',
+                'url_key' => 'multimetre-numerique',
+                'price' => 220,
+                'image' => 'tool-2.jpg',
+                'install_price' => null,
+                'delivery_price' => 30,
+                'name' => ['fr' => 'Multimètre numérique', 'ar' => 'ملتيميتر رقمي', 'en' => 'Digital multimeter'],
+                'short' => [
+                    'fr' => 'Multimètre numérique avec cordons de test, mesure tension, courant et continuité.',
+                    'ar' => 'ملتيميتر رقمي مع أسلاك اختبار، يقيس الجهد والتيار والاستمرارية.',
+                    'en' => 'Digital multimeter with test leads, measures voltage, current and continuity.',
+                ],
+                'description' => [
+                    'fr' => 'Un multimètre numérique précis pour mesurer la tension, le courant et la continuité. Écran rétroéclairé, protection contre les surcharges.',
+                    'ar' => 'ملتيميتر رقمي دقيق لقياس الجهد والتيار والاستمرارية. شاشة مضيئة وحماية من الحمل الزائد.',
+                    'en' => 'A precise digital multimeter to measure voltage, current and continuity. Backlit display, overload protection.',
+                ],
+            ],
+            [
+                'sku' => 'TEST-OUT-03',
+                'category' => 'outillage',
+                'url_key' => 'coffret-outils-100-pieces',
+                'price' => 380,
+                'image' => 'tool-3.jpg',
+                'install_price' => null,
+                'delivery_price' => 40,
+                'name' => ['fr' => 'Coffret à outils 100 pièces', 'ar' => 'صندوق أدوات 100 قطعة', 'en' => '100-piece tool set'],
+                'short' => [
+                    'fr' => 'Coffret 100 pièces : tournevis, pinces, clés et douilles en acier chromé.',
+                    'ar' => 'صندوق 100 قطعة: مفكات وكماشات ومفاتيح ومقابس من فولاذ مطلي بالكروم.',
+                    'en' => '100-piece set: screwdrivers, pliers, wrenches and sockets in chrome steel.',
+                ],
+                'description' => [
+                    'fr' => 'Un coffret complet de 100 outils en acier chromé : tournevis, pinces, clés plates et douilles. Mallette de rangement incluse.',
+                    'ar' => 'صندوق كامل من 100 أداة من فولاذ مطلي بالكروم: مفكات وكماشات ومفاتيح ومقابس. مع حقيبة تخزين.',
+                    'en' => 'A complete 100-piece tool set in chrome steel: screwdrivers, pliers, wrenches and sockets. Storage case included.',
+                ],
+            ],
+            [
+                'sku' => 'TEST-OUT-04',
+                'category' => 'outillage',
+                'url_key' => 'pince-amperemetrique-testeur',
+                'price' => 260,
+                'image' => 'tool-4.jpg',
+                'install_price' => null,
+                'delivery_price' => 30,
+                'name' => ['fr' => 'Pince ampèremétrique + testeur', 'ar' => 'كماشة قياس التيار + جهاز اختبار', 'en' => 'Clamp meter + voltage tester'],
+                'short' => [
+                    'fr' => 'Pince ampèremétrique et testeur de tension sans contact, pour les contrôles rapides.',
+                    'ar' => 'كماشة قياس التيار وجهاز اختبار الجهد بدون تلامس، للفحوصات السريعة.',
+                    'en' => 'Clamp meter and non-contact voltage tester, for quick checks.',
+                ],
+                'description' => [
+                    'fr' => 'Une pince ampèremétrique avec testeur de tension sans contact. Mesurez le courant sans couper le circuit, en toute sécurité.',
+                    'ar' => 'كماشة قياس التيار مع جهاز اختبار الجهد بدون تلامس. قس التيار دون قطع الدائرة، بأمان.',
+                    'en' => 'A clamp meter with a non-contact voltage tester. Measure current without breaking the circuit, safely.',
+                ],
+            ],
+            [
+                'sku' => 'TEST-PRI-01',
+                'category' => 'prises-interrupteurs',
+                'url_key' => 'prise-double-usb',
+                'price' => 120,
+                'image' => 'switch-1.jpg',
+                'install_price' => 50,
+                'delivery_price' => 30,
+                'name' => ['fr' => 'Prise double avec USB', 'ar' => 'مقبس مزدوج مع USB', 'en' => 'Double socket with USB'],
+                'short' => [
+                    'fr' => 'Prise double blanche avec 2 ports USB pour charger téléphones et tablettes.',
+                    'ar' => 'مقبس مزدوج أبيض مع منفذي USB لشحن الهواتف والأجهزة اللوحية.',
+                    'en' => 'White double socket with 2 USB ports to charge phones and tablets.',
+                ],
+                'description' => [
+                    'fr' => 'Une prise double moderne avec 2 ports USB intégrés : chargez vos téléphones et tablettes sans adaptateur.',
+                    'ar' => 'مقبس مزدوج عصري مع منفذي USB مدمجين: اشحن هاتفك وجهازك اللوحي دون محول.',
+                    'en' => 'A modern double socket with 2 built-in USB ports: charge your phones and tablets without an adapter.',
+                ],
+            ],
+            [
+                'sku' => 'TEST-PRI-02',
+                'category' => 'prises-interrupteurs',
+                'url_key' => 'interrupteur-double-va-et-vient',
+                'price' => 95,
+                'image' => 'switch-2.jpg',
+                'install_price' => 50,
+                'delivery_price' => 30,
+                'name' => ['fr' => 'Interrupteur double va-et-vient', 'ar' => 'مفتاح مزدوج ذهاب وإياب', 'en' => 'Double two-way switch'],
+                'short' => [
+                    'fr' => 'Interrupteur double va-et-vient blanc, commande de deux points lumineux.',
+                    'ar' => 'مفتاح مزدوج أبيض ذهاب وإياب، يتحكم في نقطتي إضاءة.',
+                    'en' => 'White double two-way switch, controls two light points.',
+                ],
+                'description' => [
+                    'fr' => 'Un interrupteur double va-et-vient : allumez et éteignez la même lumière depuis deux endroits.',
+                    'ar' => 'مفتاح مزدوج ذهاب وإياب: أشعل وأطفئ نفس الضوء من مكانين.',
+                    'en' => 'A double two-way switch: turn the same light on and off from two places.',
+                ],
+            ],
+            [
+                'sku' => 'TEST-PRI-03',
+                'category' => 'prises-interrupteurs',
+                'url_key' => 'variateur-led-tactile',
+                'price' => 180,
+                'image' => 'switch-3.jpg',
+                'install_price' => 60,
+                'delivery_price' => 30,
+                'name' => ['fr' => 'Variateur LED tactile', 'ar' => 'مخفت LED باللمس', 'en' => 'Touch LED dimmer'],
+                'short' => [
+                    'fr' => 'Variateur tactile noir, bouton rond, compatible LED.',
+                    'ar' => 'مخفت باللمس أسود، زر دائري، متوافق مع LED.',
+                    'en' => 'Black touch dimmer, round knob, LED compatible.',
+                ],
+                'description' => [
+                    'fr' => 'Un variateur tactile noir avec bouton rond : réglez la lumière d\'un geste. Compatible avec les ampoules LED.',
+                    'ar' => 'مخفت باللمس أسود بزر دائري: اضبط الإضاءة بحركة واحدة. متوافق مع مصابيح LED.',
+                    'en' => 'A black touch dimmer with a round knob: adjust the light with one gesture. Compatible with LED bulbs.',
+                ],
+            ],
+            [
+                'sku' => 'TEST-PRI-04',
+                'category' => 'prises-interrupteurs',
+                'url_key' => 'prise-exterieure-etanche-ip66',
+                'price' => 140,
+                'image' => 'switch-4.jpg',
+                'install_price' => 60,
+                'delivery_price' => 30,
+                'name' => ['fr' => 'Prise extérieure étanche IP66', 'ar' => 'مقبس خارجي مقاوم للماء IP66', 'en' => 'Outdoor waterproof socket IP66'],
+                'short' => [
+                    'fr' => 'Prise extérieure avec couvercle de protection, résiste à la pluie et à la poussière.',
+                    'ar' => 'مقبس خارجي مع غطاء حماية، يقاوم المطر والغبار.',
+                    'en' => 'Outdoor socket with protective cover, resists rain and dust.',
+                ],
+                'description' => [
+                    'fr' => 'Une prise extérieure étanche IP66 avec couvercle rabattable : idéale pour le jardin, la terrasse ou le balcon.',
+                    'ar' => 'مقبس خارجي مقاوم للماء IP66 مع غطاء قابل للطي: مثالي للحديقة أو الشرفة.',
+                    'en' => 'An IP66 waterproof outdoor socket with a flip cover: ideal for the garden, terrace or balcony.',
+                ],
+            ],
+            [
+                'sku' => 'TEST-POM-01',
+                'category' => 'pompes',
+                'url_key' => 'pompe-immergee-1hp',
+                'price' => 1450,
+                'image' => 'pump-1.jpg',
+                'install_price' => 300,
+                'delivery_price' => 100,
+                'name' => ['fr' => 'Pompe immergée 1 HP', 'ar' => 'مضخة غاطسة 1 حصان', 'en' => 'Submersible pump 1 HP'],
+                'short' => [
+                    'fr' => 'Pompe immergée inox 1 HP pour puits, débit élevé, silencieuse.',
+                    'ar' => 'مضخة غاطسة من الستانلس 1 حصان للآبار، تدفق عال، هادئة.',
+                    'en' => 'Stainless steel submersible pump 1 HP for wells, high flow, quiet.',
+                ],
+                'description' => [
+                    'fr' => 'Une pompe immergée en inox 1 HP pour les puits : débit élevé, fonctionnement silencieux, longue durée de vie.',
+                    'ar' => 'مضخة غاطسة من الستانلس ستيل 1 حصان للآبار: تدفق عال، تشغيل هادئ، عمر طويل.',
+                    'en' => 'A stainless steel submersible pump 1 HP for wells: high flow, quiet operation, long life.',
+                ],
+            ],
+            [
+                'sku' => 'TEST-POM-02',
+                'category' => 'pompes',
+                'url_key' => 'pompe-surface-1hp',
+                'price' => 980,
+                'image' => 'pump-2.jpg',
+                'install_price' => 250,
+                'delivery_price' => 80,
+                'name' => ['fr' => 'Pompe de surface 1 HP', 'ar' => 'مضخة سطحية 1 حصان', 'en' => 'Surface pump 1 HP'],
+                'short' => [
+                    'fr' => 'Pompe de surface 1 HP pour l\'arrosage et l\'alimentation en eau de la maison.',
+                    'ar' => 'مضخة سطحية 1 حصان للري وتزويد المنزل بالماء.',
+                    'en' => 'Surface pump 1 HP for watering and home water supply.',
+                ],
+                'description' => [
+                    'fr' => 'Une pompe de surface 1 HP pour arroser le jardin ou alimenter la maison en eau. Amorçage facile, moteur protégé.',
+                    'ar' => 'مضخة سطحية 1 حصان لري الحديقة أو تزويد المنزل بالماء. تشغيل سهل ومحرك محمي.',
+                    'en' => 'A surface pump 1 HP to water the garden or supply the home with water. Easy priming, protected motor.',
+                ],
+            ],
+            [
+                'sku' => 'TEST-POM-03',
+                'category' => 'pompes',
+                'url_key' => 'pompe-piscine-075hp',
+                'price' => 1650,
+                'image' => 'pump-3.jpg',
+                'install_price' => 350,
+                'delivery_price' => 100,
+                'name' => ['fr' => 'Pompe de piscine 0,75 HP', 'ar' => 'مضخة مسبح 0.75 حصان', 'en' => 'Pool pump 0.75 HP'],
+                'short' => [
+                    'fr' => 'Pompe de piscine 0,75 HP avec préfiltre, silencieuse et économique.',
+                    'ar' => 'مضخة مسبح 0.75 حصان مع فلتر أولي، هادئة واقتصادية.',
+                    'en' => 'Pool pump 0.75 HP with prefilter, quiet and economical.',
+                ],
+                'description' => [
+                    'fr' => 'Une pompe de piscine 0,75 HP avec préfiltre transparent : filtration efficace, fonctionnement silencieux.',
+                    'ar' => 'مضخة مسبح 0.75 حصان مع فلتر أولي شفاف: ترشيح فعال وتشغيل هادئ.',
+                    'en' => 'A pool pump 0.75 HP with a transparent prefilter: efficient filtration, quiet operation.',
+                ],
+            ],
+            [
+                'sku' => 'TEST-POM-04',
+                'category' => 'pompes',
+                'url_key' => 'surpresseur-automatique',
+                'price' => 1250,
+                'image' => 'pump-4.jpg',
+                'install_price' => 300,
+                'delivery_price' => 80,
+                'name' => ['fr' => 'Surpresseur automatique', 'ar' => 'معزز ضغط أوتوماتيكي', 'en' => 'Automatic booster pump'],
+                'short' => [
+                    'fr' => 'Surpresseur automatique avec réservoir, pression constante dans toute la maison.',
+                    'ar' => 'معزز ضغط أوتوماتيكي مع خزان، ضغط ثابت في كل المنزل.',
+                    'en' => 'Automatic booster with tank, constant pressure throughout the house.',
+                ],
+                'description' => [
+                    'fr' => 'Un surpresseur automatique avec réservoir : une pression d\'eau constante dans toute la maison, démarrage et arrêt automatiques.',
+                    'ar' => 'معزز ضغط أوتوماتيكي مع خزان: ضغط ماء ثابت في كل المنزل، تشغيل وإيقاف تلقائيان.',
+                    'en' => 'An automatic booster pump with tank: constant water pressure throughout the house, automatic start and stop.',
+                ],
+            ],
+            [
+                'sku' => 'TEST-MDF-01',
+                'category' => 'meubles-mdf',
+                'url_key' => 'meuble-tv-mdf-chene',
+                'price' => 2400,
+                'image' => 'mdf-1.jpg',
+                'install_price' => 200,
+                'delivery_price' => 150,
+                'name' => ['fr' => 'Meuble TV MDF chêne', 'ar' => 'وحدة تلفاز MDF بلوط', 'en' => 'Oak MDF TV unit'],
+                'short' => [
+                    'fr' => 'Meuble TV en MDF chêne, niches ouvertes et tiroirs, fabrication sur mesure.',
+                    'ar' => 'وحدة تلفاز من MDF البلوط، تجاويف مفتوحة وأدراج، صناعة حسب الطلب.',
+                    'en' => 'Oak MDF TV unit, open niches and drawers, made to order.',
+                ],
+                'description' => [
+                    'fr' => 'Un meuble TV en MDF chêne avec niches ouvertes et tiroirs. Fabriqué sur mesure dans notre atelier, finitions soignées.',
+                    'ar' => 'وحدة تلفاز من MDF البلوط مع تجاويف مفتوحة وأدراج. تصنع حسب الطلب في ورشتنا، بتشطيبات متقنة.',
+                    'en' => 'An oak MDF TV unit with open niches and drawers. Made to order in our workshop, careful finishes.',
+                ],
+            ],
+            [
+                'sku' => 'TEST-MDF-02',
+                'category' => 'meubles-mdf',
+                'url_key' => 'table-basse-mdf-dore',
+                'price' => 950,
+                'image' => 'mdf-2.jpg',
+                'install_price' => 100,
+                'delivery_price' => 80,
+                'name' => ['fr' => 'Table basse MDF + doré', 'ar' => 'طاولة قهوة MDF + ذهبي', 'en' => 'MDF coffee table + gold'],
+                'short' => [
+                    'fr' => 'Table basse MDF plateau blanc et pieds dorés, design moderne.',
+                    'ar' => 'طاولة قهوة MDF سطح أبيض وأرجل ذهبية، تصميم عصري.',
+                    'en' => 'MDF coffee table, white top and gold legs, modern design.',
+                ],
+                'description' => [
+                    'fr' => 'Une table basse moderne : plateau MDF blanc et pieds en métal doré. Solide, élégante, facile à nettoyer.',
+                    'ar' => 'طاولة قهوة عصرية: سطح MDF أبيض وأرجل معدن ذهبية. متينة وأنيقة وسهلة التنظيف.',
+                    'en' => 'A modern coffee table: white MDF top and gold metal legs. Sturdy, elegant, easy to clean.',
+                ],
+            ],
+            [
+                'sku' => 'TEST-MDF-03',
+                'category' => 'meubles-mdf',
+                'url_key' => 'etagere-murale-mdf-3-niches',
+                'price' => 650,
+                'image' => 'mdf-3.jpg',
+                'install_price' => 80,
+                'delivery_price' => 50,
+                'name' => ['fr' => 'Étagère murale MDF 3 niches', 'ar' => 'رف جداري MDF بثلاث تجاويف', 'en' => 'Wall shelf MDF 3 niches'],
+                'short' => [
+                    'fr' => 'Étagère murale MDF 3 niches, blanc et bois, pour salon ou chambre.',
+                    'ar' => 'رف جداري MDF بثلاث تجاويف، أبيض وخشب، للصالون أو الغرفة.',
+                    'en' => 'Wall-mounted MDF shelf with 3 niches, white and wood, for living room or bedroom.',
+                ],
+                'description' => [
+                    'fr' => 'Une étagère murale MDF à 3 niches, blanc et bois : exposez livres, plantes et objets déco.',
+                    'ar' => 'رف جداري MDF بثلاث تجاويف، أبيض وخشب: اعرض كتبك ونباتاتك وأغراض الديكور.',
+                    'en' => 'A wall-mounted MDF shelf with 3 niches, white and wood: display books, plants and decor.',
+                ],
+            ],
+            [
+                'sku' => 'TEST-MDF-04',
+                'category' => 'meubles-mdf',
+                'url_key' => 'console-entree-mdf',
+                'price' => 1200,
+                'image' => 'mdf-4.jpg',
+                'install_price' => 150,
+                'delivery_price' => 80,
+                'name' => ['fr' => 'Console d\'entrée MDF', 'ar' => 'طاولة مدخل MDF', 'en' => 'MDF entryway console'],
+                'short' => [
+                    'fr' => 'Console d\'entrée MDF blanc et chêne, tiroirs et étagère basse.',
+                    'ar' => 'طاولة مدخل MDF أبيض وبلوط، أدراج ورف سفلي.',
+                    'en' => 'MDF entryway console, white and oak, drawers and low shelf.',
+                ],
+                'description' => [
+                    'fr' => 'Une console d\'entrée MDF blanc et chêne avec tiroirs : un accueil soigné dès la porte.',
+                    'ar' => 'طاولة مدخل MDF أبيض وبلوط مع أدراج: استقبال أنيق من الباب.',
+                    'en' => 'A white and oak MDF entryway console with drawers: a neat welcome from the door.',
                 ],
             ],
         ];

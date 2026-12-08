@@ -5,6 +5,7 @@ namespace Simo\Services\Http\Controllers\Shop;
 use Simo\Services\Models\Service;
 use Simo\Services\Repositories\CityPageRepository;
 use Simo\Services\Repositories\ServiceRepository;
+use Webkul\Category\Repositories\CategoryRepository;
 use Webkul\Product\Repositories\ProductRepository;
 use Webkul\Shop\Http\Controllers\Controller;
 
@@ -13,7 +14,8 @@ class ServiceController extends Controller
     public function __construct(
         protected ServiceRepository $serviceRepository,
         protected CityPageRepository $cityPageRepository,
-        protected ProductRepository $productRepository
+        protected ProductRepository $productRepository,
+        protected CategoryRepository $categoryRepository
     ) {}
 
     public function index()
@@ -22,16 +24,46 @@ class ServiceController extends Controller
             'pillars' => collect(Service::CATEGORIES)->mapWithKeys(fn ($label, $category) => [
                 $category => $this->serviceRepository->getActiveByCategory($category),
             ]),
-            'products' => $this->productRepository->getAll([
-                'channel_id' => core()->getCurrentChannel()->id,
-                'status' => 1,
-                'visible_individually' => 1,
-                'limit' => 8,
-                'sort' => 'created_at',
-                'order' => 'desc',
-            ]),
+            'shopCategories' => $this->getShopCategories(),
             'cities' => $this->cityPageRepository->getAllActiveOrdered(),
         ]);
+    }
+
+    /**
+     * Visible shop categories with their product count and a showcase image
+     * taken from the newest product of each category.
+     */
+    protected function getShopCategories(): array
+    {
+        $channelId = core()->getCurrentChannel()->id;
+
+        return $this->categoryRepository->getChildCategories(1)
+            ->where('status', 1)
+            ->sortBy('position')
+            ->values()
+            ->map(function ($category) use ($channelId) {
+                $page = $this->productRepository->getAll([
+                    'channel_id' => $channelId,
+                    'category_id' => $category->id,
+                    'status' => 1,
+                    'visible_individually' => 1,
+                    'limit' => 1,
+                    'sort' => 'created_at',
+                    'order' => 'desc',
+                ]);
+
+                return [
+                    'id' => $category->id,
+                    'name' => $category->name,
+                    'slug' => $category->slug,
+                    'url' => $category->url,
+                    'count' => $page->total(),
+                    'image' => $page->items()[0]->base_image_url ?? null,
+                ];
+            })
+            ->filter(fn ($category) => $category['count'] > 0)
+            ->values()
+            ->all();
     }
 
     public function pillarElectricite()
