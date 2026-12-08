@@ -1,0 +1,165 @@
+@push('meta')
+    <meta name="title" content="@lang('simo-services::app.shop.seo.service.title', ['name' => $service->nameFor(), 'price' => $service->price_from])" />
+    <meta name="description" content="@lang('simo-services::app.shop.seo.service.description', ['name' => $service->nameFor(), 'description' => $service->descriptionFor()])" />
+    <link rel="alternate" hreflang="fr" href="{{ route('simo.services.show', ['slug' => $service->slug]) }}?locale=fr" />
+    <link rel="alternate" hreflang="ar" href="{{ route('simo.services.show', ['slug' => $service->slug]) }}?locale=ar" />
+    <link rel="alternate" hreflang="en" href="{{ route('simo.services.show', ['slug' => $service->slug]) }}?locale=en" />
+@endPush
+
+<x-shop::layouts>
+    <x-slot:title>
+        @lang('simo-services::app.shop.seo.service.title', ['name' => $service->nameFor(), 'price' => $service->price_from])
+    </x-slot>
+
+    <script type="application/ld+json">
+        {!! json_encode([
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'Service',
+                    'name' => $service->nameFor('fr'),
+                    'description' => $service->descriptionFor('fr'),
+                    'areaServed' => $cities->map(fn ($city) => $city->nameFor('fr'))->all(),
+                    'offers' => [
+                        '@type' => 'Offer',
+                        'price' => $service->price_from,
+                        'priceCurrency' => 'MAD',
+                        'priceSpecification' => [
+                            '@type' => 'PriceSpecification',
+                            'price' => $service->price_from,
+                            'priceCurrency' => 'MAD',
+                        ],
+                    ],
+                ],
+                [
+                    '@type' => 'FAQPage',
+                    'mainEntity' => [
+                        ['@type' => 'Question', 'name' => trans('simo-services::app.shop.services.faq.q1'), 'acceptedAnswer' => ['@type' => 'Answer', 'text' => trans('simo-services::app.shop.services.faq.a1')]],
+                        ['@type' => 'Question', 'name' => trans('simo-services::app.shop.services.faq.q2'), 'acceptedAnswer' => ['@type' => 'Answer', 'text' => trans('simo-services::app.shop.services.faq.a2')]],
+                        ['@type' => 'Question', 'name' => trans('simo-services::app.shop.services.faq.q3'), 'acceptedAnswer' => ['@type' => 'Answer', 'text' => trans('simo-services::app.shop.services.faq.a3')]],
+                    ],
+                ],
+                [
+                    '@type' => 'BreadcrumbList',
+                    'itemListElement' => [
+                        ['@type' => 'ListItem', 'position' => 1, 'name' => trans('simo-services::app.shop.nav.services'), 'item' => route('simo.services.index')],
+                        ['@type' => 'ListItem', 'position' => 2, 'name' => trans('simo-services::app.shop.categories.'.$service->category), 'item' => route('simo.services.pillar.'.$service->category)],
+                        ['@type' => 'ListItem', 'position' => 3, 'name' => $service->nameFor('fr'), 'item' => url()->current()],
+                    ],
+                ],
+            ],
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+    </script>
+
+    <div class="mx-auto max-w-7xl px-4 py-10">
+        <p class="text-sm text-gray-500 dark:text-gray-400">
+            <a href="{{ route('simo.services.index') }}" class="underline">@lang('simo-services::app.shop.nav.services')</a>
+            /
+            <a href="{{ route('simo.services.pillar.'.$service->category) }}" class="underline">@lang('simo-services::app.shop.categories.'.$service->category)</a>
+            /
+            {{ $service->nameFor() }}
+        </p>
+
+        <div class="mt-6 grid gap-10 lg:grid-cols-3">
+            <div class="lg:col-span-2">
+                <h1 class="text-3xl font-bold text-gray-900 dark:text-white">
+                    {{ $service->nameFor() }}
+                </h1>
+
+                <p class="mt-4 text-base leading-relaxed text-gray-700 dark:text-gray-300">
+                    {{ $service->descriptionFor() }}
+                </p>
+
+                @if ($service->noteFor())
+                    <div class="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-4 dark:border-amber-700 dark:bg-amber-900/30">
+                        <p class="text-sm font-semibold text-amber-900 dark:text-amber-200">
+                            @lang('simo-services::app.shop.services.note')
+                        </p>
+                        <p class="mt-1 text-sm text-amber-800 dark:text-amber-100">
+                            {{ $service->noteFor() }}
+                        </p>
+                    </div>
+                @endif
+
+                <div class="mt-8 overflow-x-auto rounded-lg border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b border-gray-200 text-left dark:border-gray-700">
+                                <th class="px-4 py-3 font-semibold text-gray-900 dark:text-white">@lang('simo-services::app.shop.nav.services')</th>
+                                <th class="px-4 py-3 font-semibold text-gray-900 dark:text-white">@lang('simo-services::app.shop.services.from')</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="px-4 py-3 font-medium text-gray-900 dark:text-white">{{ $service->nameFor() }}</td>
+                                <td class="whitespace-nowrap px-4 py-3 font-bold text-gray-900 dark:text-white">{{ $service->priceLabel() }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">
+                    @lang('simo-services::app.shop.common.devis-24h') · @lang('simo-services::app.shop.common.no-payment')
+                </p>
+
+                <section class="mt-10">
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white">FAQ</h2>
+
+                    <div class="mt-4 space-y-4">
+                        <div class="rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
+                            <p class="font-semibold text-gray-900 dark:text-white">@lang('simo-services::app.shop.services.faq.q1')</p>
+                            <p class="mt-1 text-sm text-gray-600 dark:text-gray-300">@lang('simo-services::app.shop.services.faq.a1')</p>
+                        </div>
+
+                        <div class="rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
+                            <p class="font-semibold text-gray-900 dark:text-white">@lang('simo-services::app.shop.services.faq.q2')</p>
+                            <p class="mt-1 text-sm text-gray-600 dark:text-gray-300">@lang('simo-services::app.shop.services.faq.a2')</p>
+                        </div>
+
+                        <div class="rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
+                            <p class="font-semibold text-gray-900 dark:text-white">@lang('simo-services::app.shop.services.faq.q3')</p>
+                            <p class="mt-1 text-sm text-gray-600 dark:text-gray-300">@lang('simo-services::app.shop.services.faq.a3')</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div>
+                <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+                    <p class="text-2xl font-bold text-gray-900 dark:text-white">
+                        {{ $service->priceLabel() }}
+                    </p>
+
+                    <a
+                        href="{{ route('simo.reservations.create', ['service' => $service->slug]) }}"
+                        class="mt-4 block rounded-md bg-gray-900 px-4 py-3 text-center text-sm font-semibold text-white hover:bg-gray-700 dark:bg-white dark:text-gray-900"
+                    >
+                        @lang('simo-services::app.shop.services.book')
+                    </a>
+
+                    <div class="mt-3">
+                        @include('simo-services::shop.partials.whatsapp-button')
+                    </div>
+
+                    <p class="mt-4 text-xs text-gray-500 dark:text-gray-400">
+                        @lang('simo-services::app.shop.common.no-payment')
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        @if ($related->count())
+            <section class="mt-12">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+                    @lang('simo-services::app.shop.categories.'.$service->category)
+                </h2>
+
+                <div class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($related->take(6) as $relatedService)
+                        @include('simo-services::shop.partials.service-card', ['service' => $relatedService])
+                    @endforeach
+                </div>
+            </section>
+        @endif
+    </div>
+</x-shop::layouts>

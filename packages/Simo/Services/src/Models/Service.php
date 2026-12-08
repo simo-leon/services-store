@@ -1,0 +1,121 @@
+<?php
+
+namespace Simo\Services\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Service extends Model
+{
+    protected $table = 'simo_services';
+
+    protected $fillable = [
+        'code',
+        'category',
+        'slug',
+        'price_from',
+        'unit',
+        'sort_order',
+        'is_active',
+        'name',
+        'description',
+        'note',
+    ];
+
+    protected $casts = [
+        'name' => 'array',
+        'description' => 'array',
+        'note' => 'array',
+        'price_from' => 'integer',
+        'sort_order' => 'integer',
+        'is_active' => 'boolean',
+    ];
+
+    public const CATEGORIES = [
+        'electricite' => 'Électricité',
+        'mdf' => 'Menuiserie MDF',
+        'salon' => 'Aménagement salon',
+    ];
+
+    public const CATEGORY_SLUGS = [
+        'electricite' => 'electricite',
+        'mdf' => 'menuiserie-mdf',
+        'salon' => 'amenagement-salon',
+    ];
+
+    /**
+     * Translated text with fallback: requested locale → fr → en → first value.
+     */
+    public function text(string $field, ?string $locale = null): string
+    {
+        $locale = $locale ?: app()->getLocale();
+
+        $values = $this->{$field} ?? [];
+
+        if (! is_array($values)) {
+            return (string) $values;
+        }
+
+        return $values[$locale]
+            ?? $values['fr']
+            ?? $values['en']
+            ?? $values['ar']
+            ?? (string) reset($values);
+    }
+
+    public function nameFor(?string $locale = null): string
+    {
+        return $this->text('name', $locale);
+    }
+
+    public function descriptionFor(?string $locale = null): string
+    {
+        return $this->text('description', $locale);
+    }
+
+    public function noteFor(?string $locale = null): string
+    {
+        return $this->text('note', $locale);
+    }
+
+    /**
+     * "à partir de X DH" label, localized.
+     */
+    public function priceLabel(?string $locale = null): string
+    {
+        $locale = $locale ?: app()->getLocale();
+
+        if (! $this->price_from) {
+            return __('simo-services::app.shop.services.price_on_quote', [], $locale);
+        }
+
+        $label = __('simo-services::app.shop.services.from_price', [
+            'price' => number_format($this->price_from, 0, ',', ' '),
+        ], $locale);
+
+        $unit = $this->unit
+            ? __('simo-services::app.shop.services.unit_'.$this->unit, [], $locale)
+            : '';
+
+        return $unit !== '' ? $label.' '.$unit : $label;
+    }
+
+    public function reservations()
+    {
+        return $this->hasMany(Reservation::class, 'service_id');
+    }
+
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', true);
+    }
+
+    public function scopeOrdered($query)
+    {
+        return $query->orderBy('sort_order')->orderBy('id');
+    }
+
+    public function scopeOfCategory($query, string $category)
+    {
+        return $query->where('category', $category);
+    }
+}

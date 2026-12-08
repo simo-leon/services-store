@@ -1,0 +1,85 @@
+<x-admin::layouts>
+    <x-slot:title>
+        {{ $reservation->reference }}
+    </x-slot>
+
+    <div class="flex items-center justify-between">
+        <p class="text-xl font-bold text-gray-800 dark:text-white">
+            {{ $reservation->reference }}
+        </p>
+
+        <a href="{{ route('admin.simo.services.reservations.index') }}" class="text-sm font-medium text-gray-700 underline dark:text-gray-300">
+            ← @lang('simo-services::app.admin.reservations.title')
+        </a>
+    </div>
+
+    <div class="mt-4 grid gap-6 lg:grid-cols-2">
+        <div class="rounded-lg border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800">
+            <dl class="space-y-3 text-sm">
+                <div class="flex justify-between border-b border-gray-100 pb-2 dark:border-gray-700">
+                    <dt class="font-medium text-gray-500 dark:text-gray-400">@lang('simo-services::app.admin.reservations.table.service')</dt>
+                    <dd class="text-gray-900 dark:text-white">{{ $reservation->service_label }}</dd>
+                </div>
+                <div class="flex justify-between border-b border-gray-100 pb-2 dark:border-gray-700">
+                    <dt class="font-medium text-gray-500 dark:text-gray-400">@lang('simo-services::app.admin.reservations.table.customer')</dt>
+                    <dd class="text-gray-900 dark:text-white">{{ $reservation->customer_name }}</dd>
+                </div>
+                <div class="flex justify-between border-b border-gray-100 pb-2 dark:border-gray-700">
+                    <dt class="font-medium text-gray-500 dark:text-gray-400">@lang('simo-services::app.admin.reservations.table.phone')</dt>
+                    <dd class="text-gray-900 dark:text-white">
+                        <a href="tel:{{ $reservation->phone }}" class="underline">{{ $reservation->phone }}</a>
+                    </dd>
+                </div>
+                <div class="flex justify-between border-b border-gray-100 pb-2 dark:border-gray-700">
+                    <dt class="font-medium text-gray-500 dark:text-gray-400">@lang('simo-services::app.admin.reservations.table.city')</dt>
+                    <dd class="text-gray-900 dark:text-white">{{ $reservation->city }}</dd>
+                </div>
+                <div class="flex justify-between border-b border-gray-100 pb-2 dark:border-gray-700">
+                    <dt class="font-medium text-gray-500 dark:text-gray-400">@lang('simo-services::app.admin.reservations.table.date')</dt>
+                    <dd class="text-gray-900 dark:text-white">{{ $reservation->service_date->format('Y-m-d') }} · {{ $reservation->time_slot }}</dd>
+                </div>
+                <div class="flex justify-between border-b border-gray-100 pb-2 dark:border-gray-700">
+                    <dt class="font-medium text-gray-500 dark:text-gray-400">@lang('simo-services::app.admin.reservations.table.created')</dt>
+                    <dd class="text-gray-900 dark:text-white">{{ $reservation->created_at->format('Y-m-d H:i') }}</dd>
+                </div>
+                @if ($reservation->notes)
+                    <div>
+                        <dt class="font-medium text-gray-500 dark:text-gray-400">@lang('simo-services::app.admin.reservations.notes')</dt>
+                        <dd class="mt-1 text-gray-900 dark:text-white">{{ $reservation->notes }}</dd>
+                    </div>
+                @endif
+            </dl>
+        </div>
+
+        <div class="rounded-lg border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800">
+            <form method="POST" action="{{ route('admin.simo.services.reservations.update', ['id' => $reservation->id]) }}" class="space-y-4">
+                @csrf
+                @method('PUT')
+
+                <div>
+                    <label for="status" class="block text-sm font-medium text-gray-900 dark:text-white">
+                        @lang('simo-services::app.admin.reservations.table.status')
+                    </label>
+                    <select name="status" id="status" class="mt-1 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white">
+                        @foreach ($statuses as $status)
+                            <option value="{{ $status }}" {{ $reservation->status === $status ? 'selected' : '' }}>
+                                @lang('simo-services::app.admin.reservations.status.'.$status)
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div>
+                    <label for="admin_note" class="block text-sm font-medium text-gray-900 dark:text-white">
+                        @lang('simo-services::app.admin.reservations.admin-note')
+                    </label>
+                    <textarea name="admin_note" id="admin_note" rows="4" class="mt-1 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white">{{ old('admin_note', $reservation->admin_note) }}</textarea>
+                </div>
+
+                <button type="submit" class="rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white dark:bg-white dark:text-gray-900">
+                    @lang('simo-services::app.admin.reservations.save')
+                </button>
+            </form>
+        </div>
+    </div>
+</x-admin::layouts>

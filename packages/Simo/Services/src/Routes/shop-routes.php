@@ -1,0 +1,38 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use Simo\Services\Http\Controllers\Shop\CityController;
+use Simo\Services\Http\Controllers\Shop\GuideController;
+use Simo\Services\Http\Controllers\Shop\PageController;
+use Simo\Services\Http\Controllers\Shop\ReservationController;
+use Simo\Services\Http\Controllers\Shop\ServiceController;
+use Simo\Services\Http\Controllers\Shop\SitemapController;
+
+Route::group(['prefix' => 'services'], function () {
+    Route::get('', [ServiceController::class, 'index'])->name('simo.services.index');
+
+    Route::get('electricite', [ServiceController::class, 'pillarElectricite'])
+        ->name('simo.services.pillar.electricite');
+
+    Route::get('menuiserie-mdf', [ServiceController::class, 'pillarMdf'])
+        ->name('simo.services.pillar.mdf');
+
+    Route::get('amenagement-salon', [ServiceController::class, 'pillarSalon'])
+        ->name('simo.services.pillar.salon');
+
+    Route::get('{slug}', [ServiceController::class, 'show'])->name('simo.services.show');
+});
+
+Route::get('reservation', [ReservationController::class, 'create'])->name('simo.reservations.create');
+Route::post('reservation', [ReservationController::class, 'store'])->name('simo.reservations.store');
+Route::get('reservation/{reference}', [ReservationController::class, 'confirmation'])->name('simo.reservations.confirmation');
+
+Route::get('villes/{slug}', [CityController::class, 'show'])->name('simo.cities.show');
+Route::get('guides/{slug}', [GuideController::class, 'show'])->name('simo.guides.show');
+
+Route::get('comment-ca-marche', [PageController::class, 'howItWorks'])->name('simo.pages.how-it-works');
+Route::get('realisations', [PageController::class, 'realisations'])->name('simo.pages.realisations');
+Route::get('avis', [PageController::class, 'reviews'])->name('simo.pages.reviews');
+Route::get('zones-intervention', [PageController::class, 'zones'])->name('simo.pages.zones');
+
+Route::get('sitemap-services.xml', [SitemapController::class, 'index'])->name('simo.sitemap');
