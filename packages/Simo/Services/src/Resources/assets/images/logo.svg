@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" role="img" aria-label="Services">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#1f2937"/>
+  <path d="M36 12 L20 36 h10 L28 52 L46 28 h-10 z" fill="#f59e0b"/>
+  <text x="74" y="41" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#1f2937">Services</text>
+</svg>

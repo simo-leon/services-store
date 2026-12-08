@@ -34,12 +34,24 @@ class Service extends Model
         'electricite' => 'Électricité',
         'mdf' => 'Menuiserie MDF',
         'salon' => 'Aménagement salon',
+        'climatisation' => 'Climatisation',
+        'design' => 'Design maison complète',
+        'industrie' => 'Électricité industrielle',
+        'maintenance' => 'Maintenance',
+        'piscines' => 'Piscines',
+        'puits' => 'Puits',
     ];
 
     public const CATEGORY_SLUGS = [
         'electricite' => 'electricite',
         'mdf' => 'menuiserie-mdf',
         'salon' => 'amenagement-salon',
+        'climatisation' => 'climatisation',
+        'design' => 'conception-maison',
+        'industrie' => 'electricite-industrielle',
+        'maintenance' => 'maintenance',
+        'piscines' => 'piscines',
+        'puits' => 'puits',
     ];
 
     /**
@@ -102,6 +114,14 @@ class Service extends Model
     public function reservations()
     {
         return $this->hasMany(Reservation::class, 'service_id');
+    }
+
+    /**
+     * Published package image for this service category.
+     */
+    public function imageUrl(): string
+    {
+        return asset('vendor/simo-services/images/'.$this->category.'.jpg');
     }
 
     public function scopeActive($query)

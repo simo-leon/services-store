@@ -3,13 +3,15 @@
     <meta name="description" content="@lang('simo-services::app.shop.seo.reservation.description')" />
 @endPush
 
-<x-shop::layouts>
+<x-shop::layouts :has-feature="false">
     <x-slot:title>
         @lang('simo-services::app.shop.seo.reservation.title')
     </x-slot>
 
-    <div class="mx-auto max-w-2xl px-4 py-10">
-        <h1 class="text-3xl font-bold text-gray-900 dark:text-white">
+    <div class="mx-auto max-w-2xl px-4 py-6 md:py-10">
+        <img src="{{ asset('vendor/simo-services/images/hero.jpg') }}" alt="@lang('simo-services::app.shop.reservations.title')" class="w-full rounded-2xl object-cover" />
+
+        <h1 class="mt-6 text-3xl font-bold text-gray-900 dark:text-white">
             @lang('simo-services::app.shop.reservations.title')
         </h1>
 
@@ -99,7 +101,7 @@
                 <textarea name="notes" id="notes" rows="3" maxlength="1000" placeholder="@lang('simo-services::app.shop.reservations.form.notes-placeholder')" class="mt-1 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white">{{ old('notes') }}</textarea>
             </div>
 
-            <button type="submit" class="w-full rounded-md bg-gray-900 px-4 py-3 text-sm font-semibold text-white hover:bg-gray-700 dark:bg-white dark:text-gray-900">
+            <button type="submit" class="w-full rounded-md bg-amber-500 px-4 py-3 text-sm font-semibold text-white hover:bg-amber-600">
                 @lang('simo-services::app.shop.reservations.form.submit')
             </button>
 

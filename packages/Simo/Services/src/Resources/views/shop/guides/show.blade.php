@@ -6,7 +6,7 @@
     <link rel="alternate" hreflang="en" href="{{ route('simo.guides.show', ['slug' => $slug]) }}?locale=en" />
 @endPush
 
-<x-shop::layouts>
+<x-shop::layouts :has-feature="false">
     <x-slot:title>
         @lang('simo-services::app.shop.seo.guide.'.$slug.'.title')
     </x-slot>

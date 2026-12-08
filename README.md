@@ -132,11 +132,16 @@ Vérifier : `php artisan bagisto:translations:check`.
 ## Commandes utiles
 
 ```bash
-php artisan simo:services-install   # migrate + seed du package
+php artisan simo:services-install   # migrate + seed du package + publication des images
+php artisan simo:services-test-data # MAD + arabe par défaut + logo + catégories/produits de test + désactivation du catalogue démo
 php artisan bagisto:translations:check
 vendor/bin/pint --dirty             # style du code modifié
 php artisan optimize:clear          # après chaque changement de config/code
 ```
+
+La page d'accueil `/` redirige vers `/services` (règle dans le `.htaccess` à la
+racine du projet, à déployer avec le reste). Les images du package sont publiées
+dans `public/vendor/simo-services/images` par `simo:services-install`.
 
 Pour le serveur de test local, `php artisan serve` marche. Si on utilise
 `php -S` directement, il faut le fichier `router.php` (à la racine du projet)
