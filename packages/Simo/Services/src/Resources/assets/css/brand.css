@@ -1,0 +1,30 @@
+:root {
+    --darlux-navy: #0B2545;
+    --darlux-amber: #F59E0B;
+    --darlux-amber-dark: #FF8A00;
+}
+
+.bg-darlux-navy {
+    background-color: var(--darlux-navy);
+}
+
+.text-darlux-navy {
+    color: var(--darlux-navy);
+}
+
+.bg-darlux-amber {
+    background-color: var(--darlux-amber);
+}
+
+.text-darlux-amber {
+    color: var(--darlux-amber);
+}
+
+.border-darlux-amber {
+    border-color: var(--darlux-amber);
+}
+
+::selection {
+    background-color: var(--darlux-amber);
+    color: #ffffff;
+}

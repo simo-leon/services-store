@@ -17,7 +17,7 @@
             '@type' => 'BreadcrumbList',
             'itemListElement' => [
                 ['@type' => 'ListItem', 'position' => 1, 'name' => trans('simo-services::app.shop.pages.zones.title'), 'item' => route('simo.pages.zones')],
-                ['@type' => 'ListItem', 'position' => 2, 'name' => $city->nameFor('fr'), 'item' => url()->current()],
+                ['@type' => 'ListItem', 'position' => 2, 'name' => $city->nameFor(), 'item' => url()->current()],
             ],
         ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
     </script>

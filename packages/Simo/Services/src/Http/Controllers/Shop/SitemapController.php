@@ -3,15 +3,20 @@
 namespace Simo\Services\Http\Controllers\Shop;
 
 use Illuminate\Http\Response;
+use Simo\Services\Models\Service;
 use Simo\Services\Repositories\CityPageRepository;
 use Simo\Services\Repositories\ServiceRepository;
+use Webkul\Category\Repositories\CategoryRepository;
+use Webkul\Product\Repositories\ProductRepository;
 use Webkul\Shop\Http\Controllers\Controller;
 
 class SitemapController extends Controller
 {
     public function __construct(
         protected ServiceRepository $serviceRepository,
-        protected CityPageRepository $cityPageRepository
+        protected CityPageRepository $cityPageRepository,
+        protected CategoryRepository $categoryRepository,
+        protected ProductRepository $productRepository
     ) {}
 
     public function index(): Response
@@ -30,6 +35,7 @@ class SitemapController extends Controller
             ['route' => 'simo.pages.how-it-works'],
             ['route' => 'simo.pages.realisations'],
             ['route' => 'simo.pages.zones'],
+            ['route' => 'simo.catalogues.index'],
         ];
 
         foreach (['prix-electricien-maroc', 'prix-placard-dressing-maroc', 'prix-salon-marocain-maroc', 'comment-lire-un-devis'] as $guide) {
@@ -58,6 +64,56 @@ class SitemapController extends Controller
                 'alternates' => $alternates,
             ];
         }
+
+        foreach (array_keys(Service::CATEGORIES) as $pillar) {
+            $urls[] = [
+                'loc' => asset('vendor/simo-services/catalogues/catalogue-'.$pillar.'.pdf'),
+            ];
+        }
+
+        foreach ($this->categoryRepository->getAll(['status' => 1, 'only_children' => true, 'locale' => 'fr', 'limit' => 100]) as $category) {
+            if (! $category->slug) {
+                continue;
+            }
+
+            $alternates = [];
+
+            foreach (['fr', 'ar', 'en'] as $locale) {
+                $alternates[$locale] = url($category->slug).'?locale='.$locale;
+            }
+
+            $urls[] = [
+                'loc' => $alternates['fr'],
+                'alternates' => $alternates,
+            ];
+        }
+
+        $page = 1;
+
+        do {
+            request()->merge(['page' => $page]);
+
+            $products = $this->productRepository->getAll(['status' => 1, 'limit' => 48]);
+
+            foreach ($products->items() as $product) {
+                if (! $product->url_key) {
+                    continue;
+                }
+
+                $alternates = [];
+
+                foreach (['fr', 'ar', 'en'] as $locale) {
+                    $alternates[$locale] = url($product->url_key).'?locale='.$locale;
+                }
+
+                $urls[] = [
+                    'loc' => $alternates['fr'],
+                    'alternates' => $alternates,
+                ];
+            }
+
+            $page++;
+        } while ($products->hasMorePages());
 
         return response()
             ->view('simo-services::shop.sitemap', ['urls' => $urls])

@@ -6,11 +6,13 @@ return [
             'services' => 'Services',
             'reservations' => 'Reservations',
             'catalogue' => 'Services catalogue',
+            'inquiries' => 'Free consultations',
         ],
         'menu' => [
             'services' => 'Services',
             'reservations' => 'Reservations',
             'catalogue' => 'Services catalogue',
+            'inquiries' => 'Free consultations',
         ],
         'reservations' => [
             'title' => 'Reservations',
@@ -37,6 +39,7 @@ return [
                 'done' => 'Done',
                 'cancelled' => 'Cancelled',
             ],
+            'files' => 'Design files',
         ],
         'services' => [
             'title' => 'Services catalogue',
@@ -48,6 +51,23 @@ return [
                 'category' => 'Category',
                 'price' => 'From (DH)',
                 'active' => 'Active',
+            ],
+        ],
+        'inquiries' => [
+            'title' => 'Free consultations',
+            'empty' => 'No inquiries yet.',
+            'updated' => 'Inquiry updated.',
+            'mark-answered' => 'Mark as answered',
+            'table' => [
+                'name' => 'Name',
+                'phone' => 'Phone',
+                'question' => 'Question',
+                'status' => 'Status',
+                'created' => 'Created',
+            ],
+            'status' => [
+                'new' => 'New',
+                'answered' => 'Answered',
             ],
         ],
     ],
@@ -88,7 +108,7 @@ return [
             'home' => 'Home',
         ],
         'hub' => [
-            'title' => 'Electricity, MDF woodwork, air conditioning and home design in Casablanca',
+            'title' => 'DarLux | Electricity, MDF carpentry, air conditioning and home design in Casablanca',
             'subtitle' => 'One company, one team. Book a visit, get a written quote within 24 hours, pay on delivery — no online payment.',
             'electricite' => 'Electricity',
             'electricite-desc' => 'Repairs, new points, LED spots, panels and safety.',
@@ -128,6 +148,12 @@ return [
             'how-title' => 'How it works',
             'cta' => 'Book a visit',
             'cities-title' => 'Where we work',
+            'catalogues-title' => 'PDF catalogues to download',
+            'catalogues-subtitle' => 'Download each service catalogue to your phone: services and prices, to keep offline.',
+            'catalogues-cta' => 'View the catalogues',
+            'inquiry-title' => 'Free consultation — ask before you decide',
+            'inquiry-subtitle' => 'A question about a service or a price? Send it free, with no commitment. We answer by WhatsApp or phone.',
+            'inquiry-whatsapp' => 'Or ask us directly on WhatsApp',
         ],
         'categories' => [
             'electricite' => 'Electricity',
@@ -207,6 +233,8 @@ return [
                 'notes' => 'Describe your need (optional)',
                 'notes-placeholder' => 'Example: I want a TV unit 2.5 m long, with hidden LED, in Maârif.',
                 'submit' => 'Confirm my booking',
+                'design-files' => 'Send your design (optional)',
+                'design-files-hint' => 'A photo of your salon, a sketch or a PDF plan — up to 5 files, 5 MB each. We review it with you before starting.',
             ],
             'created' => 'Your booking is saved. We will call you to confirm the visit.',
             'phone-invalid' => 'Enter a valid Moroccan number, e.g. 06XXXXXXXX or +2126XXXXXXXX.',
@@ -232,36 +260,72 @@ return [
                 'title' => 'Electrician prices in Morocco',
                 'intro' => 'How much does an electrician cost in Morocco? Real starting prices, what is included, and what changes the final price.',
                 'sections' => [
-                    ['title' => 'What sets the price', 'text' => 'The price depends on the job: replacing a socket takes 20 minutes, finding a fault can take an hour. Travel and diagnosis are included in the quote, never billed as a surprise.'],
-                    ['title' => 'What is included', 'text' => 'Every starting price is labour. Materials (socket, spotlight, breaker) are either supplied by you or added to the quote at their exact price, before we start.'],
-                    ['title' => 'How to compare two quotes', 'text' => 'Compare the same thing: labour + materials + travel + deadline. A quote without these four lines is not a quote. Always ask for it in writing, on WhatsApp.'],
+                    [
+                        'title' => 'What sets the price',
+                        'text' => 'The price depends on the job: replacing a socket takes 20 minutes, finding a fault can take an hour. Travel and diagnosis are included in the quote, never billed as a surprise.',
+                    ],
+                    [
+                        'title' => 'What is included',
+                        'text' => 'Every starting price is labour. Materials (socket, spotlight, breaker) are either supplied by you or added to the quote at their exact price, before we start.',
+                    ],
+                    [
+                        'title' => 'How to compare two quotes',
+                        'text' => 'Compare the same thing: labour + materials + travel + deadline. A quote without these four lines is not a quote. Always ask for it in writing, on WhatsApp.',
+                    ],
                 ],
             ],
             'prix-placard-dressing-maroc' => [
                 'title' => 'Wardrobe and dressing prices in Morocco',
                 'intro' => 'How much does a made-to-measure wardrobe or dressing cost? Prices per m², materials and what to check before you order.',
                 'sections' => [
-                    ['title' => 'What does the price per m² mean?', 'text' => 'The price per m² counts the furniture surface: width × height. A wardrobe 2 m × 2.40 m is 4.8 m². That is the quote base, before accessories.'],
-                    ['title' => 'Melamine or lacquered?', 'text' => 'Melamine is the most common: solid and cheaper. Lacquered is smoother and more elegant, but costs more. Both last years if the fitting is well done.'],
-                    ['title' => 'What to check', 'text' => 'Check the interior layout (hanging rail, drawers, shelves), the hinges, and the deadline. A good quote lists every item with its price.'],
+                    [
+                        'title' => 'What does the price per m² mean?',
+                        'text' => 'The price per m² counts the furniture surface: width × height. A wardrobe 2 m × 2.40 m is 4.8 m². That is the quote base, before accessories.',
+                    ],
+                    [
+                        'title' => 'Melamine or lacquered?',
+                        'text' => 'Melamine is the most common: solid and cheaper. Lacquered is smoother and more elegant, but costs more. Both last years if the fitting is well done.',
+                    ],
+                    [
+                        'title' => 'What to check',
+                        'text' => 'Check the interior layout (hanging rail, drawers, shelves), the hinges, and the deadline. A good quote lists every item with its price.',
+                    ],
                 ],
             ],
             'prix-salon-marocain-maroc' => [
                 'title' => 'Moroccan salon furnishing prices',
                 'intro' => 'How much does it cost to furnish a Moroccan salon? Packs, MDF, electricity and lighting — with real starting prices.',
                 'sections' => [
-                    ['title' => 'What is a salon pack?', 'text' => 'A pack groups the TV unit, wall cladding, lighting and electricity into one offer, with one price and one quote. It costs less than each item separately.'],
-                    ['title' => 'Essential, Comfort or Premium?', 'text' => 'Essential (7,900 DH): the basics, well finished. Comfort (14,900 DH): the complete salon, most requested. Premium (24,900 DH): the complete salon with lacquered finishes and a wardrobe or bookcase.'],
-                    ['title' => 'The deadline', 'text' => 'Allow 1 to 2 weeks between the visit and delivery, depending on the salon size and finishes. The written quote gives the exact deadline before we start.'],
+                    [
+                        'title' => 'What is a salon pack?',
+                        'text' => 'A pack groups the TV unit, wall cladding, lighting and electricity into one offer, with one price and one quote. It costs less than each item separately.',
+                    ],
+                    [
+                        'title' => 'Essential, Comfort or Premium?',
+                        'text' => 'Essential (7,900 DH): the basics, well finished. Comfort (14,900 DH): the complete salon, most requested. Premium (24,900 DH): the complete salon with lacquered finishes and a wardrobe or bookcase.',
+                    ],
+                    [
+                        'title' => 'The deadline',
+                        'text' => 'Allow 1 to 2 weeks between the visit and delivery, depending on the salon size and finishes. The written quote gives the exact deadline before we start.',
+                    ],
                 ],
             ],
             'comment-lire-un-devis' => [
                 'title' => 'How to read a quote',
                 'intro' => 'A good quote says the price, the deadline, what is included and what is not. Here is how to read one — and what to ask before you sign.',
                 'sections' => [
-                    ['title' => 'The 4 mandatory lines', 'text' => 'A quote must say: the total price, the deadline, what is included, what is not. If a line is missing, ask for it before you sign.'],
-                    ['title' => 'The 50% MDF advance', 'text' => 'MDF is cut to measure and cannot be returned: the 50% advance pays for the material and the cutting. The rest is paid on delivery, after checking.'],
-                    ['title' => 'Questions to ask', 'text' => 'Ask: who supplies the materials? What is the exact deadline? What happens if something goes wrong after delivery? A good craftsman answers clearly, in writing.'],
+                    [
+                        'title' => 'The 4 mandatory lines',
+                        'text' => 'A quote must say: the total price, the deadline, what is included, what is not. If a line is missing, ask for it before you sign.',
+                    ],
+                    [
+                        'title' => 'The 50% MDF advance',
+                        'text' => 'MDF is cut to measure and cannot be returned: the 50% advance pays for the material and the cutting. The rest is paid on delivery, after checking.',
+                    ],
+                    [
+                        'title' => 'Questions to ask',
+                        'text' => 'Ask: who supplies the materials? What is the exact deadline? What happens if something goes wrong after delivery? A good craftsman answers clearly, in writing.',
+                    ],
                 ],
             ],
         ],
@@ -298,60 +362,65 @@ return [
             'no-payment' => 'No online payment — you pay on delivery, after the work.',
             'devis-24h' => 'Written quote within 24h',
             'from-price' => 'From :price DH',
+            'address' => 'Hay El Fellah, Casablanca',
+            'address-label' => 'Address',
+            'phone' => '0664880065',
+            'phone-label' => 'Phone',
+            'free-consultation' => 'Free consultation',
         ],
         'seo' => [
             'hub' => [
-                'title' => 'Electrician & MDF carpenter in Casablanca | Air conditioning & home design',
-                'description' => 'Electricity, made-to-measure MDF, air conditioning and complete home design in Casablanca and 10 cities. Book a visit, written quote within 24 hours, pay on delivery.',
+                'title' => 'DarLux — Electrician and MDF carpenter in Casablanca | Air conditioning and home design',
+                'description' => 'DarLux: electricity, custom MDF, air conditioning and full home design in Casablanca and 10 cities. Book a visit, written quote within 24 hours, pay on delivery.',
             ],
             'pillar' => [
                 'electricite' => [
-                    'title' => 'Electrician in Casablanca | Repairs, LED, panels',
+                    'title' => 'DarLux — Electrician in Casablanca | Repairs, LED, panels',
                     'description' => 'Electrician in Casablanca: repairs, new points, LED spots and panels. From 50 DH. Book a visit, written quote in 24h.',
                 ],
                 'mdf' => [
-                    'title' => 'MDF carpenter in Casablanca | TV unit, wardrobe, dressing',
+                    'title' => 'DarLux — MDF carpenter in Casablanca | TV unit, wardrobe, dressing',
                     'description' => 'Made-to-measure MDF in Casablanca: TV unit from 2,500 DH, wardrobe from 2,200 DH/m², dressing from 2,800 DH/m². Book a visit.',
                 ],
                 'salon' => [
-                    'title' => 'Salon furnishing in Casablanca | Packs from 7,900 DH',
+                    'title' => 'DarLux — Salon furnishing in Casablanca | Packs from 7,900 DH',
                     'description' => 'Complete Moroccan salon furnishing in Casablanca: MDF + electricity + LED. Packs from 7,900 DH. Book a visit, written quote in 24h.',
                 ],
                 'climatisation' => [
-                    'title' => 'Air conditioning in Casablanca | Installation, servicing, repair',
+                    'title' => 'DarLux — Air conditioning in Casablanca | Installation, servicing, repair',
                     'description' => 'Air conditioner installation from 400 DH in Casablanca: split installation, servicing from 200 DH, repair from 150 DH. Book a visit, written quote within 24 hours.',
                 ],
                 'design' => [
-                    'title' => 'Complete home design in Casablanca | Designed from scratch, fully furnished',
+                    'title' => 'DarLux — Complete home design in Casablanca | Designed from scratch, fully furnished',
                     'description' => 'Complete home design in Casablanca: your whole home designed from scratch with all the furniture. One team, one plan, one quote. Book a visit.',
                 ],
                 'industrie' => [
-                    'title' => 'Industrial electricity in Casablanca | Installations, panels, cabling',
+                    'title' => 'DarLux — Industrial electricity in Casablanca | Installations, panels, cabling',
                     'description' => 'Industrial electrical work in Casablanca: installations, panels and cabling for workshops and factories. Quote after a technical visit.',
                 ],
                 'maintenance' => [
-                    'title' => 'Maintenance in Casablanca | Contracts, inspections, emergency repair',
+                    'title' => 'DarLux — Maintenance in Casablanca | Contracts, inspections, emergency repair',
                     'description' => 'Maintenance in Casablanca: maintenance contracts, preventive inspections from 300 DH and emergency repairs from 200 DH. Book a visit.',
                 ],
                 'piscines' => [
-                    'title' => 'Swimming pools in Casablanca | Construction, cleaning, servicing',
+                    'title' => 'DarLux — Swimming pools in Casablanca | Construction, cleaning, servicing',
                     'description' => 'Swimming pools in Casablanca: construction, cleaning from 300 DH and pump servicing from 200 DH. Book a visit, written quote within 24 hours.',
                 ],
                 'puits' => [
-                    'title' => 'Wells in Casablanca | Well repair & pump installation',
+                    'title' => 'DarLux — Wells in Casablanca | Well repair & pump installation',
                     'description' => 'Well repair from 500 DH and well pump installation from 800 DH in Casablanca. Book a visit, written quote within 24 hours.',
                 ],
             ],
             'service' => [
-                'title' => ':name in Casablanca — from :price DH',
-                'description' => ':name in Casablanca and 10 cities. :description',
+                'title' => ':name | DarLux — Casablanca, from :price DH',
+                'description' => 'DarLux — :name in Casablanca and 10 cities. :description',
             ],
             'city' => [
-                'title' => 'Electrician & MDF carpenter in :city',
+                'title' => 'DarLux — Electrician & MDF carpenter in :city',
                 'description' => 'Electricity, MDF woodwork and salon furnishing in :city. Travel :travel_fee. Book a visit, written quote in 24h.',
             ],
             'reservation' => [
-                'title' => 'Book a visit | Electrician & MDF in Casablanca',
+                'title' => 'DarLux — Book a visit | Electrician & MDF in Casablanca',
                 'description' => 'Book an electrician or MDF carpenter visit in Casablanca and 10 cities. Pick a date and time slot — no online payment.',
             ],
             'how-it-works' => [
@@ -388,6 +457,40 @@ return [
                     'description' => 'Price, deadline, included and excluded: how to read an electricity or MDF quote — and what to ask before you sign.',
                 ],
             ],
+            'catalogues' => [
+                'title' => 'Service catalogues PDF | DarLux — Casablanca',
+                'description' => 'Download the DarLux catalogues as PDF: electricity, MDF, salons, air conditioning and home design in Casablanca — services and prices, pay on delivery.',
+            ],
+        ],
+        'brand' => [
+            'name' => 'DarLux',
+            'name-latin' => 'DarLux',
+            'tagline' => 'The home, our craft',
+            'quality-title' => 'Quality first',
+            'quality-text' => 'We commit to quality on every job: selected materials, clean finishes and guaranteed work.',
+        ],
+        'inquiries' => [
+            'form' => [
+                'name' => 'Your name',
+                'phone' => 'Phone (WhatsApp)',
+                'question' => 'Your question',
+                'question-placeholder' => 'Example: how much does installing an air conditioner in Maârif cost?',
+                'submit' => 'Send my question for free',
+            ],
+            'created' => 'Your question was received. We will answer soon by WhatsApp or phone.',
+        ],
+        'catalogues' => [
+            'title' => 'Service catalogues',
+            'subtitle' => 'Download each service catalogue as PDF to your phone: all services and prices, with installation and delivery. Keep it and read it offline.',
+            'download' => 'Download PDF',
+            'services-count' => ':count services',
+            'services-title' => 'Services and prices',
+            'cover-title' => 'Catalogue :name',
+            'meta-title' => ':name catalogue | DarLux — Download PDF',
+            'meta-description' => 'Download the :name catalogue as PDF: all services and prices, with installation and delivery. DarLux — Casablanca. Pay on delivery.',
+            'contact-title' => 'Contact us',
+            'contact-site' => 'Website: squidlux.com',
+            'contact-whatsapp' => 'WhatsApp / phone: 0664880065 — Hay El Fellah, Casablanca',
         ],
     ],
 ];

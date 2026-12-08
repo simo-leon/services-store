@@ -19,7 +19,7 @@ class SeedTestDataCommand extends Command
 {
     protected $signature = 'simo:services-test-data';
 
-    protected $description = 'Seed test shop data: MAD currency, Arabic default locale, neutral logo, test categories and products with installation + delivery options, and delete the demo catalogue.';
+    protected $description = 'Seed test shop data: MAD currency, Arabic default locale, DarLux logo, test categories and products with installation + delivery options, and delete the demo catalogue.';
 
     protected CategoryRepository $categoryRepository;
 
@@ -103,28 +103,29 @@ class SeedTestDataCommand extends Command
     }
 
     /**
-     * Store the neutral logo and link it to the channel.
+     * Store the DarLux logo and link it to the channel.
      */
     protected function setupLogo(): void
     {
         $channelId = DB::table('channels')->where('code', 'default')->value('id');
-        $logoPath = 'channel/'.$channelId.'/logo.svg';
-        $source = __DIR__.'/../Resources/assets/images/logo.svg';
+        $imagesDir = __DIR__.'/../Resources/assets/images';
 
-        Storage::put($logoPath, file_get_contents($source));
+        Storage::put('channel/darlux-logo.png', file_get_contents($imagesDir.'/logo.png'));
+        Storage::put('channel/darlux-logo-mark.png', file_get_contents($imagesDir.'/logo-mark.png'));
 
         DB::table('channels')->where('id', $channelId)->update([
-            'logo' => $logoPath,
+            'logo' => 'channel/darlux-logo.png',
+            'favicon' => 'channel/darlux-logo-mark.png',
         ]);
 
         foreach (['fr', 'ar', 'en'] as $locale) {
             DB::table('channel_translations')->updateOrInsert(
                 ['channel_id' => $channelId, 'locale' => $locale],
-                ['logo_alt' => 'Services']
+                ['logo_alt' => 'DarLux']
             );
         }
 
-        $this->info('Neutral logo installed on the channel.');
+        $this->info('DarLux logo installed on the channel.');
     }
 
     /**

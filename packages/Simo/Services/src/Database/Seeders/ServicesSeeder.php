@@ -44,7 +44,7 @@ class ServicesSeeder extends Seeder
                     'en' => 'We find the fault at your home: tripping breaker, partial outage, dead socket. The diagnosis fee is deducted if the work is done the same day.',
                 ],
                 'note' => [
-                    'fr' => 'Main-d\u2019œuvre uniquement. 100 DH déduits si travaux le jour même.',
+                    'fr' => 'Main-d’Åuvre uniquement. 100 DH dÃ©duits si travaux le jour mÃªme.',
                     'ar' => 'اليد العاملة فقط. 100 درهم تخصم إذا تمت الأشغال في نفس اليوم.',
                     'en' => 'Labour only. 100 DH deducted if the work is done the same day.',
                 ],
@@ -61,7 +61,7 @@ class ServicesSeeder extends Seeder
                     'en' => 'Fault finding / short-circuit',
                 ],
                 'description' => [
-                    'fr' => 'Coupure inexpliquée, disjoncteur qui saute sans arrêt, odeur de brûlé : on localise le court-circuit et on sécurise l\u2019installation avant de réparer.',
+                    'fr' => 'Coupure inexpliquÃ©e, disjoncteur qui saute sans arrÃªt, odeur de brÃ»lÃ© : on localise le court-circuit et on sÃ©curise l’installation avant de rÃ©parer.',
                     'ar' => 'انقطاع غير مفهوم، قاطع يفصل باستمرار، رائحة احتراق: نحدد مكان التماس ونؤمن التركيب قبل الإصلاح.',
                     'en' => 'Unexplained outage, breaker tripping constantly, burning smell: we locate the short-circuit and make the installation safe before repairing.',
                 ],
@@ -88,7 +88,7 @@ class ServicesSeeder extends Seeder
                     'en' => 'Broken socket, unresponsive switch, overheating socket: clean, safe replacement, tested before we leave.',
                 ],
                 'note' => [
-                    'fr' => 'Main-d\u2019œuvre uniquement — matériel à part ou dans le devis.',
+                    'fr' => 'Main-d’Åuvre uniquement â matÃ©riel Ã  part ou dans le devis.',
                     'ar' => 'اليد العاملة فقط — المواد منفصلة أو ضمن عرض السعر.',
                     'en' => 'Labour only — materials separate or included in the quote.',
                 ],
@@ -198,7 +198,7 @@ class ServicesSeeder extends Seeder
                     'en' => 'Messy panel, unlabelled breakers, tangled wires: we reorganise, label everything and replace tired breakers.',
                 ],
                 'note' => [
-                    'fr' => 'Main-d\u2019œuvre — matériel selon nombre et type.',
+                    'fr' => 'Main-d’Åuvre â matÃ©riel selon nombre et type.',
                     'ar' => 'اليد العاملة — المواد حسب العدد والنوع.',
                     'en' => 'Labour — materials depending on number and type.',
                 ],
@@ -237,7 +237,7 @@ class ServicesSeeder extends Seeder
                     'en' => 'Residual current breaker (RCD)',
                 ],
                 'description' => [
-                    'fr' => 'Le différentiel protège votre famille contre l\u2019électrocution : recommandé pour chaque ancienne maison qui n\u2019en a pas.',
+                    'fr' => 'Le diffÃ©rentiel protÃ¨ge votre famille contre l’Ã©lectrocution : recommandÃ© pour chaque ancienne maison qui n’en a pas.',
                     'ar' => 'القاطع التفاضلي يحمي عائلتك من الصعق الكهربائي: ينصح به لكل منزل قديم لا يتوفر عليه.',
                     'en' => 'The RCD protects your family against electric shock: recommended for every old house that does not have one.',
                 ],
@@ -261,7 +261,7 @@ class ServicesSeeder extends Seeder
                 'description' => [
                     'fr' => 'Meuble TV en MDF découpé aux mesures exactes de votre mur : niches, LED cachée, passages de câbles invisibles.',
                     'ar' => 'وحدة تلفاز من MDF مقطوعة حسب مقاسات حائطك بالضبط: تجاويف، LED مخفي، وممرات كابلات غير مرئية.',
-                    'en' => 'MDF TV unit cut to your wall\u2019s exact measurements: niches, hidden LED, invisible cable runs.',
+                    'en' => 'MDF TV unit cut to your wall’s exact measurements: niches, hidden LED, invisible cable runs.',
                 ],
                 'note' => [
                     'fr' => 'Selon longueur et finition — le plus demandé avec le salon.',
@@ -281,12 +281,12 @@ class ServicesSeeder extends Seeder
                     'en' => 'MDF wall cladding (panels / slats)',
                 ],
                 'description' => [
-                    'fr' => 'Un mur habillé en MDF derrière la TV ou à l\u2019entrée : panneaux ou tasseaux, avec ou sans LED, pour un salon qui a du caractère.',
+                    'fr' => 'Un mur habillÃ© en MDF derriÃ¨re la TV ou Ã  l’entrÃ©e : panneaux ou tasseaux, avec ou sans LED, pour un salon qui a du caractÃ¨re.',
                     'ar' => 'جدار مكسو بـ MDF خلف التلفاز أو في المدخل: ألواح أو شرائح، مع LED أو بدونه، لصالون بطابع خاص.',
                     'en' => 'A wall dressed in MDF behind the TV or at the entrance: panels or slats, with or without LED, for a living room with character.',
                 ],
                 'note' => [
-                    'fr' => 'Derrière la TV ou à l\u2019entrée.',
+                    'fr' => 'DerriÃ¨re la TV ou Ã  l’entrÃ©e.',
                     'ar' => 'خلف التلفاز أو في المدخل.',
                     'en' => 'Behind the TV or at the entrance.',
                 ],
@@ -303,7 +303,7 @@ class ServicesSeeder extends Seeder
                     'en' => 'Made-to-measure bedroom wardrobe',
                 ],
                 'description' => [
-                    'fr' => 'Placard en mélaminé, portes battantes, aménagé à l\u2019intérieur selon vos vêtements : penderie, étagères, tiroirs.',
+                    'fr' => 'Placard en mÃ©laminÃ©, portes battantes, amÃ©nagÃ© Ã  l’intÃ©rieur selon vos vÃªtements : penderie, Ã©tagÃ¨res, tiroirs.',
                     'ar' => 'خزانة من الميلامين، أبواب تقليدية، مجهزة من الداخل حسب ملابسك: علاقة، رفوف، أدراج.',
                     'en' => 'Melamine wardrobe with hinged doors, fitted inside to your clothes: hanging rail, shelves, drawers.',
                 ],
@@ -364,12 +364,12 @@ class ServicesSeeder extends Seeder
                 'price_from' => 1500,
                 'unit' => 'piece',
                 'name' => [
-                    'fr' => 'Meuble d\u2019entrée / meuble à chaussures',
+                    'fr' => 'Meuble d’entrÃ©e / meuble Ã  chaussures',
                     'ar' => 'وحدة مدخل / خزانة أحذية',
                     'en' => 'Entrance unit / shoe cabinet',
                 ],
                 'description' => [
-                    'fr' => 'Un meuble d\u2019entrée qui range les chaussures et les manteaux, à la mesure exacte de votre entrée.',
+                    'fr' => 'Un meuble d’entrÃ©e qui range les chaussures et les manteaux, Ã  la mesure exacte de votre entrÃ©e.',
                     'ar' => 'وحدة مدخل ترتب الأحذية والمعاطف، حسب مقاس مدخلك بالضبط.',
                     'en' => 'An entrance unit that stores shoes and coats, sized exactly to your hallway.',
                 ],
@@ -429,12 +429,35 @@ class ServicesSeeder extends Seeder
                 'description' => [
                     'fr' => 'Porte qui ferme mal, charnière cassée, finition abîmée : on répare ou on modifie votre meuble existant.',
                     'ar' => 'باب لا يغلق جيدا، مفصلة مكسورة، تشطيب تالف: نصلح أثاثك الموجود أو نعدله.',
-                    'en' => 'Door that won\u2019t close, broken hinge, damaged finish: we repair or modify your existing furniture.',
+                    'en' => 'Door that won’t close, broken hinge, damaged finish: we repair or modify your existing furniture.',
                 ],
                 'note' => [
                     'fr' => 'Portes, charnières ou finition.',
                     'ar' => 'أبواب، مفصلات أو تشطيب.',
                     'en' => 'Doors, hinges or finish.',
+                ],
+            ],
+            [
+                'code' => 'MDF-CNC',
+                'category' => 'mdf',
+                'slug' => 'decoupe-cnc',
+                'image' => 'cnc.jpg',
+                'price_from' => null,
+                'unit' => 'm2',
+                'name' => [
+                    'fr' => 'Découpe CNC sur mesure',
+                    'ar' => 'قص CNC حسب الطلب',
+                    'en' => 'Custom CNC cutting',
+                ],
+                'description' => [
+                    'fr' => 'Découpe CNC précise de vos panneaux MDF : formes, niches, motifs décoratifs, claustras et pièces sur mesure, à partir de votre plan ou de votre fichier.',
+                    'ar' => 'قص CNC دقيق لألواح MDF: أشكال وتجاويف ونقوش زخرفية وفواصل وقطع حسب الطلب، انطلاقا من مخططك أو ملفك.',
+                    'en' => 'Precise CNC cutting of your MDF panels: shapes, niches, decorative patterns, room dividers and custom pieces, from your plan or file.',
+                ],
+                'note' => [
+                    'fr' => 'Prix selon le plan et la surface. Envoyez votre design avec la réservation.',
+                    'ar' => 'الثمن حسب التصميم والمساحة. أرسل تصميمك مع الحجز.',
+                    'en' => 'Price depends on the design and area. Send your design with the booking.',
                 ],
             ],
             [

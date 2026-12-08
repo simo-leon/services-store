@@ -52,6 +52,11 @@ class Reservation extends Model
         return $this->belongsTo(Service::class, 'service_id');
     }
 
+    public function files()
+    {
+        return $this->hasMany(ReservationFile::class, 'reservation_id');
+    }
+
     public function statusLabel(?string $locale = null): string
     {
         return __('simo-services::app.admin.reservations.status.'.$this->status, [], $locale ?: app()->getLocale());

@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Simo\Services\Http\Requests\ReservationRequest;
 use Simo\Services\Models\Reservation;
 use Simo\Services\Repositories\CityPageRepository;
+use Simo\Services\Repositories\ReservationFileRepository;
 use Simo\Services\Repositories\ReservationRepository;
 use Simo\Services\Repositories\ServiceRepository;
 use Webkul\Shop\Http\Controllers\Controller;
@@ -15,7 +16,8 @@ class ReservationController extends Controller
     public function __construct(
         protected ServiceRepository $serviceRepository,
         protected CityPageRepository $cityPageRepository,
-        protected ReservationRepository $reservationRepository
+        protected ReservationRepository $reservationRepository,
+        protected ReservationFileRepository $reservationFileRepository
     ) {}
 
     public function create(Request $request)
@@ -50,6 +52,16 @@ class ReservationController extends Controller
             'notes' => $request->input('notes'),
             'status' => 'new',
         ]);
+
+        foreach ($request->file('design_files', []) as $file) {
+            $this->reservationFileRepository->create([
+                'reservation_id' => $reservation->id,
+                'path' => $file->store('reservations/'.$reservation->reference, 'public'),
+                'original_name' => $file->getClientOriginalName(),
+                'mime_type' => $file->getMimeType(),
+                'size' => $file->getSize(),
+            ]);
+        }
 
         return redirect()
             ->route('simo.reservations.confirmation', ['reference' => $reservation->reference])

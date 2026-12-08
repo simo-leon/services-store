@@ -12,6 +12,7 @@ class Service extends Model
         'code',
         'category',
         'slug',
+        'image',
         'price_from',
         'unit',
         'sort_order',
@@ -117,10 +118,15 @@ class Service extends Model
     }
 
     /**
-     * Published package image for this service category.
+     * Published package image for this service, falling back to the
+     * image of its category when the service has no own image.
      */
     public function imageUrl(): string
     {
+        if ($this->image) {
+            return asset('vendor/simo-services/images/'.$this->image);
+        }
+
         return asset('vendor/simo-services/images/'.$this->category.'.jpg');
     }
 

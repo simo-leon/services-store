@@ -5,6 +5,8 @@ namespace Simo\Services\Providers;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
+use Simo\Services\Console\GenerateCataloguesCommand;
+use Simo\Services\Console\GenerateLlmsTxtCommand;
 use Simo\Services\Console\InstallServicesCommand;
 use Simo\Services\Console\SeedTestDataCommand;
 use Webkul\Core\Http\Middleware\NoCacheMiddleware;
@@ -32,6 +34,8 @@ class ServicesServiceProvider extends ServiceProvider
         $this->commands([
             InstallServicesCommand::class,
             SeedTestDataCommand::class,
+            GenerateCataloguesCommand::class,
+            GenerateLlmsTxtCommand::class,
         ]);
     }
 
@@ -51,10 +55,17 @@ class ServicesServiceProvider extends ServiceProvider
 
         $this->publishes([
             __DIR__.'/../Resources/assets/images' => public_path('vendor/simo-services/images'),
+            __DIR__.'/../Resources/assets/catalogues' => public_path('vendor/simo-services/catalogues'),
+            __DIR__.'/../Resources/assets/css' => public_path('vendor/simo-services/css'),
         ], 'simo-services-assets');
 
         Event::listen('bagisto.shop.layout.head.after', function (ViewRenderEventManager $viewRenderEventManager) {
             $viewRenderEventManager->addTemplate('simo-services::shop.partials.meta-pixel');
+            $viewRenderEventManager->addTemplate('simo-services::shop.partials.brand-head');
+        });
+
+        Event::listen('bagisto.shop.layout.footer.before', function (ViewRenderEventManager $viewRenderEventManager) {
+            $viewRenderEventManager->addTemplate('simo-services::shop.partials.brand-footer');
         });
     }
 }
