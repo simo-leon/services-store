@@ -1,0 +1,54 @@
+<?php
+
+namespace Simo\Services\Providers;
+
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\ServiceProvider;
+use Simo\Services\Console\InstallServicesCommand;
+use Webkul\Core\Http\Middleware\NoCacheMiddleware;
+use Webkul\Theme\ViewRenderEventManager;
+
+class ServicesServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        $this->mergeConfigFrom(
+            __DIR__.'/../Config/menu.php',
+            'menu.admin'
+        );
+
+        $this->mergeConfigFrom(
+            __DIR__.'/../Config/acl.php',
+            'acl'
+        );
+
+        $this->mergeConfigFrom(
+            __DIR__.'/../Config/system.php',
+            'core'
+        );
+
+        $this->commands([
+            InstallServicesCommand::class,
+        ]);
+    }
+
+    public function boot(): void
+    {
+        Route::middleware(['web', 'shop'])->group(function () {
+            $this->loadRoutesFrom(__DIR__.'/../Routes/shop-routes.php');
+        });
+
+        Route::group(['middleware' => ['web', 'admin', NoCacheMiddleware::class], 'prefix' => config('app.admin_url')], function () {
+            $this->loadRoutesFrom(__DIR__.'/../Routes/admin-routes.php');
+        });
+
+        $this->loadTranslationsFrom(__DIR__.'/../Resources/lang', 'simo-services');
+
+        $this->loadViewsFrom(__DIR__.'/../Resources/views', 'simo-services');
+
+        Event::listen('bagisto.shop.layout.head.after', function (ViewRenderEventManager $viewRenderEventManager) {
+            $viewRenderEventManager->addTemplate('simo-services::shop.partials.meta-pixel');
+        });
+    }
+}

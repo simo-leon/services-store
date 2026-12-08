@@ -1,0 +1,111 @@
+@push('meta')
+    <meta name="title" content="@lang('simo-services::app.shop.seo.reservation.title')" />
+    <meta name="description" content="@lang('simo-services::app.shop.seo.reservation.description')" />
+@endPush
+
+<x-shop::layouts>
+    <x-slot:title>
+        @lang('simo-services::app.shop.seo.reservation.title')
+    </x-slot>
+
+    <div class="mx-auto max-w-2xl px-4 py-10">
+        <h1 class="text-3xl font-bold text-gray-900 dark:text-white">
+            @lang('simo-services::app.shop.reservations.title')
+        </h1>
+
+        <p class="mt-3 text-base text-gray-600 dark:text-gray-300">
+            @lang('simo-services::app.shop.reservations.subtitle')
+        </p>
+
+        @if ($errors->any())
+            <div class="mt-6 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800 dark:border-red-700 dark:bg-red-900/30 dark:text-red-200">
+                <ul class="list-disc ps-5">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <form method="POST" action="{{ route('simo.reservations.store') }}" class="mt-8 space-y-6 rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+            @csrf
+
+            <div>
+                <label for="service_id" class="block text-sm font-medium text-gray-900 dark:text-white">
+                    @lang('simo-services::app.shop.reservations.form.service')
+                </label>
+                <select name="service_id" id="service_id" required class="mt-1 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white">
+                    @foreach ($services as $service)
+                        <option value="{{ $service->id }}" {{ $selectedService && $selectedService->id === $service->id ? 'selected' : '' }}>
+                            {{ $service->nameFor() }} — {{ $service->priceLabel() }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div class="grid gap-6 md:grid-cols-2">
+                <div>
+                    <label for="service_date" class="block text-sm font-medium text-gray-900 dark:text-white">
+                        @lang('simo-services::app.shop.reservations.form.date')
+                    </label>
+                    <input type="date" name="service_date" id="service_date" required min="{{ now()->addDay()->toDateString() }}" value="{{ old('service_date') }}" class="mt-1 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white" />
+                </div>
+
+                <div>
+                    <label for="time_slot" class="block text-sm font-medium text-gray-900 dark:text-white">
+                        @lang('simo-services::app.shop.reservations.form.time-slot')
+                    </label>
+                    <select name="time_slot" id="time_slot" required class="mt-1 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white">
+                        @foreach ($timeSlots as $slot)
+                            <option value="{{ $slot }}" {{ old('time_slot') === $slot ? 'selected' : '' }}>{{ $slot }}</option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label for="city" class="block text-sm font-medium text-gray-900 dark:text-white">
+                    @lang('simo-services::app.shop.reservations.form.city')
+                </label>
+                <select name="city" id="city" required class="mt-1 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white">
+                    @foreach ($cities as $city)
+                        <option value="{{ $city->slug }}" {{ old('city') === $city->slug ? 'selected' : '' }}>
+                            {{ $city->nameFor() }} — {{ $city->travelFeeLabel() }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+
+            <div class="grid gap-6 md:grid-cols-2">
+                <div>
+                    <label for="customer_name" class="block text-sm font-medium text-gray-900 dark:text-white">
+                        @lang('simo-services::app.shop.reservations.form.name')
+                    </label>
+                    <input type="text" name="customer_name" id="customer_name" required maxlength="100" value="{{ old('customer_name') }}" class="mt-1 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white" />
+                </div>
+
+                <div>
+                    <label for="phone" class="block text-sm font-medium text-gray-900 dark:text-white">
+                        @lang('simo-services::app.shop.reservations.form.phone')
+                    </label>
+                    <input type="tel" name="phone" id="phone" required placeholder="06XXXXXXXX" value="{{ old('phone') }}" class="mt-1 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white" />
+                </div>
+            </div>
+
+            <div>
+                <label for="notes" class="block text-sm font-medium text-gray-900 dark:text-white">
+                    @lang('simo-services::app.shop.reservations.form.notes')
+                </label>
+                <textarea name="notes" id="notes" rows="3" maxlength="1000" placeholder="@lang('simo-services::app.shop.reservations.form.notes-placeholder')" class="mt-1 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white">{{ old('notes') }}</textarea>
+            </div>
+
+            <button type="submit" class="w-full rounded-md bg-gray-900 px-4 py-3 text-sm font-semibold text-white hover:bg-gray-700 dark:bg-white dark:text-gray-900">
+                @lang('simo-services::app.shop.reservations.form.submit')
+            </button>
+
+            <p class="text-center text-xs text-gray-500 dark:text-gray-400">
+                @lang('simo-services::app.shop.common.no-payment')
+            </p>
+        </form>
+    </div>
+</x-shop::layouts>
