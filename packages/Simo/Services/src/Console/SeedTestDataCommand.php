@@ -5,27 +5,32 @@ namespace Simo\Services\Console;
 use Illuminate\Console\Command;
 use Illuminate\Http\File;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Storage;
+use Throwable;
 use Webkul\Category\Repositories\CategoryRepository;
 use Webkul\Product\Helpers\Indexers\Flat;
 use Webkul\Product\Helpers\Indexers\Inventory;
 use Webkul\Product\Helpers\Indexers\Price;
+use Webkul\Product\Repositories\ProductRepository;
+use Webkul\Theme\Models\Section;
 
 class SeedTestDataCommand extends Command
 {
     protected $signature = 'simo:services-test-data';
 
-    protected $description = 'Seed test shop data: MAD currency, Arabic default locale, neutral logo, test categories and products with installation + delivery options, and deactivate the demo catalogue.';
+    protected $description = 'Seed test shop data: MAD currency, Arabic default locale, neutral logo, test categories and products with installation + delivery options, and delete the demo catalogue.';
 
     protected CategoryRepository $categoryRepository;
 
-    protected array $attributeIds = [];
+    protected ProductRepository $productRepository;
 
-    public function __construct(CategoryRepository $categoryRepository)
+    public function __construct(CategoryRepository $categoryRepository, ProductRepository $productRepository)
     {
         parent::__construct();
 
         $this->categoryRepository = $categoryRepository;
+        $this->productRepository = $productRepository;
     }
 
     public function handle(): int
@@ -35,11 +40,11 @@ class SeedTestDataCommand extends Command
 
         $categoryIds = $this->createCategories();
 
-        $this->deactivateDemoCatalogue($categoryIds);
+        $this->deleteDemoCatalogue($categoryIds);
         $this->createProducts($categoryIds);
         $this->reindex();
 
-        $this->info('Test data ready: MAD + Arabic default, logo, 4 categories, 13 test products, demo catalogue deactivated.');
+        $this->info('Test data ready: MAD + Arabic default, logo, 4 categories, 13 test products, demo catalogue deleted.');
 
         return self::SUCCESS;
     }
@@ -175,29 +180,77 @@ class SeedTestDataCommand extends Command
     }
 
     /**
-     * Deactivate demo products and demo categories.
+     * Permanently delete demo products, demo categories and the theme
+     * sections that showcase them. Deactivation left the demo catalogue
+     * visible in the admin lists, so it is removed instead.
      */
-    protected function deactivateDemoCatalogue(array $categoryIds): void
+    protected function deleteDemoCatalogue(array $categoryIds): void
     {
-        $statusId = $this->attributeId('status');
         $testSkus = array_column($this->testProducts(), 'sku');
 
-        $deactivated = DB::table('product_attribute_values')
-            ->where('attribute_id', $statusId)
-            ->where('channel', 'default')
-            ->whereNotIn('product_id', function ($query) use ($testSkus) {
-                $query->select('id')->from('products')->whereIn('sku', $testSkus);
-            })
-            ->update(['boolean_value' => 0]);
+        $demoProductIds = DB::table('products')
+            ->whereNotIn('sku', $testSkus)
+            ->orderBy('id')
+            ->pluck('id');
 
-        $this->info("{$deactivated} demo product status rows deactivated.");
+        $deletedProducts = 0;
 
-        $deactivatedCategories = DB::table('categories')
+        foreach ($demoProductIds as $id) {
+            try {
+                Event::dispatch('catalog.product.delete.before', $id);
+                $this->productRepository->delete($id);
+                Event::dispatch('catalog.product.delete.after', $id);
+
+                $deletedProducts++;
+            } catch (Throwable) {
+                continue;
+            }
+        }
+
+        $this->info("{$deletedProducts} demo products deleted.");
+
+        $demoCategoryIds = DB::table('categories')
             ->where('id', '!=', 1)
             ->whereNotIn('id', array_values($categoryIds))
-            ->update(['status' => 0]);
+            ->orderByDesc('id')
+            ->pluck('id');
 
-        $this->info("{$deactivatedCategories} demo categories deactivated.");
+        $deletedCategories = 0;
+
+        foreach ($demoCategoryIds as $id) {
+            try {
+                Event::dispatch('catalog.category.delete.before', $id);
+                $this->categoryRepository->findOrFail($id)->delete();
+                Event::dispatch('catalog.category.delete.after', $id);
+
+                $deletedCategories++;
+            } catch (Throwable) {
+                continue;
+            }
+        }
+
+        $this->info("{$deletedCategories} demo categories deleted.");
+
+        $deletedSections = 0;
+
+        foreach (DB::table('theme_sections')->where('type', 'product_carousel')->get() as $section) {
+            $options = json_decode(DB::table('theme_section_translations')->where('section_id', $section->id)->where('locale', 'fr')->value('options') ?? '{}', true);
+            $sectionCategoryId = $options['filters']['category_id'] ?? null;
+
+            if ($sectionCategoryId === null || in_array($sectionCategoryId, array_values($categoryIds))) {
+                continue;
+            }
+
+            try {
+                Section::query()->find($section->id)?->delete();
+
+                $deletedSections++;
+            } catch (Throwable) {
+                continue;
+            }
+        }
+
+        $this->info("{$deletedSections} demo theme sections deleted.");
     }
 
     /**
@@ -364,18 +417,6 @@ class SeedTestDataCommand extends Command
         app(Flat::class)->reindexFull();
 
         $this->info('Indices rebuilt (inventory, price, flat).');
-    }
-
-    /**
-     * Resolve an attribute id by code, cached.
-     */
-    protected function attributeId(string $code): int
-    {
-        if (! isset($this->attributeIds[$code])) {
-            $this->attributeIds[$code] = DB::table('attributes')->where('code', $code)->value('id');
-        }
-
-        return $this->attributeIds[$code];
     }
 
     /**
