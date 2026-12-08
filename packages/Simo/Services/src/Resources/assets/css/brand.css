@@ -59,14 +59,14 @@
 
 .simo-catalogue-item {
     flex: 0 0 auto;
-    width: min(76vw, 280px);
+    width: min(85vw, 330px);
     scroll-snap-align: start;
 }
 
 .simo-catalogue-img {
     display: block;
     width: 100%;
-    height: 160px;
+    height: 210px;
     object-fit: cover;
 }
 
@@ -90,7 +90,7 @@
     }
 
     .simo-catalogue-img {
-        height: 180px;
+        height: 220px;
     }
 }
 
@@ -98,14 +98,14 @@
 .simo-card-img {
     display: block;
     width: 100%;
-    height: 176px; /* h-44 */
+    height: 210px; /* h-52 approx */
     object-fit: cover;
 }
 
 .simo-card-img-sm {
     display: block;
     width: 100%;
-    height: 160px; /* h-40 */
+    height: 200px; /* h-50 approx */
     object-fit: cover;
 }
 
