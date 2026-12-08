@@ -6,7 +6,7 @@
     <link rel="alternate" hreflang="en" href="{{ route('simo.services.show', ['slug' => $service->slug]) }}?locale=en" />
 @endPush
 
-<x-shop::layouts>
+<x-shop::layouts :has-feature="false">
     <x-slot:title>
         @lang('simo-services::app.shop.seo.service.title', ['name' => $service->nameFor(), 'price' => $service->price_from])
     </x-slot>
@@ -62,7 +62,9 @@
 
         <div class="mt-6 grid gap-10 lg:grid-cols-3">
             <div class="lg:col-span-2">
-                <h1 class="text-3xl font-bold text-gray-900 dark:text-white">
+                <img src="{{ $service->imageUrl() }}" alt="{{ $service->nameFor() }}" class="w-full rounded-xl object-cover" />
+
+                <h1 class="mt-6 text-3xl font-bold text-gray-900 dark:text-white">
                     {{ $service->nameFor() }}
                 </h1>
 

@@ -3,7 +3,7 @@
     <meta name="description" content="@lang('simo-services::app.shop.seo.reviews.description')" />
 @endPush
 
-<x-shop::layouts>
+<x-shop::layouts :has-feature="false">
     <x-slot:title>
         @lang('simo-services::app.shop.seo.reviews.title')
     </x-slot>

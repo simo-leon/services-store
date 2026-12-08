@@ -20,6 +20,24 @@ Route::group(['prefix' => 'services'], function () {
     Route::get('amenagement-salon', [ServiceController::class, 'pillarSalon'])
         ->name('simo.services.pillar.salon');
 
+    Route::get('climatisation', [ServiceController::class, 'pillarClimatisation'])
+        ->name('simo.services.pillar.climatisation');
+
+    Route::get('conception-maison', [ServiceController::class, 'pillarDesign'])
+        ->name('simo.services.pillar.design');
+
+    Route::get('electricite-industrielle', [ServiceController::class, 'pillarIndustrie'])
+        ->name('simo.services.pillar.industrie');
+
+    Route::get('maintenance', [ServiceController::class, 'pillarMaintenance'])
+        ->name('simo.services.pillar.maintenance');
+
+    Route::get('piscines', [ServiceController::class, 'pillarPiscines'])
+        ->name('simo.services.pillar.piscines');
+
+    Route::get('puits', [ServiceController::class, 'pillarPuits'])
+        ->name('simo.services.pillar.puits');
+
     Route::get('{slug}', [ServiceController::class, 'show'])->name('simo.services.show');
 });
 

@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Simo\Services\Console\InstallServicesCommand;
+use Simo\Services\Console\SeedTestDataCommand;
 use Webkul\Core\Http\Middleware\NoCacheMiddleware;
 use Webkul\Theme\ViewRenderEventManager;
 
@@ -30,6 +31,7 @@ class ServicesServiceProvider extends ServiceProvider
 
         $this->commands([
             InstallServicesCommand::class,
+            SeedTestDataCommand::class,
         ]);
     }
 
@@ -46,6 +48,10 @@ class ServicesServiceProvider extends ServiceProvider
         $this->loadTranslationsFrom(__DIR__.'/../Resources/lang', 'simo-services');
 
         $this->loadViewsFrom(__DIR__.'/../Resources/views', 'simo-services');
+
+        $this->publishes([
+            __DIR__.'/../Resources/assets/images' => public_path('vendor/simo-services/images'),
+        ], 'simo-services-assets');
 
         Event::listen('bagisto.shop.layout.head.after', function (ViewRenderEventManager $viewRenderEventManager) {
             $viewRenderEventManager->addTemplate('simo-services::shop.partials.meta-pixel');

@@ -27,6 +27,13 @@ class InstallServicesCommand extends Command
 
         $this->line(Artisan::output());
 
+        $this->info('Publication des images…');
+
+        $this->call('vendor:publish', [
+            '--tag' => 'simo-services-assets',
+            '--force' => true,
+        ]);
+
         $this->info('Services installés. Rendez-vous sur /services.');
 
         return self::SUCCESS;

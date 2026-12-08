@@ -7,7 +7,7 @@
     ]);
 @endphp
 
-<x-shop::layouts>
+<x-shop::layouts :has-feature="false">
     <x-slot:title>
         @lang('simo-services::app.shop.reservations.confirmation.title')
     </x-slot>
