@@ -67,5 +67,13 @@ class ServicesServiceProvider extends ServiceProvider
         Event::listen('bagisto.shop.layout.footer.before', function (ViewRenderEventManager $viewRenderEventManager) {
             $viewRenderEventManager->addTemplate('simo-services::shop.partials.brand-footer');
         });
+
+        Event::listen('bagisto.shop.components.layouts.header.desktop.bottom.category.after', function (ViewRenderEventManager $viewRenderEventManager) {
+            $viewRenderEventManager->addTemplate('simo-services::shop.partials.nav-catalogues', ['variant' => 'desktop']);
+        });
+
+        Event::listen('bagisto.shop.components.layouts.header.mobile.drawer.categories.after', function (ViewRenderEventManager $viewRenderEventManager) {
+            $viewRenderEventManager->addTemplate('simo-services::shop.partials.nav-catalogues', ['variant' => 'mobile']);
+        });
     }
 }

@@ -26,4 +26,14 @@
             </p>
         </div>
     </div>
+
+    <div class="border-t border-white/10">
+        <div class="mx-auto flex max-w-7xl flex-wrap gap-x-6 gap-y-2 px-4 py-4 text-sm">
+            <a href="{{ route('simo.services.index') }}" class="hover:underline">@lang('simo-services::app.shop.nav.services')</a>
+            <a href="{{ route('simo.catalogues.index') }}" class="font-semibold text-amber-400 hover:underline">@lang('simo-services::app.shop.nav.catalogues')</a>
+            <a href="{{ route('simo.reservations.create') }}" class="hover:underline">@lang('simo-services::app.shop.nav.reservation')</a>
+            <a href="{{ route('simo.pages.how-it-works') }}" class="hover:underline">@lang('simo-services::app.shop.nav.how-it-works')</a>
+            <a href="{{ route('simo.pages.realisations') }}" class="hover:underline">@lang('simo-services::app.shop.nav.realisations')</a>
+        </div>
+    </div>
 </div>

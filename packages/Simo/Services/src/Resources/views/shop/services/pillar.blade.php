@@ -46,6 +46,12 @@
                 <p class="mt-2 max-w-2xl text-sm text-gray-200">
                     @lang('simo-services::app.shop.categories.'.$category.'-desc')
                 </p>
+
+                <div class="mt-6">
+                    <a href="{{ asset('vendor/simo-services/catalogues/catalogue-'.$category.'.pdf') }}" download target="_blank" rel="noopener" class="inline-block rounded-md bg-amber-500 px-5 py-3 text-sm font-semibold text-white hover:bg-amber-600">
+                        @lang('simo-services::app.shop.catalogues.download-pillar', ['name' => trans('simo-services::app.shop.categories.'.$category)])
+                    </a>
+                </div>
             </div>
         </section>
 

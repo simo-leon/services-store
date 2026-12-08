@@ -100,6 +100,7 @@ return [
     'shop' => [
         'nav' => [
             'services' => 'Services',
+            'catalogues' => 'Catalogues',
             'how-it-works' => 'Comment ça marche',
             'realisations' => 'Nos réalisations',
             'reviews' => 'Avis',
@@ -483,6 +484,7 @@ return [
             'title' => 'Catalogues des services',
             'subtitle' => 'Téléchargez le catalogue de chaque service en PDF sur votre téléphone : tous les services et les prix, avec installation et livraison. Gardez-le et lisez-le hors ligne.',
             'download' => 'Télécharger le PDF',
+            'download-pillar' => 'Télécharger le catalogue :name',
             'services-count' => ':count services',
             'services-title' => 'Services et prix',
             'cover-title' => 'Catalogue :name',

@@ -100,6 +100,7 @@ return [
     'shop' => [
         'nav' => [
             'services' => 'Services',
+            'catalogues' => 'Catalogues',
             'how-it-works' => 'How it works',
             'realisations' => 'Our work',
             'reviews' => 'Reviews',
@@ -483,6 +484,7 @@ return [
             'title' => 'Service catalogues',
             'subtitle' => 'Download each service catalogue as PDF to your phone: all services and prices, with installation and delivery. Keep it and read it offline.',
             'download' => 'Download PDF',
+            'download-pillar' => 'Download the :name catalogue',
             'services-count' => ':count services',
             'services-title' => 'Services and prices',
             'cover-title' => 'Catalogue :name',
