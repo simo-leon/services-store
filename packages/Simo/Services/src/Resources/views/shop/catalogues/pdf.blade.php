@@ -10,13 +10,14 @@
         .subtitle { font-size: 12pt; color: #4b5563; margin: 0 0 4px 0; }
         .meta { font-size: 10pt; color: #6b7280; }
         .badge { display: inline-block; background: #f59e0b; color: #ffffff; font-size: 10pt; font-weight: bold; padding: 4px 10px; border-radius: 20px; margin-top: 10px; }
-        table.services { width: 100%; border-collapse: collapse; margin-top: 6px; }
-        table.services th { background: #1e3a5f; color: #ffffff; font-size: 11pt; padding: 8px; text-align: right; }
-        table.services td { border-bottom: 1px solid #e5e7eb; padding: 8px; vertical-align: top; }
-        table.services td.price { white-space: nowrap; font-weight: bold; color: #1e3a5f; text-align: left; }
-        .service-name { font-weight: bold; font-size: 11pt; }
-        .service-desc { font-size: 9.5pt; color: #4b5563; margin-top: 2px; }
-        .service-note { font-size: 9.5pt; color: #92400e; margin-top: 2px; }
+        table.models { width: 100%; border-collapse: collapse; margin-top: 6px; }
+        table.models td { border-bottom: 1px solid #e5e7eb; padding: 10px 8px; vertical-align: top; }
+        td.model-img-cell { width: 170px; }
+        .model-img { width: 170px; border-radius: 8px; }
+        .service-name { font-weight: bold; font-size: 12pt; color: #1e3a5f; }
+        .service-desc { font-size: 10pt; color: #4b5563; margin-top: 4px; line-height: 1.5; }
+        .service-note { font-size: 9.5pt; color: #92400e; margin-top: 4px; }
+        .quote-box { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; padding: 12px; margin-top: 16px; font-size: 12pt; font-weight: bold; color: #1e3a5f; text-align: center; }
         .steps td { width: 50%; vertical-align: top; padding: 6px; }
         .contact { background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; padding: 12px; margin-top: 18px; }
         .contact p { margin: 3px 0; font-size: 11pt; }
@@ -28,27 +29,26 @@
     <h1>@lang('simo-services::app.shop.catalogues.cover-title', ['name' => $name])</h1>
     <p class="subtitle">{{ $description }}</p>
     <p class="meta">@lang('simo-services::app.shop.common.devis-24h') · @lang('simo-services::app.shop.common.no-payment')</p>
-    <span class="badge">{{ $services->count() }} @lang('simo-services::app.shop.catalogues.services-count', ['count' => $services->count()])</span>
+    <span class="badge">{{ $models->count() }} @lang('simo-services::app.shop.catalogues.services-count', ['count' => $models->count()])</span>
 
     <h2>@lang('simo-services::app.shop.catalogues.services-title')</h2>
-    <table class="services">
-        <tr>
-            <th>@lang('simo-services::app.shop.nav.services')</th>
-            <th>@lang('simo-services::app.shop.services.from')</th>
-        </tr>
-        @foreach ($services as $service)
+    <table class="models">
+        @foreach ($models as $model)
+            @php($service = $model['service'])
             <tr>
+                <td class="model-img-cell"><img class="model-img" src="{{ $model['imagePath'] }}" alt="{{ $service->nameFor('ar') }}" /></td>
                 <td>
                     <div class="service-name">{{ $service->nameFor('ar') }}</div>
                     <div class="service-desc">{{ $service->descriptionFor('ar') }}</div>
-                    @if ($service->noteFor('ar'))
+                    @if ($service->noteFor('ar') && ! str_contains($service->noteFor('ar'), 'درهم') && ! str_contains($service->noteFor('ar'), 'ابتداء'))
                         <div class="service-note">{{ $service->noteFor('ar') }}</div>
                     @endif
                 </td>
-                <td class="price">{{ $service->priceLabel('ar') }}</td>
             </tr>
         @endforeach
     </table>
+
+    <div class="quote-box">@lang('simo-services::app.shop.catalogues.price-on-request')</div>
 
     <h2>@lang('simo-services::app.shop.pages.how-it-works.title')</h2>
     <table class="steps">
