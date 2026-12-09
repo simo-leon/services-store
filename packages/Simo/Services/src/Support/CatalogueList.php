@@ -24,7 +24,7 @@ class CatalogueList
             return [
                 'pillar' => $pillar,
                 'name' => $name,
-                'description' => trans('simo-services::app.shop.hub.'.$pillar.'-desc'),
+                'description' => trans('simo-services::app.shop.categories.'.$pillar.'-desc'),
                 'services_count' => $this->serviceRepository->getActiveByCategory($pillar)->count(),
                 'url' => asset('vendor/simo-services/catalogues/catalogue-'.$pillar.'.pdf'),
                 'size' => $this->catalogueSize($pillar),
