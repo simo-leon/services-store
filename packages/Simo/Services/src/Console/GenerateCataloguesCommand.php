@@ -41,7 +41,7 @@ class GenerateCataloguesCommand extends Command
         'MDF-TABLE' => 'products/mdf-1.jpg',
         'MDF-REPAR' => 'products/mdf-2.jpg',
         'PACK-ESSENTIEL' => 'salon.jpg',
-        'PACK-CONFORT' => 'realisation-salon-2026-12-04.jpg',
+        'PACK-CONFORT' => 'salon.jpg',
         'PACK-PREMIUM' => 'design.jpg',
         'CLIM-INSTALL' => 'products/ac-1.jpg',
         'CLIM-ENTRET' => 'products/ac-2.jpg',
@@ -101,10 +101,7 @@ class GenerateCataloguesCommand extends Command
                     'service' => $service,
                     'imagePath' => $this->modelImagePath($service),
                 ]),
-                // The salon cover is the real finished job (2026-12-04 photo).
-                'imagePath' => $pillar === 'salon'
-                    ? __DIR__.'/../Resources/assets/images/realisation-salon-2026-12-04.jpg'
-                    : __DIR__.'/../Resources/assets/images/'.$pillar.'.jpg',
+                'imagePath' => __DIR__.'/../Resources/assets/images/'.$pillar.'.jpg',
             ])->render();
 
             $mpdf = new Mpdf([

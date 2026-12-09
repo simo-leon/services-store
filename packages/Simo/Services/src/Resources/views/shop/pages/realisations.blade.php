@@ -17,20 +17,6 @@
             @lang('simo-services::app.shop.pages.realisations.text')
         </p>
 
-        <div class="mt-8 grid gap-6 md:grid-cols-2">
-            <figure class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800">
-                <img
-                    src="{{ asset('vendor/simo-services/images/realisation-salon-2026-12-04.jpg') }}"
-                    alt="Salon aménagé — banquettes, table basse MDF, niches éclairées"
-                    class="h-auto w-full"
-                    loading="lazy"
-                />
-                <figcaption class="p-4 text-sm text-gray-600 dark:text-gray-300">
-                    @lang('simo-services::app.shop.pages.realisations.caption')
-                </figcaption>
-            </figure>
-        </div>
-
         <p class="mt-8 text-sm text-gray-500 dark:text-gray-400">
             @lang('simo-services::app.shop.pages.realisations.empty')
         </p>
