@@ -9,6 +9,8 @@ use Simo\Services\Console\GenerateCataloguesCommand;
 use Simo\Services\Console\GenerateLlmsTxtCommand;
 use Simo\Services\Console\InstallServicesCommand;
 use Simo\Services\Console\SeedTestDataCommand;
+use Simo\Services\Core\LatinDigitsCore;
+use Webkul\Core\Core;
 use Webkul\Core\Http\Middleware\NoCacheMiddleware;
 use Webkul\Theme\ViewRenderEventManager;
 
@@ -16,6 +18,13 @@ class ServicesServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        /*
+         * Prices must render with Western (Latin) digits even in the
+         * Arabic locale, while Arabic text and RTL stay unchanged.
+         * Core itself is untouched: the facade resolves this subclass,
+         * which only transliterates Eastern digits in formatted prices.
+         */
+        $this->app->singleton(Core::class, LatinDigitsCore::class);
         $this->mergeConfigFrom(
             __DIR__.'/../Config/menu.php',
             'menu.admin'
