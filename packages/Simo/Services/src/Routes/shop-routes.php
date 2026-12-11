@@ -3,12 +3,15 @@
 use Illuminate\Support\Facades\Route;
 use Simo\Services\Http\Controllers\Shop\CatalogueController;
 use Simo\Services\Http\Controllers\Shop\CityController;
+use Simo\Services\Http\Controllers\Shop\EstimatorController;
 use Simo\Services\Http\Controllers\Shop\GuideController;
 use Simo\Services\Http\Controllers\Shop\InquiryController;
 use Simo\Services\Http\Controllers\Shop\PageController;
 use Simo\Services\Http\Controllers\Shop\ReservationController;
 use Simo\Services\Http\Controllers\Shop\ServiceController;
 use Simo\Services\Http\Controllers\Shop\SitemapController;
+
+Route::get('/', [ServiceController::class, 'index'])->name('shop.home.index');
 
 Route::group(['prefix' => 'services'], function () {
     Route::get('', [ServiceController::class, 'index'])->name('simo.services.index');
@@ -46,7 +49,11 @@ Route::group(['prefix' => 'services'], function () {
 Route::get('reservation', [ReservationController::class, 'create'])->name('simo.reservations.create');
 Route::post('reservation', [ReservationController::class, 'store'])->middleware('throttle:10,1')->name('simo.reservations.store');
 Route::get('reservation/{reference}', [ReservationController::class, 'confirmation'])->name('simo.reservations.confirmation');
+Route::get('reservation/{reference}/avis', [ReservationController::class, 'review'])->name('simo.reservations.review.show');
+Route::post('reservation/{reference}/avis', [ReservationController::class, 'storeReview'])->middleware('throttle:10,1')->name('simo.reservations.review.store');
+Route::get('suivi', [ReservationController::class, 'track'])->name('simo.reservations.track');
 
+Route::get('estimateur', [EstimatorController::class, 'index'])->name('simo.estimator.index');
 Route::get('catalogues', [CatalogueController::class, 'index'])->name('simo.catalogues.index');
 
 Route::post('inquiries', [InquiryController::class, 'store'])->middleware('throttle:10,1')->name('simo.inquiries.store');

@@ -41,6 +41,7 @@ return [
                 'type' => 'text',
                 'default' => '',
                 'channel_based' => true,
+                'locale_based' => true,
             ],
         ],
     ], [

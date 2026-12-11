@@ -20,10 +20,14 @@ class Reservation extends Model
         'notes',
         'status',
         'admin_note',
+        'review_rating',
+        'review_comment',
+        'reviewed_at',
     ];
 
     protected $casts = [
         'service_date' => 'date',
+        'reviewed_at' => 'datetime',
     ];
 
     public const STATUS_NEW = 'new';

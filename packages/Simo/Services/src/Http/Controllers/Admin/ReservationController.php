@@ -33,6 +33,35 @@ class ReservationController extends Controller
         ]);
     }
 
+    public function calendar(Request $request)
+    {
+        $month = trim((string) $request->query('month', ''));
+
+        if (! preg_match('/^\d{4}-\d{2}$/', $month)) {
+            $month = now()->format('Y-m');
+        }
+
+        return view('simo-services::admin.reservations.calendar', [
+            'month' => $month,
+            'reservations' => $this->reservationRepository->getForMonth($month),
+        ]);
+    }
+
+    public function statistics()
+    {
+        $counts = $this->reservationRepository->countByStatus();
+
+        return view('simo-services::admin.reservations.statistics', [
+            'total' => array_sum($counts),
+            'new' => $counts[Reservation::STATUS_NEW],
+            'confirmed' => $counts[Reservation::STATUS_CONFIRMED],
+            'done' => $counts[Reservation::STATUS_DONE],
+            'cancelled' => $counts[Reservation::STATUS_CANCELLED],
+            'byService' => $this->reservationRepository->countByService(),
+            'byCity' => $this->reservationRepository->countByCity(),
+        ]);
+    }
+
     public function show(int $id)
     {
         $reservation = $this->reservationRepository->find($id);

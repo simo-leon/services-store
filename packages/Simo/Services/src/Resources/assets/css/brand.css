@@ -597,3 +597,124 @@ img[src*="darlux-logo"] {
     }
 }
 
+/* --- Missing Tailwind utility: max-w-[360px] ---
+   Used only by the DarLux footer card (package view), so the Shop
+   build never generates it. Without this the card stretches to fill
+   its flex column (~600-840px) instead of staying 360px. */
+.max-w-\[360px\] {
+    max-width: 360px;
+}
+
+/* --- Desktop header: fit narrow desktops (2026-12-11) ---
+   The header row (logo + "All" + 4 categories + 3 nav links + book
+   button + 445px search + icons) is ~1830px wide with the fallback
+   font and wider with Poppins (Google Fonts, loaded on live), so
+   below ~2200px it pushed the document wider than the viewport: the
+   page scrolled right and the hero was cut off on the left in LTR
+   (fr/en). These rules shrink paddings, gaps and the search
+   progressively so the row fits down to 1024px, where the mobile
+   header takes over. The logo and the book button keep their size. */
+@media (max-width: 2200px) {
+    header .min-h-\[78px\] {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+
+    header .min-h-\[78px\] > div:first-child {
+        column-gap: 1.25rem;
+    }
+
+    header .min-h-\[78px\] > div:last-child {
+        column-gap: 1.25rem;
+    }
+
+    header .uppercase {
+        padding-left: 0.625rem;
+        padding-right: 0.625rem;
+    }
+
+    header form.max-w-\[445px\] {
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 1700px) {
+    header .min-h-\[78px\] {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    header .min-h-\[78px\] > div:first-child {
+        column-gap: 0.75rem;
+    }
+
+    header .min-h-\[78px\] > div:last-child {
+        column-gap: 0.75rem;
+    }
+
+    header .gap-5 {
+        gap: 0.5rem;
+    }
+
+    header .gap-x-8 {
+        column-gap: 1rem;
+    }
+
+    header .uppercase {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+
+    header form.max-w-\[445px\] {
+        max-width: 220px;
+    }
+
+    .simo-header-book {
+        padding: 0.5rem 0.875rem;
+    }
+}
+
+@media (max-width: 1400px) {
+    header .uppercase {
+        font-size: 0.8125rem;
+    }
+
+    header form.max-w-\[445px\] {
+        max-width: 160px;
+    }
+}
+
+/* --- Footer: balanced columns, no stretched empty areas (2026-12-11) ---
+   The footer row is a flex row whose tallest child is the links grid.
+   With the default stretch alignment the DarLux card and the
+   newsletter block stretched to that height, leaving a huge empty
+   beige area below their content. The card was also ~840px wide
+   because max-w-[360px] was never generated (see above), which
+   squeezed the links grid until its three columns stacked into one
+   long list at narrower widths. These rules cap the card, align the
+   three areas at the top, and put the newsletter heading in the
+   site's own typography (Poppins, not italic serif). */
+.simo-brand-footer {
+    align-self: flex-start;
+}
+
+@media (min-width: 1061px) {
+    footer > div:first-child {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 1060px) {
+    .simo-brand-footer {
+        max-width: 100%;
+    }
+}
+
+footer p[role="heading"] {
+    font-family: inherit;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.3;
+}
+

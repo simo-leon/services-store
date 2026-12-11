@@ -4,6 +4,7 @@ namespace Simo\Services\Repositories;
 
 use Illuminate\Support\Str;
 use Simo\Services\Models\Reservation;
+use Simo\Services\Support\PhoneHelper;
 use Webkul\Core\Eloquent\Repository;
 
 class ReservationRepository extends Repository
@@ -16,6 +17,27 @@ class ReservationRepository extends Repository
     public function findByReference(string $reference): ?Reservation
     {
         return $this->model->where('reference', $reference)->first();
+    }
+
+    public function findByReferenceAndPhone(string $reference, string $phone): ?Reservation
+    {
+        $reservation = $this->model
+            ->with(['service', 'files'])
+            ->where('reference', strtoupper(trim($reference)))
+            ->first();
+
+        if (! $reservation) {
+            return null;
+        }
+
+        $inputPhone = PhoneHelper::normalizeComparable($phone);
+        $storedPhone = PhoneHelper::normalizeComparable($reservation->phone);
+
+        if ($inputPhone === '' || $inputPhone !== $storedPhone) {
+            return null;
+        }
+
+        return $reservation;
     }
 
     public function getFiltered(?string $status = null, int $perPage = 20, ?string $search = null, ?string $date = null)
@@ -57,6 +79,35 @@ class ReservationRepository extends Repository
         }
 
         return $result;
+    }
+
+    public function getForMonth(string $month)
+    {
+        return $this->model
+            ->whereIn('status', [Reservation::STATUS_NEW, Reservation::STATUS_CONFIRMED])
+            ->where('service_date', '>=', $month.'-01')
+            ->where('service_date', '<', date('Y-m-d', strtotime($month.'-01 +1 month')))
+            ->orderBy('service_date')
+            ->orderBy('time_slot')
+            ->get();
+    }
+
+    public function countByService()
+    {
+        return $this->model
+            ->selectRaw('service_label, COUNT(*) as total')
+            ->groupBy('service_label')
+            ->orderByDesc('total')
+            ->get();
+    }
+
+    public function countByCity()
+    {
+        return $this->model
+            ->selectRaw('city, COUNT(*) as total')
+            ->groupBy('city')
+            ->orderByDesc('total')
+            ->get();
     }
 
     /**

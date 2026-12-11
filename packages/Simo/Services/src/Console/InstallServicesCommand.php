@@ -4,6 +4,7 @@ namespace Simo\Services\Console;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Simo\Services\Database\Seeders\ServicesDatabaseSeeder;
 use Webkul\Core\Repositories\ChannelRepository;
@@ -48,6 +49,7 @@ class InstallServicesCommand extends Command
 
         $this->setBusinessConfig();
         $this->setChannelBranding();
+        $this->setFooterThemeLinks();
 
         $this->info('Services installés. Rendez-vous sur /services.');
 
@@ -57,6 +59,11 @@ class InstallServicesCommand extends Command
     /**
      * Real business details given by Simo: DarLux, WhatsApp/phone 0664880065,
      * address Hay El Fellah, Casablanca.
+     *
+     * The address is locale-based (see system.php): one row per locale,
+     * so the footer shows "Hay El Fellah, Casablanca" in French and
+     * English instead of the Arabic text everywhere. The locale-less
+     * Arabic row stays as the fallback.
      */
     protected function setBusinessConfig(): void
     {
@@ -64,7 +71,6 @@ class InstallServicesCommand extends Command
             'general.services.business.business_name' => 'DarLux',
             'general.services.business.whatsapp_number' => '212664880065',
             'general.services.business.phone' => '0664880065',
-            'general.services.business.address' => 'حي الفلاح، الدار البيضاء',
         ];
 
         foreach ($business as $code => $value) {
@@ -76,6 +82,30 @@ class InstallServicesCommand extends Command
                 'value' => $value,
             ]);
         }
+
+        $addresses = [
+            'ar' => 'حي الفلاح، الدار البيضاء',
+            'fr' => 'Hay El Fellah, Casablanca',
+            'en' => 'Hay El Fellah, Casablanca',
+        ];
+
+        foreach ($addresses as $locale => $address) {
+            $this->coreConfigRepository->updateOrCreate([
+                'code' => 'general.services.business.address',
+                'channel_code' => 'default',
+                'locale_code' => $locale,
+            ], [
+                'value' => $address,
+            ]);
+        }
+
+        $this->coreConfigRepository->updateOrCreate([
+            'code' => 'general.services.business.address',
+            'channel_code' => 'default',
+            'locale_code' => null,
+        ], [
+            'value' => $addresses['ar'],
+        ]);
 
         $this->coreConfigRepository->updateOrCreate([
             'code' => 'general.design.admin_logo.logo_image',
@@ -92,6 +122,47 @@ class InstallServicesCommand extends Command
         ], [
             'value' => 'channel/darlux-logo-mark.png',
         ]);
+
+        $headerOffers = [
+            'fr' => [
+                'title' => 'Devis écrit sous 24 h · Paiement à la livraison —',
+                'redirection_title' => 'Réserver une visite',
+            ],
+            'ar' => [
+                'title' => 'عرض سعر مكتوب خلال 24 ساعة · الدفع عند التسليم —',
+                'redirection_title' => 'احجز زيارة',
+            ],
+            'en' => [
+                'title' => 'Written quote within 24h · Pay on delivery —',
+                'redirection_title' => 'Book a visit',
+            ],
+        ];
+
+        foreach ($headerOffers as $locale => $offer) {
+            $this->coreConfigRepository->updateOrCreate([
+                'code' => 'general.content.header_offer.title',
+                'channel_code' => 'default',
+                'locale_code' => $locale,
+            ], [
+                'value' => $offer['title'],
+            ]);
+
+            $this->coreConfigRepository->updateOrCreate([
+                'code' => 'general.content.header_offer.redirection_title',
+                'channel_code' => 'default',
+                'locale_code' => $locale,
+            ], [
+                'value' => $offer['redirection_title'],
+            ]);
+
+            $this->coreConfigRepository->updateOrCreate([
+                'code' => 'general.content.header_offer.redirection_link',
+                'channel_code' => 'default',
+                'locale_code' => $locale,
+            ], [
+                'value' => '/reservation',
+            ]);
+        }
     }
 
     /**
@@ -129,5 +200,113 @@ class InstallServicesCommand extends Command
         }
 
         $channel->save();
+    }
+
+    /**
+     * Replace Bagisto's demo footer links and copyright with DarLux's localized links
+     * inside the original beige footer.
+     */
+    protected function setFooterThemeLinks(): void
+    {
+        $copyrights = [
+            'fr' => '© '.date('Y').' DarLux — Casablanca. Tous droits réservés.',
+            'ar' => '© '.date('Y').' DarLux — الدار البيضاء. جميع الحقوق محفوظة.',
+            'en' => '© '.date('Y').' DarLux — Casablanca. All rights reserved.',
+        ];
+
+        foreach ($copyrights as $locale => $text) {
+            $this->coreConfigRepository->updateOrCreate([
+                'code' => 'general.content.footer.copyright_content',
+                'channel_code' => 'default',
+                'locale_code' => $locale,
+            ], [
+                'value' => $text,
+            ]);
+        }
+
+        $footerSection = DB::table('theme_sections')->where('type', 'footer_links')->first();
+
+        if (! $footerSection) {
+            return;
+        }
+
+        $columnsByLocale = [
+            'fr' => [
+                'column_1' => [
+                    ['url' => '/', 'title' => 'Services'],
+                    ['url' => '/estimateur', 'title' => 'Estimateur de devis'],
+                    ['url' => '/catalogues', 'title' => 'Catalogues PDF'],
+                    ['url' => '/reservation', 'title' => 'Réserver une visite'],
+                    ['url' => '/suivi', 'title' => 'Suivre ma réservation'],
+                ],
+                'column_2' => [
+                    ['url' => '/services/electricite', 'title' => 'Électricité'],
+                    ['url' => '/services/menuiserie-mdf', 'title' => 'Menuiserie MDF'],
+                    ['url' => '/services/climatisation', 'title' => 'Climatisation'],
+                    ['url' => '/services/amenagement-salon', 'title' => 'Aménagement de salon'],
+                    ['url' => '/services/conception-maison', 'title' => 'Design de maison'],
+                ],
+                'column_3' => [
+                    ['url' => '/comment-ca-marche', 'title' => 'Comment ça marche'],
+                    ['url' => '/realisations', 'title' => 'Nos réalisations'],
+                    ['url' => '/zones-intervention', 'title' => 'Zones d’intervention'],
+                    ['url' => '/avis', 'title' => 'Avis clients'],
+                    ['url' => '/contact-us', 'title' => 'Contact'],
+                ],
+            ],
+            'ar' => [
+                'column_1' => [
+                    ['url' => '/', 'title' => 'الخدمات'],
+                    ['url' => '/estimateur', 'title' => 'حاسبة الثمن'],
+                    ['url' => '/catalogues', 'title' => 'الكتالوجات PDF'],
+                    ['url' => '/reservation', 'title' => 'احجز زيارة'],
+                    ['url' => '/suivi', 'title' => 'تتبع حجزي'],
+                ],
+                'column_2' => [
+                    ['url' => '/services/electricite', 'title' => 'الكهرباء'],
+                    ['url' => '/services/menuiserie-mdf', 'title' => 'نجارة MDF'],
+                    ['url' => '/services/climatisation', 'title' => 'التكييف'],
+                    ['url' => '/services/amenagement-salon', 'title' => 'تجهيز الصالون'],
+                    ['url' => '/services/conception-maison', 'title' => 'تصميم المنزل'],
+                ],
+                'column_3' => [
+                    ['url' => '/comment-ca-marche', 'title' => 'كيف نعمل'],
+                    ['url' => '/realisations', 'title' => 'أعمالنا'],
+                    ['url' => '/zones-intervention', 'title' => 'مناطق التدخل'],
+                    ['url' => '/avis', 'title' => 'آراء الزبائن'],
+                    ['url' => '/contact-us', 'title' => 'اتصل بنا'],
+                ],
+            ],
+            'en' => [
+                'column_1' => [
+                    ['url' => '/', 'title' => 'Services'],
+                    ['url' => '/estimateur', 'title' => 'Price estimator'],
+                    ['url' => '/catalogues', 'title' => 'PDF Catalogues'],
+                    ['url' => '/reservation', 'title' => 'Book a visit'],
+                    ['url' => '/suivi', 'title' => 'Track booking'],
+                ],
+                'column_2' => [
+                    ['url' => '/services/electricite', 'title' => 'Electricity'],
+                    ['url' => '/services/menuiserie-mdf', 'title' => 'MDF woodwork'],
+                    ['url' => '/services/climatisation', 'title' => 'Air conditioning'],
+                    ['url' => '/services/amenagement-salon', 'title' => 'Salon furnishing'],
+                    ['url' => '/services/conception-maison', 'title' => 'Complete home design'],
+                ],
+                'column_3' => [
+                    ['url' => '/comment-ca-marche', 'title' => 'How it works'],
+                    ['url' => '/realisations', 'title' => 'Our work'],
+                    ['url' => '/zones-intervention', 'title' => 'Areas we serve'],
+                    ['url' => '/avis', 'title' => 'Reviews'],
+                    ['url' => '/contact-us', 'title' => 'Contact'],
+                ],
+            ],
+        ];
+
+        foreach ($columnsByLocale as $locale => $options) {
+            DB::table('theme_section_translations')->updateOrInsert(
+                ['section_id' => $footerSection->id, 'locale' => $locale],
+                ['options' => json_encode($options, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)]
+            );
+        }
     }
 }

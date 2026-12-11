@@ -63,7 +63,17 @@
             <div class="mt-6 flex flex-wrap gap-3">
                 @include('simo-services::shop.partials.whatsapp-button', ['message' => $whatsappMessage])
 
-                <a href="{{ route('simo.services.index') }}" class="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-900 hover:bg-gray-100 dark:border-gray-600 dark:text-white">
+                @if ($reservation->status === 'done')
+                    <a href="{{ route('simo.reservations.review.show', ['reference' => $reservation->reference]) }}" class="rounded-md bg-amber-500 px-4 py-2 text-sm font-semibold text-white hover:bg-amber-600">
+                        @lang('simo-services::app.shop.reservations.review.link')
+                    </a>
+                @endif
+
+                <a href="{{ route('simo.reservations.track', ['reference' => $reservation->reference, 'phone' => $reservation->phone]) }}" class="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-900 hover:bg-gray-100 dark:border-gray-600 dark:text-white">
+                    @lang('simo-services::app.shop.nav.track')
+                </a>
+
+                <a href="{{ route('shop.home.index') }}" class="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-900 hover:bg-gray-100 dark:border-gray-600 dark:text-white">
                     @lang('simo-services::app.shop.reservations.confirmation.back-home')
                 </a>
             </div>

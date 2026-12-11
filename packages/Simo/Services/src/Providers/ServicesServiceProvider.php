@@ -50,6 +50,8 @@ class ServicesServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        $this->makeHeaderOfferLocaleBased();
+
         Route::middleware(['web', 'shop'])->group(function () {
             $this->loadRoutesFrom(__DIR__.'/../Routes/shop-routes.php');
         });
@@ -73,7 +75,7 @@ class ServicesServiceProvider extends ServiceProvider
             $viewRenderEventManager->addTemplate('simo-services::shop.partials.brand-head');
         });
 
-        Event::listen('bagisto.shop.layout.footer.before', function (ViewRenderEventManager $viewRenderEventManager) {
+        Event::listen('bagisto.shop.layout.footer.newsletter_subscription.before', function (ViewRenderEventManager $viewRenderEventManager) {
             $viewRenderEventManager->addTemplate('simo-services::shop.partials.brand-footer');
         });
 
@@ -84,5 +86,32 @@ class ServicesServiceProvider extends ServiceProvider
         Event::listen('bagisto.shop.components.layouts.header.mobile.drawer.categories.after', function (ViewRenderEventManager $viewRenderEventManager) {
             $viewRenderEventManager->addTemplate('simo-services::shop.partials.nav-catalogues', ['variant' => 'mobile']);
         });
+    }
+
+    /**
+     * The header announcement bar showed the French offer in every
+     * locale: the core `general.content.header_offer` fields are not
+     * locale-based, so the config lookup returns the first row for the
+     * code (the French one) whatever the current locale is. The
+     * per-locale rows already exist (written by the install command),
+     * so marking the fields locale-based here — core itself untouched —
+     * makes the lookup return the current locale's row, and the admin
+     * form gains its locale tabs for the offer.
+     */
+    protected function makeHeaderOfferLocaleBased(): void
+    {
+        $items = config('core', []);
+
+        foreach ($items as $index => $item) {
+            if (($item['key'] ?? null) !== 'general.content.header_offer') {
+                continue;
+            }
+
+            foreach ($item['fields'] as $fieldIndex => $field) {
+                $items[$index]['fields'][$fieldIndex]['locale_based'] = true;
+            }
+        }
+
+        config(['core' => $items]);
     }
 }

@@ -25,5 +25,17 @@ return [
         'route' => 'admin.simo.services.services.index',
         'sort' => 3,
         'icon' => '',
+    ], [
+        'key' => 'services.calendar',
+        'name' => 'simo-services::app.admin.menu.calendar',
+        'route' => 'admin.simo.services.reservations.calendar',
+        'sort' => 4,
+        'icon' => '',
+    ], [
+        'key' => 'services.statistics',
+        'name' => 'simo-services::app.admin.menu.statistics',
+        'route' => 'admin.simo.services.reservations.statistics',
+        'sort' => 5,
+        'icon' => '',
     ],
 ];
