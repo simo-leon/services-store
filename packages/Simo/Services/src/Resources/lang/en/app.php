@@ -654,10 +654,12 @@ return [
         'checkout' => [
             'delivery-address' => 'Delivery address',
             'full-name' => 'Full name',
+            'place-order' => 'Place Order',
             'success' => [
                 'whatsapp-info' => 'We will send your order details and tracking info to you on WhatsApp',
                 'whatsapp-button' => 'Message us on WhatsApp about your order',
                 'whatsapp-message' => 'Hello Squidlux, about my order :order (:total)',
+                'installation-visit' => 'We will call you by phone or on WhatsApp to schedule the installation visit',
             ],
         ],
         'seo' => [

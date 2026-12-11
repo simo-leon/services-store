@@ -8,7 +8,9 @@
     to the customer on WhatsApp instead — the text says so, and a green
     WhatsApp button opens a chat with the order number and total already
     filled in. The MagicAI checkout message is ignored here so no email
-    wording can leak through it.
+    wording can leak through it. When the order has installation
+    selected on any item, one more line says Squidlux will call to
+    schedule the installation visit.
 --}}
 
 <x-shop::layouts
@@ -70,6 +72,12 @@
 
 					@lang('simo-services::app.shop.checkout.success.whatsapp-button')
 				</a>
+			@endif
+
+			@if (\Simo\Services\Support\Installation::hasInstallation($order->items))
+				<p class="text-base text-zinc-500 max-md:text-center max-md:text-xs">
+					@lang('simo-services::app.shop.checkout.success.installation-visit')
+				</p>
 			@endif
 
 			{{ view_render_event('bagisto.shop.checkout.success.continue-shopping.before', ['order' => $order]) }}

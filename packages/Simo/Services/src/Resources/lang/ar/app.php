@@ -654,10 +654,12 @@ return [
         'checkout' => [
             'delivery-address' => 'عنوان التوصيل',
             'full-name' => 'الاسم الكامل',
+            'place-order' => 'تقديم الطلب',
             'success' => [
                 'whatsapp-info' => 'سنرسل لك تفاصيل طلبك ومعلومات التتبع على واتساب',
                 'whatsapp-button' => 'تواصل معنا على واتساب بخصوص طلبك',
                 'whatsapp-message' => 'مرحبا Squidlux، بخصوص طلبي رقم :order بمبلغ :total',
+                'installation-visit' => 'سنتصل بك هاتفيا أو على واتساب لتحديد موعد التركيب',
             ],
         ],
         'seo' => [
