@@ -116,7 +116,7 @@ class GenerateCataloguesCommand extends Command
 
             $mpdf->SetDirectionality('rtl');
             $mpdf->SetTitle($metaTitle);
-            $mpdf->SetAuthor('DarLux');
+            $mpdf->SetAuthor('Squidlux');
             $mpdf->SetSubject($metaDescription);
             $mpdf->SetKeywords($name.', '.$keywords.', Casablanca, الدار البيضاء');
             $mpdf->SetHTMLFooter('<div style="text-align: center; font-size: 9pt; color: #888888;">'.(parse_url((string) config('app.url'), PHP_URL_HOST) ?: 'squidlux.com').' — {PAGENO}/{nbpg}</div>');

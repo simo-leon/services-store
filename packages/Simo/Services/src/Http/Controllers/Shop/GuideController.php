@@ -18,22 +18,40 @@ class GuideController extends Controller
             'prix-placard-dressing-maroc',
             'prix-salon-marocain-maroc',
             'comment-lire-un-devis',
+            'prix-climatisation-maroc',
+            'prix-design-maison-maroc',
+            'prix-electricite-industrielle-maroc',
+            'prix-maintenance-maroc',
+            'prix-piscine-maroc',
+            'prix-puits-maroc',
         ];
 
         if (! in_array($slug, $guides, true)) {
             abort(404);
         }
 
-        $tableServices = match ($slug) {
-            'prix-electricien-maroc' => $this->serviceRepository->getActiveByCategory('electricite'),
-            'prix-placard-dressing-maroc' => $this->serviceRepository->getActiveByCategory('mdf'),
-            'prix-salon-marocain-maroc' => $this->serviceRepository->getActiveByCategory('salon'),
-            default => collect(),
+        $category = match ($slug) {
+            'prix-electricien-maroc' => 'electricite',
+            'prix-placard-dressing-maroc' => 'mdf',
+            'prix-salon-marocain-maroc' => 'salon',
+            'prix-climatisation-maroc' => 'climatisation',
+            'prix-design-maison-maroc' => 'design',
+            'prix-electricite-industrielle-maroc' => 'industrie',
+            'prix-maintenance-maroc' => 'maintenance',
+            'prix-piscine-maroc' => 'piscines',
+            'prix-puits-maroc' => 'puits',
+            default => null,
         };
+
+        $tableServices = $category
+            ? $this->serviceRepository->getActiveByCategory($category)
+            : collect();
 
         return view('simo-services::shop.guides.show', [
             'slug' => $slug,
             'tableServices' => $tableServices,
+            'category' => $category,
+            'allGuides' => $guides,
         ]);
     }
 }

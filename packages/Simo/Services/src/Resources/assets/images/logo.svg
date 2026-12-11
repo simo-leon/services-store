@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80" width="300" height="80" role="img" aria-label="DarLux">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80" width="300" height="80" role="img" aria-label="Squidlux">
   <g>
     <path d="M40 6 L74 32 V70 a4 4 0 0 1 -4 4 H10 a4 4 0 0 1 -4 -4 V32 Z" fill="#0B2545"/>
     <path d="M40 6 L74 32 H6 Z" fill="#0B2545"/>
     <path d="M44 21 L28 45 h10 L35 61 L53 38 h-10 Z" fill="#F59E0B"/>
   </g>
-  <text x="88" y="53" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" fill="#0B2545">DarLux</text>
+  <text x="88" y="53" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" fill="#0B2545">Squidlux</text>
 </svg>

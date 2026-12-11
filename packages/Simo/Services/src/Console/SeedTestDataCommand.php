@@ -19,7 +19,7 @@ class SeedTestDataCommand extends Command
 {
     protected $signature = 'simo:services-test-data';
 
-    protected $description = 'Seed test shop data: MAD currency, Arabic default locale, DarLux logo, test categories and products with installation + delivery options, and delete the demo catalogue.';
+    protected $description = 'Seed test shop data: MAD currency, Arabic default locale, Squidlux logo, test categories and products with installation + delivery options, and delete the demo catalogue.';
 
     protected CategoryRepository $categoryRepository;
 
@@ -103,19 +103,19 @@ class SeedTestDataCommand extends Command
     }
 
     /**
-     * Store the DarLux logo and link it to the channel.
+     * Store the Squidlux logo and link it to the channel.
      */
     protected function setupLogo(): void
     {
         $channelId = DB::table('channels')->where('code', 'default')->value('id');
         $imagesDir = __DIR__.'/../Resources/assets/images';
 
-        Storage::put('channel/darlux-logo.png', file_get_contents($imagesDir.'/logo.png'));
-        Storage::put('channel/darlux-logo-mark.png', file_get_contents($imagesDir.'/logo-mark.png'));
+        Storage::put('channel/squidlux-logo.png', file_get_contents($imagesDir.'/logo.png'));
+        Storage::put('channel/squidlux-logo-mark.png', file_get_contents($imagesDir.'/logo-mark.png'));
 
         DB::table('channels')->where('id', $channelId)->update([
-            'logo' => 'channel/darlux-logo.png',
-            'favicon' => 'channel/darlux-logo-mark.png',
+            'logo' => 'channel/squidlux-logo.png',
+            'favicon' => 'channel/squidlux-logo-mark.png',
         ]);
 
         foreach (['fr', 'ar', 'en'] as $locale) {
@@ -124,10 +124,10 @@ class SeedTestDataCommand extends Command
                 ->where('locale', $locale)
                 ->first();
 
-            $values = ['logo_alt' => 'DarLux'];
+            $values = ['logo_alt' => 'Squidlux'];
 
             if (! $existingChannelTrans || empty($existingChannelTrans->name)) {
-                $values['name'] = 'DarLux';
+                $values['name'] = 'Squidlux';
             }
 
             DB::table('channel_translations')->updateOrInsert(
@@ -136,7 +136,7 @@ class SeedTestDataCommand extends Command
             );
         }
 
-        $this->info('DarLux logo installed on the channel.');
+        $this->info('Squidlux logo installed on the channel.');
     }
 
     /**

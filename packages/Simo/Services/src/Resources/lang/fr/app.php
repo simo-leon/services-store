@@ -46,7 +46,7 @@ return [
             ],
             'files' => 'Fichiers du design',
             'whatsapp-confirm' => 'Confirmer sur WhatsApp',
-            'whatsapp-confirm-message' => 'Bonjour :name, votre réservation DarLux (:reference) pour ":service" le :date (:slot) est bien confirmée. À bientôt !',
+            'whatsapp-confirm-message' => 'Bonjour :name, votre réservation Squidlux (:reference) pour ":service" le :date (:slot) est bien confirmée. À bientôt !',
             'review' => 'Avis du client',
             'calendar' => [
                 'title' => 'Calendrier des réservations',
@@ -146,7 +146,7 @@ return [
             'home' => 'Accueil',
         ],
         'hub' => [
-            'title' => 'DarLux | Électricité, menuiserie MDF, climatisation et design de maisons à Casablanca',
+            'title' => 'Squidlux | Électricité, menuiserie MDF, climatisation et design de maisons à Casablanca',
             'subtitle' => 'Une seule entreprise, une seule équipe. Réservez une visite, recevez un devis écrit sous 24 h, payez à la livraison — aucun paiement en ligne.',
             'electricite' => 'Électricité',
             'electricite-desc' => 'Réparations, nouveaux points, spots LED, tableaux et sécurité.',
@@ -262,6 +262,98 @@ return [
                 'a3' => 'À Casablanca, souvent le jour même ou sous 24 h. Dans les autres villes, de 24 à 72 h selon la ville — voir la page de la ville pour le délai exact.',
             ],
         ],
+        'pillar-faq' => [
+            'electricite' => [
+                'q1' => 'Combien coûte un électricien ?',
+                'a1' => 'Ça dépend du travail : diagnostic 100 DH (déduit si on fait les travaux), prise 50 DH, spot LED 60 DH, tableau dès 400 DH. Le devis écrit gratuit donne le prix exact avant de commencer.',
+                'q2' => 'Dans combien de temps pouvez-vous venir ?',
+                'a2' => 'À Casablanca, souvent le jour même ou sous 24 h. Dans les autres villes, de 24 à 72 h selon la ville — voir la page de la ville pour le délai exact.',
+                'q3' => 'Quels quartiers couvrez-vous ?',
+                'a3' => 'Tout Casablanca (Maârif, Gauthier, Anfa, Racine, Ain Diab, Bourgogne, Californie, Palmier, Sbata, Hay Hassani, Sidi Maârouf, Oasis, 2 Mars) et 10 villes : Rabat, Salé, Temara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kenitra, Khemisset.',
+                'q4' => 'La visite et le devis sont-ils gratuits ?',
+                'a4' => 'Oui. La visite est gratuite, et le devis écrit aussi. Vous ne payez que si vous acceptez les travaux.',
+            ],
+            'mdf' => [
+                'q1' => 'Combien coûte un meuble MDF sur mesure ?',
+                'a1' => 'Meuble TV à partir de 2 500 DH, placard à partir de 2 200 DH/m², dressing à partir de 2 800 DH/m². Le prix exact vient après les mesures, dans un devis écrit gratuit.',
+                'q2' => 'Quel est le délai pour un meuble MDF ?',
+                'a2' => 'Après la visite et les mesures, comptez 1 à 2 semaines pour la découpe et la pose. Le devis écrit donne le délai exact avant de commencer.',
+                'q3' => 'Quels quartiers couvrez-vous ?',
+                'a3' => 'Tout Casablanca (Maârif, Gauthier, Anfa, Racine, Ain Diab, Bourgogne, Californie, Palmier, Sbata, Hay Hassani, Sidi Maârouf, Oasis, 2 Mars) et 10 villes : Rabat, Salé, Temara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kenitra, Khemisset.',
+                'q4' => 'La visite et le devis sont-ils gratuits ?',
+                'a4' => 'Oui. La visite est gratuite, et le devis écrit aussi. Vous ne payez que si vous acceptez les travaux. Pour le MDF, un acompte de 50 % est demandé avant la découpe, car le meuble est fait sur mesure.',
+            ],
+            'salon' => [
+                'q1' => 'Combien coûte l’aménagement d’un salon ?',
+                'a1' => 'Essentiel 7 900 DH, Confort 14 900 DH, Premium 24 900 DH. Le devis écrit donne le prix exact pour votre salon.',
+                'q2' => 'Quel est le délai pour un salon ?',
+                'a2' => 'Comptez 1 à 2 semaines entre la visite et la livraison, selon la taille du salon et les finitions.',
+                'q3' => 'Quels quartiers couvrez-vous ?',
+                'a3' => 'Tout Casablanca (Maârif, Gauthier, Anfa, Racine, Ain Diab, Bourgogne, Californie, Palmier, Sbata, Hay Hassani, Sidi Maârouf, Oasis, 2 Mars) et 10 villes : Rabat, Salé, Temara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kenitra, Khemisset.',
+                'q4' => 'La visite et le devis sont-ils gratuits ?',
+                'a4' => 'Oui. La visite est gratuite, et le devis écrit aussi. Vous ne payez que si vous acceptez les travaux. Pour le MDF, un acompte de 50 % est demandé avant la découpe, car le meuble est fait sur mesure.',
+            ],
+            'climatisation' => [
+                'q1' => 'Combien coûte l’installation d’un climatiseur ?',
+                'a1' => 'Installation d’un split à partir de 400 DH, entretien à partir de 200 DH, dépannage à partir de 150 DH. Le devis écrit gratuit donne le prix exact.',
+                'q2' => 'Dans combien de temps pouvez-vous venir ?',
+                'a2' => 'À Casablanca, souvent le jour même ou sous 24 h. Dans les autres villes, de 24 à 72 h selon la ville.',
+                'q3' => 'Quels quartiers couvrez-vous ?',
+                'a3' => 'Tout Casablanca (Maârif, Gauthier, Anfa, Racine, Ain Diab, Bourgogne, Californie, Palmier, Sbata, Hay Hassani, Sidi Maârouf, Oasis, 2 Mars) et 10 villes : Rabat, Salé, Temara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kenitra, Khemisset.',
+                'q4' => 'La visite et le devis sont-ils gratuits ?',
+                'a4' => 'Oui. La visite est gratuite, et le devis écrit aussi. Vous ne payez que si vous acceptez les travaux.',
+            ],
+            'design' => [
+                'q1' => 'Combien coûte le design d’une maison complète ?',
+                'a1' => 'C’est sur devis : le prix dépend de la surface, du nombre de pièces et des finitions. La visite et le devis sont gratuits.',
+                'q2' => 'Quel est le délai pour une maison complète ?',
+                'a2' => 'Après la visite, le plan et le devis sous 24 h. Les travaux durent de 2 à 6 semaines selon la maison.',
+                'q3' => 'Quels quartiers couvrez-vous ?',
+                'a3' => 'Tout Casablanca (Maârif, Gauthier, Anfa, Racine, Ain Diab, Bourgogne, Californie, Palmier, Sbata, Hay Hassani, Sidi Maârouf, Oasis, 2 Mars) et 10 villes : Rabat, Salé, Temara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kenitra, Khemisset.',
+                'q4' => 'La visite et le devis sont-ils gratuits ?',
+                'a4' => 'Oui. La visite est gratuite, et le devis écrit aussi. Vous ne payez que si vous acceptez les travaux. Pour le MDF, un acompte de 50 % est demandé avant la découpe, car le meuble est fait sur mesure.',
+            ],
+            'industrie' => [
+                'q1' => 'Combien coûtent des travaux électriques industriels ?',
+                'a1' => 'C’est sur devis après visite technique : le prix dépend de la puissance, des machines et du câblage.',
+                'q2' => 'Quel est le délai pour une visite technique ?',
+                'a2' => 'Visite technique sous 24 à 48 h à Casablanca, puis devis écrit après l’étude.',
+                'q3' => 'Quels quartiers couvrez-vous ?',
+                'a3' => 'Tout Casablanca (Maârif, Gauthier, Anfa, Racine, Ain Diab, Bourgogne, Californie, Palmier, Sbata, Hay Hassani, Sidi Maârouf, Oasis, 2 Mars) et 10 villes : Rabat, Salé, Temara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kenitra, Khemisset.',
+                'q4' => 'La visite et le devis sont-ils gratuits ?',
+                'a4' => 'Oui. La visite est gratuite, et le devis écrit aussi. Vous ne payez que si vous acceptez les travaux.',
+            ],
+            'maintenance' => [
+                'q1' => 'Combien coûte la maintenance ?',
+                'a1' => 'Contrôle préventif à partir de 300 DH, dépannage urgent à partir de 200 DH. Le devis écrit gratuit donne le prix exact.',
+                'q2' => 'Dans combien de temps pouvez-vous venir ?',
+                'a2' => 'Pour un urgent, le jour même à Casablanca quand c’est possible. Pour un contrôle, sous 24 à 72 h selon la ville.',
+                'q3' => 'Quels quartiers couvrez-vous ?',
+                'a3' => 'Tout Casablanca (Maârif, Gauthier, Anfa, Racine, Ain Diab, Bourgogne, Californie, Palmier, Sbata, Hay Hassani, Sidi Maârouf, Oasis, 2 Mars) et 10 villes : Rabat, Salé, Temara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kenitra, Khemisset.',
+                'q4' => 'La visite et le devis sont-ils gratuits ?',
+                'a4' => 'Oui. La visite est gratuite, et le devis écrit aussi. Vous ne payez que si vous acceptez les travaux.',
+            ],
+            'piscines' => [
+                'q1' => 'Combien coûte le nettoyage d’une piscine ?',
+                'a1' => 'Nettoyage à partir de 300 DH, entretien de pompe à partir de 200 DH. Le devis écrit gratuit donne le prix exact.',
+                'q2' => 'Dans combien de temps pouvez-vous venir ?',
+                'a2' => 'Sous 24 à 72 h selon la ville. En été, prévoyez un peu d’avance : c’est la haute saison.',
+                'q3' => 'Quels quartiers couvrez-vous ?',
+                'a3' => 'Tout Casablanca (Maârif, Gauthier, Anfa, Racine, Ain Diab, Bourgogne, Californie, Palmier, Sbata, Hay Hassani, Sidi Maârouf, Oasis, 2 Mars) et 10 villes : Rabat, Salé, Temara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kenitra, Khemisset.',
+                'q4' => 'La visite et le devis sont-ils gratuits ?',
+                'a4' => 'Oui. La visite est gratuite, et le devis écrit aussi. Vous ne payez que si vous acceptez les travaux.',
+            ],
+            'puits' => [
+                'q1' => 'Combien coûte la réparation d’un puits ?',
+                'a1' => 'Réparation à partir de 500 DH, installation d’une pompe neuve à partir de 800 DH (hors prix de la pompe, selon le modèle).',
+                'q2' => 'Dans combien de temps pouvez-vous venir ?',
+                'a2' => 'Sous 24 à 72 h selon la ville.',
+                'q3' => 'Quels quartiers couvrez-vous ?',
+                'a3' => 'Tout Casablanca (Maârif, Gauthier, Anfa, Racine, Ain Diab, Bourgogne, Californie, Palmier, Sbata, Hay Hassani, Sidi Maârouf, Oasis, 2 Mars) et 10 villes : Rabat, Salé, Temara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kenitra, Khemisset.',
+                'q4' => 'La visite et le devis sont-ils gratuits ?',
+                'a4' => 'Oui. La visite est gratuite, et le devis écrit aussi. Vous ne payez que si vous acceptez les travaux.',
+            ],
+        ],
         'reservations' => [
             'title' => 'Réserver une visite',
             'subtitle' => 'Choisissez un service, une date et un créneau. On vous appelle pour confirmer — aucun paiement en ligne, vous payez après les travaux.',
@@ -288,7 +380,7 @@ return [
                 'whatsapp-message' => 'Bonjour, je viens de réserver :reference (:service) pour le :date, créneau :slot.',
                 'back-home' => 'Retour aux services',
                 'not-found' => 'Aucune réservation trouvée avec cette référence. Vérifiez la référence ou réservez à nouveau.',
-                'meta-description' => 'Votre réservation DarLux a bien été reçue. Gardez votre référence — nous vous appellerons pour confirmer.',
+                'meta-description' => 'Votre réservation Squidlux a bien été reçue. Gardez votre référence — nous vous appellerons pour confirmer.',
             ],
             'review' => [
                 'title' => 'Évaluer le service',
@@ -308,6 +400,25 @@ return [
             'delay' => 'Délai',
             'districts' => 'Quartiers desservis',
             'book-in-city' => 'Réserver à :city',
+        ],
+        'quartiers' => [
+            'title' => 'Quartiers desservis à Casablanca',
+            'note' => 'Nous intervenons dans tout Casablanca et dans 10 villes autour.',
+            'list' => [
+                'Maârif',
+                'Gauthier',
+                'Anfa',
+                'Racine',
+                'Ain Diab',
+                'Bourgogne',
+                'Californie',
+                'Palmier',
+                'Sbata',
+                'Hay Hassani',
+                'Sidi Maârouf',
+                'Oasis',
+                '2 Mars',
+            ],
         ],
         'guides' => [
             'prix-electricien-maroc' => [
@@ -382,6 +493,114 @@ return [
                     ],
                 ],
             ],
+            'prix-climatisation-maroc' => [
+                'title' => 'Prix d’une climatisation au Maroc',
+                'intro' => 'Combien coûte l’installation, l’entretien ou la réparation d’un climatiseur au Maroc ? Les prix de départ, ce qui est inclus, et ce qui fait changer le prix final.',
+                'sections' => [
+                    [
+                        'title' => 'Ce qui fait le prix',
+                        'text' => 'Le prix dépend du type de climatiseur (split, multi-split), de la longueur des tuyaux et de la difficulté d’accès pour l’unité extérieure. Un split standard dans une chambre coûte moins cher qu’une installation multi-split pour toute la maison.',
+                    ],
+                    [
+                        'title' => 'Installation, entretien ou dépannage ?',
+                        'text' => 'L’installation d’un split commence à 400 DH (pose seule, hors climatiseur). L’entretien — nettoyage des filtres et vérification du gaz — commence à 200 DH. Le dépannage, quand le climatiseur ne refroidit plus ou qu’il fuit, commence à 150 DH, diagnostic inclus.',
+                    ],
+                    [
+                        'title' => 'Ce qu’il faut vérifier',
+                        'text' => 'Vérifiez que le devis dit : la pose, l’évacuation des condensats, la mise en service et la garantie. Un climatiseur mal posé consomme plus et tombe en panne plus vite.',
+                    ],
+                ],
+            ],
+            'prix-design-maison-maroc' => [
+                'title' => 'Prix d’un design de maison complète au Maroc',
+                'intro' => 'Combien coûte la conception d’une maison complète, meublée de zéro ? Comment se fait le devis, et ce qui est inclus.',
+                'sections' => [
+                    [
+                        'title' => 'Pourquoi c’est sur devis',
+                        'text' => 'Chaque maison est différente : surface, nombre de pièces, style, budget. Le prix se calcule après une visite et des mesures, jamais au téléphone.',
+                    ],
+                    [
+                        'title' => 'Ce qui est inclus',
+                        'text' => 'Le plan complet, les meubles MDF sur mesure, l’électricité, l’éclairage LED et la pose. Vous recevez un seul devis écrit avec chaque poste détaillé.',
+                    ],
+                    [
+                        'title' => 'Comment ça se passe',
+                        'text' => 'Visite gratuite et mesures, puis plan et devis écrit sous 24 h. Vous validez le plan avant la découpe et les travaux. Acompte de 50 % pour le MDF seulement.',
+                    ],
+                ],
+            ],
+            'prix-electricite-industrielle-maroc' => [
+                'title' => 'Prix de l’électricité industrielle au Maroc',
+                'intro' => 'Combien coûtent des travaux électriques industriels ? Installations, tableaux et câblage pour ateliers et usines — et comment se fait le devis.',
+                'sections' => [
+                    [
+                        'title' => 'Pourquoi c’est sur devis',
+                        'text' => 'Un atelier n’est pas une maison : puissance demandée, nombre de machines, câblage triphasé, sécurité. Le prix se calcule après une visite technique.',
+                    ],
+                    [
+                        'title' => 'Ce qui est inclus',
+                        'text' => 'L’étude, le tableau électrique, le câblage, les protections et la mise en service. Chaque poste est détaillé dans le devis écrit.',
+                    ],
+                    [
+                        'title' => 'La sécurité d’abord',
+                        'text' => 'Une installation industrielle doit respecter les normes : protections adaptées, mise à la terre, étiquetage du tableau. Un travail bâclé coûte plus cher après.',
+                    ],
+                ],
+            ],
+            'prix-maintenance-maroc' => [
+                'title' => 'Prix de la maintenance à domicile au Maroc',
+                'intro' => 'Combien coûte un contrat de maintenance ou un dépannage urgent ? Les prix de départ et ce qui est inclus.',
+                'sections' => [
+                    [
+                        'title' => 'Préventif ou urgent ?',
+                        'text' => 'Le contrôle préventif (à partir de 300 DH) vérifie l’installation avant la panne : tableau, prises, éclairage. Le dépannage urgent (à partir de 200 DH) répare quand quelque chose ne marche plus.',
+                    ],
+                    [
+                        'title' => 'Ce qui est inclus',
+                        'text' => 'La visite, le diagnostic et la main-d’œuvre. Le matériel remplacé (prise, disjoncteur) est ajouté au devis avec son prix exact, avant de commencer.',
+                    ],
+                    [
+                        'title' => 'À quelle fréquence ?',
+                        'text' => 'Un contrôle par an suffit pour une maison. Pour un commerce ou un atelier, un contrôle tous les 6 mois est conseillé.',
+                    ],
+                ],
+            ],
+            'prix-piscine-maroc' => [
+                'title' => 'Prix d’une piscine au Maroc : nettoyage et entretien',
+                'intro' => 'Combien coûtent le nettoyage et l’entretien d’une piscine ? Les prix de départ et ce qui est inclus.',
+                'sections' => [
+                    [
+                        'title' => 'Nettoyage ou entretien ?',
+                        'text' => 'Le nettoyage (à partir de 300 DH) : eau, parois, filtre et skimmer. L’entretien de pompe (à partir de 200 DH) : vérification et réparation de la pompe et du filtre.',
+                    ],
+                    [
+                        'title' => 'Ce qui fait le prix',
+                        'text' => 'La taille de la piscine, l’état de l’eau et l’accès à la pompe. Une piscine verte après l’hiver demande plus de travail qu’un nettoyage régulier.',
+                    ],
+                    [
+                        'title' => 'À quelle fréquence ?',
+                        'text' => 'En été, un nettoyage toutes les 2 semaines. En hiver, un contrôle par mois suffit. Un contrat d’entretien régulier coûte moins cher que des interventions ponctuelles.',
+                    ],
+                ],
+            ],
+            'prix-puits-maroc' => [
+                'title' => 'Prix de réparation d’un puits au Maroc',
+                'intro' => 'Combien coûtent la réparation d’un puits et l’installation d’une pompe ? Les prix de départ et ce qui est inclus.',
+                'sections' => [
+                    [
+                        'title' => 'Diagnostic d’abord',
+                        'text' => 'On vérifie d’abord : la pompe, l’alimentation électrique, le niveau d’eau. Le diagnostic est inclus dans le devis, jamais facturé en surprise.',
+                    ],
+                    [
+                        'title' => 'Réparation ou pompe neuve ?',
+                        'text' => 'La réparation d’un puits commence à 500 DH. Si la pompe est morte, l’installation d’une pompe neuve commence à 800 DH (hors prix de la pompe, selon le modèle).',
+                    ],
+                    [
+                        'title' => 'Ce qu’il faut vérifier',
+                        'text' => 'Vérifiez que le devis dit : la pompe, le câblage, la protection et la mise en service. Une pompe mal installée tombe en panne vite.',
+                    ],
+                ],
+            ],
         ],
         'pages' => [
             'how-it-works' => [
@@ -424,8 +643,8 @@ return [
         ],
         'whatsapp-float' => [
             'teaser' => 'Une question ? Contactez-nous sur WhatsApp',
-            'message' => 'Bonjour DarLux, je voudrais un renseignement sur : :page — :url',
-            'message-generic' => 'Bonjour DarLux, je voudrais un renseignement sur vos services.',
+            'message' => 'Bonjour Squidlux, je voudrais un renseignement sur : :page — :url',
+            'message-generic' => 'Bonjour Squidlux, je voudrais un renseignement sur vos services.',
             'close' => 'Fermer',
             'catalogues-label' => 'Catalogues',
             'estimator-label' => 'Estimateur de prix',
@@ -433,57 +652,57 @@ return [
         ],
         'seo' => [
             'hub' => [
-                'title' => 'DarLux — Électricien et menuisier MDF à Casablanca | Climatisation et design de maisons',
-                'description' => 'DarLux : électricité, MDF sur mesure, climatisation et design de maison complète à Casablanca et dans 10 villes. Réservez une visite, devis écrit en 24 h, paiement à la livraison.',
+                'title' => 'Squidlux — Électricien et menuisier MDF à Casablanca | Climatisation et design de maisons',
+                'description' => 'Squidlux : électricité, MDF sur mesure, climatisation et design de maison complète à Casablanca et dans 10 villes. Réservez une visite, devis écrit en 24 h, paiement à la livraison.',
             ],
             'pillar' => [
                 'electricite' => [
-                    'title' => 'DarLux — Électricien à Casablanca | Réparations, LED, tableaux',
+                    'title' => 'Électricien Casablanca — Squidlux | Réparations, LED, tableaux',
                     'description' => 'Électricien à Casablanca : réparations, nouveaux points, spots LED et tableaux. À partir de 50 DH. Réservez une visite, devis écrit en 24 h.',
                 ],
                 'mdf' => [
-                    'title' => 'DarLux — Menuisier MDF à Casablanca | Meuble TV, placard, dressing',
+                    'title' => 'Menuisier MDF Casablanca — Squidlux | Meuble TV, placard, dressing',
                     'description' => 'MDF sur mesure à Casablanca : meuble TV à partir de 2 500 DH, placard à partir de 2 200 DH/m², dressing à partir de 2 800 DH/m². Réservez une visite.',
                 ],
                 'salon' => [
-                    'title' => 'DarLux — Aménagement salon à Casablanca | Packs dès 7 900 DH',
+                    'title' => 'Aménagement salon Casablanca — Squidlux | Packs dès 7 900 DH',
                     'description' => 'Aménagement complet de salon marocain à Casablanca : MDF + électricité + LED. Packs dès 7 900 DH. Réservez une visite, devis écrit en 24 h.',
                 ],
                 'climatisation' => [
-                    'title' => 'DarLux — Climatisation à Casablanca | Installation, entretien, dépannage',
+                    'title' => 'Climatisation Casablanca — Squidlux | Installation, entretien, dépannage',
                     'description' => 'Installation de climatiseur à partir de 400 DH à Casablanca : pose de split, entretien à partir de 200 DH, dépannage à partir de 150 DH. Réservez une visite, devis écrit sous 24 h.',
                 ],
                 'design' => [
-                    'title' => 'DarLux — Design de maison complète à Casablanca | Conçue de zéro, entièrement meublée',
+                    'title' => 'Design maison complète Casablanca — Squidlux | Conçue de zéro, entièrement meublée',
                     'description' => 'Design de maison complète à Casablanca : votre maison entière conçue de zéro avec tout l\'ameublement. Une seule équipe, un seul plan, un seul devis. Réservez une visite.',
                 ],
                 'industrie' => [
-                    'title' => 'DarLux — Électricité industrielle à Casablanca | Installations, tableaux, câblage',
+                    'title' => 'Électricien industriel Casablanca — Squidlux | Installations, tableaux, câblage',
                     'description' => 'Travaux électriques industriels à Casablanca : installations, tableaux et câblage pour ateliers et usines. Devis après visite technique.',
                 ],
                 'maintenance' => [
-                    'title' => 'DarLux — Maintenance à Casablanca | Contrats, contrôles, dépannage urgent',
+                    'title' => 'Maintenance maison Casablanca — Squidlux | Contrats, contrôles, dépannage urgent',
                     'description' => 'Maintenance à Casablanca : contrats de maintenance, contrôles préventifs à partir de 300 DH et dépannages urgents à partir de 200 DH. Réservez une visite.',
                 ],
                 'piscines' => [
-                    'title' => 'DarLux — Piscines à Casablanca | Construction, nettoyage, entretien',
+                    'title' => 'Piscine Casablanca — Squidlux | Construction, nettoyage, entretien',
                     'description' => 'Piscines à Casablanca : construction, nettoyage à partir de 300 DH et entretien de pompe à partir de 200 DH. Réservez une visite, devis écrit sous 24 h.',
                 ],
                 'puits' => [
-                    'title' => 'DarLux — Puits à Casablanca | Réparation de puits & pompe',
+                    'title' => 'Réparation puits Casablanca — Squidlux | Réparation de puits & pompe',
                     'description' => 'Réparation de puits à partir de 500 DH et installation de pompe de puits à partir de 800 DH à Casablanca. Réservez une visite, devis écrit sous 24 h.',
                 ],
             ],
             'service' => [
-                'title' => ':name | DarLux — Casablanca, dès :price DH',
-                'description' => 'DarLux — :name à Casablanca et dans 10 villes. :description',
+                'title' => ':name | Squidlux — Casablanca, dès :price DH',
+                'description' => 'Squidlux — :name à Casablanca et dans 10 villes. :description',
             ],
             'city' => [
-                'title' => 'DarLux — Électricien & menuisier MDF à :city',
+                'title' => 'Squidlux — Électricien & menuisier MDF à :city',
                 'description' => 'Électricité, menuiserie MDF et aménagement de salon à :city. Déplacement : :travel_fee. Réservez une visite, devis écrit en 24 h.',
             ],
             'reservation' => [
-                'title' => 'DarLux — Réserver une visite | Électricien & MDF à Casablanca',
+                'title' => 'Squidlux — Réserver une visite | Électricien & MDF à Casablanca',
                 'description' => 'Réservez une visite d’électricien ou de menuisier MDF à Casablanca et dans 10 villes. Choisissez une date et un créneau — aucun paiement en ligne.',
             ],
             'how-it-works' => [
@@ -519,15 +738,39 @@ return [
                     'title' => 'Comment lire un devis | Électricien & MDF',
                     'description' => 'Prix, délai, inclus et exclus : comment lire un devis d’électricité ou de MDF — et quoi demander avant de signer.',
                 ],
+                'prix-climatisation-maroc' => [
+                    'title' => 'Prix climatisation au Maroc (2026)',
+                    'description' => 'Installation de climatiseur à partir de 400 DH, entretien à partir de 200 DH, dépannage à partir de 150 DH à Casablanca. Devis écrit gratuit en 24 h.',
+                ],
+                'prix-design-maison-maroc' => [
+                    'title' => 'Prix design maison complète au Maroc (2026)',
+                    'description' => 'Votre maison entière conçue de zéro avec tout l’ameublement : une seule équipe, un seul plan, un seul devis écrit. Visite gratuite à Casablanca.',
+                ],
+                'prix-electricite-industrielle-maroc' => [
+                    'title' => 'Prix électricité industrielle au Maroc (2026)',
+                    'description' => 'Installations, tableaux et câblage pour ateliers et usines à Casablanca. Devis après visite technique. Réservez une visite gratuite.',
+                ],
+                'prix-maintenance-maroc' => [
+                    'title' => 'Prix maintenance maison au Maroc (2026)',
+                    'description' => 'Contrôles préventifs à partir de 300 DH, dépannages urgents à partir de 200 DH à Casablanca. Réservez une visite, devis écrit en 24 h.',
+                ],
+                'prix-piscine-maroc' => [
+                    'title' => 'Prix piscine au Maroc (2026) | Nettoyage et entretien',
+                    'description' => 'Nettoyage de piscine à partir de 300 DH, entretien de pompe à partir de 200 DH à Casablanca. Réservez une visite, devis écrit en 24 h.',
+                ],
+                'prix-puits-maroc' => [
+                    'title' => 'Prix réparation puits au Maroc (2026)',
+                    'description' => 'Réparation de puits à partir de 500 DH, installation de pompe à partir de 800 DH à Casablanca. Réservez une visite, devis écrit en 24 h.',
+                ],
             ],
             'catalogues' => [
-                'title' => 'Catalogues des services PDF | DarLux — Casablanca',
-                'description' => 'Téléchargez les catalogues DarLux en PDF : électricité, MDF, salons, climatisation et design de maisons à Casablanca — modèles et designs, paiement à la livraison.',
+                'title' => 'Catalogues des services PDF | Squidlux — Casablanca',
+                'description' => 'Téléchargez les catalogues Squidlux en PDF : électricité, MDF, salons, climatisation et design de maisons à Casablanca — modèles et designs, paiement à la livraison.',
             ],
         ],
         'brand' => [
-            'name' => 'DarLux',
-            'name-latin' => 'DarLux',
+            'name' => 'Squidlux',
+            'name-latin' => 'Squidlux',
             'tagline' => 'La maison, notre métier',
             'quality-title' => 'La qualité d’abord',
             'quality-text' => 'Nous nous engageons sur la qualité à chaque intervention : matériaux choisis, finitions soignées et travail garanti.',
@@ -551,14 +794,14 @@ return [
             'services-title' => 'Modèles',
             'price-on-request' => 'Prix sur demande — contactez-nous pour un devis',
             'cover-title' => 'Catalogue :name',
-            'meta-title' => 'Catalogue :name | DarLux — Télécharger le PDF',
-            'meta-description' => 'Téléchargez le catalogue :name en PDF : tous les modèles et designs, avec installation et livraison. DarLux — Casablanca. Paiement à la livraison.',
+            'meta-title' => 'Catalogue :name | Squidlux — Télécharger le PDF',
+            'meta-description' => 'Téléchargez le catalogue :name en PDF : tous les modèles et designs, avec installation et livraison. Squidlux — Casablanca. Paiement à la livraison.',
             'contact-title' => 'Contactez-nous',
             'contact-site' => 'Site : squidlux.com',
             'contact-whatsapp' => 'WhatsApp / téléphone : 0664880065 — Hay El Fellah, Casablanca',
         ],
         'estimator' => [
-            'seo-title' => 'Estimateur de devis en ligne | DarLux — Casablanca',
+            'seo-title' => 'Estimateur de devis en ligne | Squidlux — Casablanca',
             'seo-description' => 'Calculez une estimation indicative de vos travaux d’électricité, menuiserie MDF, climatisation ou salon marocain avec déplacement inclus.',
             'title' => 'Estimateur de devis rapide',
             'subtitle' => 'Obtenez une fourchette indicative en quelques secondes (travaux + déplacement selon votre ville), sans engagement.',
@@ -581,8 +824,8 @@ return [
             'disclaimer' => 'Estimation indicative : le devis écrit exact est établi gratuitement sous 24 h après visite sur place.',
         ],
         'track' => [
-            'seo-title' => 'Suivi de réservation | DarLux',
-            'seo-description' => 'Consultez l’état de votre réservation DarLux à l’aide de votre référence et de votre numéro de téléphone.',
+            'seo-title' => 'Suivi de réservation | Squidlux',
+            'seo-description' => 'Consultez l’état de votre réservation Squidlux à l’aide de votre référence et de votre numéro de téléphone.',
             'title' => 'Suivre ma réservation',
             'subtitle' => 'Entrez votre référence (ex. RES-20261211-0001) et votre numéro de téléphone pour vérifier le statut de votre visite.',
             'submit' => 'Vérifier le statut',

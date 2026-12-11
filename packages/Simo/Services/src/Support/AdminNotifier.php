@@ -16,7 +16,7 @@ class AdminNotifier
     public static function notifyReservation(Reservation $reservation): void
     {
         $body = implode("\n", [
-            "Nouvelle réservation DarLux : {$reservation->reference}",
+            "Nouvelle réservation Squidlux : {$reservation->reference}",
             "Service : {$reservation->service_label}",
             "Client : {$reservation->customer_name}",
             "Téléphone : {$reservation->phone}",
@@ -26,7 +26,7 @@ class AdminNotifier
             'Admin : '.route('admin.simo.services.reservations.show', ['id' => $reservation->id]),
         ]);
 
-        self::send("[DarLux] Nouvelle réservation {$reservation->reference}", trim($body));
+        self::send("[Squidlux] Nouvelle réservation {$reservation->reference}", trim($body));
     }
 
     /**
@@ -35,14 +35,14 @@ class AdminNotifier
     public static function notifyInquiry(Inquiry $inquiry): void
     {
         $body = implode("\n", [
-            'Nouvelle question gratuite DarLux',
+            'Nouvelle question gratuite Squidlux',
             "Client : {$inquiry->name}",
             "Téléphone : {$inquiry->phone}",
             "Question : {$inquiry->question}",
             'Admin : '.route('admin.simo.services.inquiries.show', ['id' => $inquiry->id]),
         ]);
 
-        self::send("[DarLux] Nouvelle question de {$inquiry->name}", $body);
+        self::send("[Squidlux] Nouvelle question de {$inquiry->name}", $body);
     }
 
     protected static function send(string $subject, string $body): void

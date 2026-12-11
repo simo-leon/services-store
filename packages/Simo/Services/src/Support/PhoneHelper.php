@@ -39,7 +39,7 @@ class PhoneHelper
     }
 
     /**
-     * Read DarLux business settings from Bagisto core config with localized fallbacks.
+     * Read Squidlux business settings from Bagisto core config with localized fallbacks.
      */
     public static function businessConfig(): array
     {

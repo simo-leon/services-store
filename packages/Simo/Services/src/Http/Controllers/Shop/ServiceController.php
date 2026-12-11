@@ -4,6 +4,7 @@ namespace Simo\Services\Http\Controllers\Shop;
 
 use Simo\Services\Models\Service;
 use Simo\Services\Repositories\CityPageRepository;
+use Simo\Services\Repositories\ReservationRepository;
 use Simo\Services\Repositories\ServiceRepository;
 use Simo\Services\Support\CatalogueList;
 use Webkul\Category\Repositories\CategoryRepository;
@@ -17,7 +18,8 @@ class ServiceController extends Controller
         protected CityPageRepository $cityPageRepository,
         protected ProductRepository $productRepository,
         protected CategoryRepository $categoryRepository,
-        protected CatalogueList $catalogueList
+        protected CatalogueList $catalogueList,
+        protected ReservationRepository $reservationRepository
     ) {}
 
     public function index()
@@ -47,6 +49,12 @@ class ServiceController extends Controller
                 'prix-placard-dressing-maroc',
                 'prix-salon-marocain-maroc',
                 'comment-lire-un-devis',
+                'prix-climatisation-maroc',
+                'prix-design-maison-maroc',
+                'prix-electricite-industrielle-maroc',
+                'prix-maintenance-maroc',
+                'prix-piscine-maroc',
+                'prix-puits-maroc',
             ],
         ]);
     }
@@ -146,6 +154,7 @@ class ServiceController extends Controller
             'related' => $this->serviceRepository->getActiveByCategory($service->category)
                 ->where('id', '!=', $service->id),
             'cities' => $this->cityPageRepository->getAllActiveOrdered(),
+            'reviews' => $this->reservationRepository->getReviewedForService($service->id),
         ]);
     }
 
@@ -155,6 +164,7 @@ class ServiceController extends Controller
             'category' => $category,
             'services' => $this->serviceRepository->getActiveByCategory($category),
             'cities' => $this->cityPageRepository->getAllActiveOrdered(),
+            'reviews' => $this->reservationRepository->getReviewedForCategory($category),
         ]);
     }
 }

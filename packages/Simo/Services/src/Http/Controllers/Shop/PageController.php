@@ -3,6 +3,7 @@
 namespace Simo\Services\Http\Controllers\Shop;
 
 use Simo\Services\Repositories\CityPageRepository;
+use Simo\Services\Repositories\ReservationRepository;
 use Simo\Services\Repositories\ServiceRepository;
 use Webkul\Shop\Http\Controllers\Controller;
 
@@ -10,7 +11,8 @@ class PageController extends Controller
 {
     public function __construct(
         protected ServiceRepository $serviceRepository,
-        protected CityPageRepository $cityPageRepository
+        protected CityPageRepository $cityPageRepository,
+        protected ReservationRepository $reservationRepository
     ) {}
 
     public function howItWorks()
@@ -25,7 +27,9 @@ class PageController extends Controller
 
     public function reviews()
     {
-        return view('simo-services::shop.pages.reviews');
+        return view('simo-services::shop.pages.reviews', [
+            'reviews' => $this->reservationRepository->getReviewed(),
+        ]);
     }
 
     public function zones()

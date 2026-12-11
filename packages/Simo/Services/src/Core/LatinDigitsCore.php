@@ -10,7 +10,7 @@ use Webkul\Core\Core;
  *
  * Bagisto builds its currency formatter from the app locale, so in the
  * Arabic locale prices render with Eastern Arabic digits (٩٨٠٫٠٠).
- * DarLux wants Western digits (980.00) while keeping Arabic text and
+ * Squidlux wants Western digits (980.00) while keeping Arabic text and
  * the RTL layout, so this subclass transliterates the Eastern digits
  * (and Arabic separators) in the formatted price to their Western
  * equivalents. Every other part of the formatting — currency symbol,

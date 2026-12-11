@@ -46,7 +46,7 @@ return [
             ],
             'files' => 'Design files',
             'whatsapp-confirm' => 'Confirm on WhatsApp',
-            'whatsapp-confirm-message' => 'Hello :name, your DarLux reservation (:reference) for ":service" on :date (:slot) is confirmed. See you soon!',
+            'whatsapp-confirm-message' => 'Hello :name, your Squidlux reservation (:reference) for ":service" on :date (:slot) is confirmed. See you soon!',
             'review' => 'Customer review',
             'calendar' => [
                 'title' => 'Booking calendar',
@@ -146,7 +146,7 @@ return [
             'home' => 'Home',
         ],
         'hub' => [
-            'title' => 'DarLux | Electricity, MDF carpentry, air conditioning and home design in Casablanca',
+            'title' => 'Squidlux | Electricity, MDF carpentry, air conditioning and home design in Casablanca',
             'subtitle' => 'One company, one team. Book a visit, get a written quote within 24 hours, pay on delivery — no online payment.',
             'electricite' => 'Electricity',
             'electricite-desc' => 'Repairs, new points, LED spots, panels and safety.',
@@ -262,6 +262,98 @@ return [
                 'a3' => 'In Casablanca, often the same day or within 24 hours. In the other cities, 24 to 72 hours depending on the city — see the city page for the exact delay.',
             ],
         ],
+        'pillar-faq' => [
+            'electricite' => [
+                'q1' => 'How much does an electrician cost?',
+                'a1' => 'It depends on the job: diagnosis 100 DH (deducted if we do the work), socket 50 DH, LED spot 60 DH, panel from 400 DH. The free written quote gives the exact price before we start.',
+                'q2' => 'How soon can you come?',
+                'a2' => 'In Casablanca, often the same day or within 24 hours. In other cities, 24 to 72 hours depending on the city — see the city page for the exact delay.',
+                'q3' => 'Which neighbourhoods do you cover?',
+                'a3' => 'All of Casablanca (Maârif, Gauthier, Anfa, Racine, Ain Diab, Bourgogne, Californie, Palmier, Sbata, Hay Hassani, Sidi Maârouf, Oasis, 2 Mars) and 10 cities: Rabat, Salé, Temara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kenitra, Khemisset.',
+                'q4' => 'Are the visit and the quote free?',
+                'a4' => 'Yes. The visit is free, and the written quote too. You only pay if you accept the work.',
+            ],
+            'mdf' => [
+                'q1' => 'How much does custom MDF furniture cost?',
+                'a1' => 'TV unit from 2,500 DH, wardrobe from 2,200 DH/m², dressing from 2,800 DH/m². The exact price comes after measurements, in a free written quote.',
+                'q2' => 'How long does MDF furniture take?',
+                'a2' => 'After the visit and measurements, allow 1 to 2 weeks for cutting and fitting. The written quote gives the exact delay before we start.',
+                'q3' => 'Which neighbourhoods do you cover?',
+                'a3' => 'All of Casablanca (Maârif, Gauthier, Anfa, Racine, Ain Diab, Bourgogne, Californie, Palmier, Sbata, Hay Hassani, Sidi Maârouf, Oasis, 2 Mars) and 10 cities: Rabat, Salé, Temara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kenitra, Khemisset.',
+                'q4' => 'Are the visit and the quote free?',
+                'a4' => 'Yes. The visit is free, and the written quote too. You only pay if you accept the work. For MDF, a 50% advance is requested before cutting, because the furniture is made to measure.',
+            ],
+            'salon' => [
+                'q1' => 'How much does salon furnishing cost?',
+                'a1' => 'Essential 7,900 DH, Comfort 14,900 DH, Premium 24,900 DH. The written quote gives the exact price for your salon.',
+                'q2' => 'How long does a salon take?',
+                'a2' => 'Allow 1 to 2 weeks between the visit and delivery, depending on the salon size and finishes.',
+                'q3' => 'Which neighbourhoods do you cover?',
+                'a3' => 'All of Casablanca (Maârif, Gauthier, Anfa, Racine, Ain Diab, Bourgogne, Californie, Palmier, Sbata, Hay Hassani, Sidi Maârouf, Oasis, 2 Mars) and 10 cities: Rabat, Salé, Temara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kenitra, Khemisset.',
+                'q4' => 'Are the visit and the quote free?',
+                'a4' => 'Yes. The visit is free, and the written quote too. You only pay if you accept the work. For MDF, a 50% advance is requested before cutting, because the furniture is made to measure.',
+            ],
+            'climatisation' => [
+                'q1' => 'How much does air conditioner installation cost?',
+                'a1' => 'Split installation from 400 DH, servicing from 200 DH, repair from 150 DH. The free written quote gives the exact price.',
+                'q2' => 'How soon can you come?',
+                'a2' => 'In Casablanca, often the same day or within 24 hours. In other cities, 24 to 72 hours depending on the city.',
+                'q3' => 'Which neighbourhoods do you cover?',
+                'a3' => 'All of Casablanca (Maârif, Gauthier, Anfa, Racine, Ain Diab, Bourgogne, Californie, Palmier, Sbata, Hay Hassani, Sidi Maârouf, Oasis, 2 Mars) and 10 cities: Rabat, Salé, Temara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kenitra, Khemisset.',
+                'q4' => 'Are the visit and the quote free?',
+                'a4' => 'Yes. The visit is free, and the written quote too. You only pay if you accept the work.',
+            ],
+            'design' => [
+                'q1' => 'How much does a complete home design cost?',
+                'a1' => 'It is priced on quote: the price depends on the surface, the number of rooms and the finishes. The visit and the quote are free.',
+                'q2' => 'How long does a complete home take?',
+                'a2' => 'After the visit, plan and quote within 24 hours. Works take 2 to 6 weeks depending on the home.',
+                'q3' => 'Which neighbourhoods do you cover?',
+                'a3' => 'All of Casablanca (Maârif, Gauthier, Anfa, Racine, Ain Diab, Bourgogne, Californie, Palmier, Sbata, Hay Hassani, Sidi Maârouf, Oasis, 2 Mars) and 10 cities: Rabat, Salé, Temara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kenitra, Khemisset.',
+                'q4' => 'Are the visit and the quote free?',
+                'a4' => 'Yes. The visit is free, and the written quote too. You only pay if you accept the work. For MDF, a 50% advance is requested before cutting, because the furniture is made to measure.',
+            ],
+            'industrie' => [
+                'q1' => 'How much do industrial electrical works cost?',
+                'a1' => 'Priced on quote after a technical visit: the price depends on the power, the machines and the wiring.',
+                'q2' => 'How soon for a technical visit?',
+                'a2' => 'Technical visit within 24 to 48 hours in Casablanca, then a written quote after the study.',
+                'q3' => 'Which neighbourhoods do you cover?',
+                'a3' => 'All of Casablanca (Maârif, Gauthier, Anfa, Racine, Ain Diab, Bourgogne, Californie, Palmier, Sbata, Hay Hassani, Sidi Maârouf, Oasis, 2 Mars) and 10 cities: Rabat, Salé, Temara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kenitra, Khemisset.',
+                'q4' => 'Are the visit and the quote free?',
+                'a4' => 'Yes. The visit is free, and the written quote too. You only pay if you accept the work.',
+            ],
+            'maintenance' => [
+                'q1' => 'How much does maintenance cost?',
+                'a1' => 'Preventive check from 300 DH, urgent repair from 200 DH. The free written quote gives the exact price.',
+                'q2' => 'How soon can you come?',
+                'a2' => 'For an urgent job, the same day in Casablanca when possible. For a check, 24 to 72 hours depending on the city.',
+                'q3' => 'Which neighbourhoods do you cover?',
+                'a3' => 'All of Casablanca (Maârif, Gauthier, Anfa, Racine, Ain Diab, Bourgogne, Californie, Palmier, Sbata, Hay Hassani, Sidi Maârouf, Oasis, 2 Mars) and 10 cities: Rabat, Salé, Temara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kenitra, Khemisset.',
+                'q4' => 'Are the visit and the quote free?',
+                'a4' => 'Yes. The visit is free, and the written quote too. You only pay if you accept the work.',
+            ],
+            'piscines' => [
+                'q1' => 'How much does pool cleaning cost?',
+                'a1' => 'Cleaning from 300 DH, pump maintenance from 200 DH. The free written quote gives the exact price.',
+                'q2' => 'How soon can you come?',
+                'a2' => '24 to 72 hours depending on the city. In summer, book ahead: it is the high season.',
+                'q3' => 'Which neighbourhoods do you cover?',
+                'a3' => 'All of Casablanca (Maârif, Gauthier, Anfa, Racine, Ain Diab, Bourgogne, Californie, Palmier, Sbata, Hay Hassani, Sidi Maârouf, Oasis, 2 Mars) and 10 cities: Rabat, Salé, Temara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kenitra, Khemisset.',
+                'q4' => 'Are the visit and the quote free?',
+                'a4' => 'Yes. The visit is free, and the written quote too. You only pay if you accept the work.',
+            ],
+            'puits' => [
+                'q1' => 'How much does well repair cost?',
+                'a1' => 'Repair from 500 DH, new pump installation from 800 DH (pump price not included, depends on the model).',
+                'q2' => 'How soon can you come?',
+                'a2' => '24 to 72 hours depending on the city.',
+                'q3' => 'Which neighbourhoods do you cover?',
+                'a3' => 'All of Casablanca (Maârif, Gauthier, Anfa, Racine, Ain Diab, Bourgogne, Californie, Palmier, Sbata, Hay Hassani, Sidi Maârouf, Oasis, 2 Mars) and 10 cities: Rabat, Salé, Temara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kenitra, Khemisset.',
+                'q4' => 'Are the visit and the quote free?',
+                'a4' => 'Yes. The visit is free, and the written quote too. You only pay if you accept the work.',
+            ],
+        ],
         'reservations' => [
             'title' => 'Book a visit',
             'subtitle' => 'Pick a service, a date and a time slot. We call you to confirm — no online payment, you pay after the work.',
@@ -288,7 +380,7 @@ return [
                 'whatsapp-message' => 'Hello, I just booked :reference (:service) for :date, time slot :slot.',
                 'back-home' => 'Back to services',
                 'not-found' => 'No reservation found with this reference. Check the reference or book again.',
-                'meta-description' => 'Your DarLux booking has been received. Keep your reference — we will call you to confirm.',
+                'meta-description' => 'Your Squidlux booking has been received. Keep your reference — we will call you to confirm.',
             ],
             'review' => [
                 'title' => 'Rate the service',
@@ -308,6 +400,25 @@ return [
             'delay' => 'Delay',
             'districts' => 'Neighbourhoods we serve',
             'book-in-city' => 'Book in :city',
+        ],
+        'quartiers' => [
+            'title' => 'Neighbourhoods served in Casablanca',
+            'note' => 'We work across all of Casablanca and in 10 nearby cities.',
+            'list' => [
+                'Maârif',
+                'Gauthier',
+                'Anfa',
+                'Racine',
+                'Ain Diab',
+                'Bourgogne',
+                'Californie',
+                'Palmier',
+                'Sbata',
+                'Hay Hassani',
+                'Sidi Maârouf',
+                'Oasis',
+                '2 Mars',
+            ],
         ],
         'guides' => [
             'prix-electricien-maroc' => [
@@ -382,6 +493,114 @@ return [
                     ],
                 ],
             ],
+            'prix-climatisation-maroc' => [
+                'title' => 'Air conditioning prices in Morocco',
+                'intro' => 'How much does air conditioning installation, servicing or repair cost in Morocco? The starting prices, what is included, and what changes the final price.',
+                'sections' => [
+                    [
+                        'title' => 'What sets the price',
+                        'text' => 'The price depends on the air conditioner type (split, multi-split), the pipe length and how hard it is to reach the outdoor unit. A standard split in one bedroom costs less than a multi-split for a whole house.',
+                    ],
+                    [
+                        'title' => 'Installation, servicing or repair?',
+                        'text' => 'Split installation starts at 400 DH (fitting only, air conditioner not included). Servicing — cleaning the filters and checking the gas — starts at 200 DH. Repair, when the unit no longer cools or leaks, starts at 150 DH, diagnosis included.',
+                    ],
+                    [
+                        'title' => 'What to check',
+                        'text' => 'Check that the quote lists: the fitting, the condensate drain, the commissioning and the warranty. A badly fitted air conditioner uses more power and breaks down faster.',
+                    ],
+                ],
+            ],
+            'prix-design-maison-maroc' => [
+                'title' => 'Complete home design prices in Morocco',
+                'intro' => 'How much does designing a whole home, furnished from scratch, cost? How the quote is made, and what is included.',
+                'sections' => [
+                    [
+                        'title' => 'Why it is priced on quote',
+                        'text' => 'Every home is different: surface, number of rooms, style, budget. The price is calculated after a visit and measurements, never over the phone.',
+                    ],
+                    [
+                        'title' => 'What is included',
+                        'text' => 'The full plan, custom MDF furniture, electricity, LED lighting and fitting. You get one written quote with every item detailed.',
+                    ],
+                    [
+                        'title' => 'How it works',
+                        'text' => 'Free visit and measurements, then plan and written quote within 24 hours. You approve the plan before cutting and works. 50% advance for MDF only.',
+                    ],
+                ],
+            ],
+            'prix-electricite-industrielle-maroc' => [
+                'title' => 'Industrial electricity prices in Morocco',
+                'intro' => 'How much do industrial electrical works cost? Installations, panels and wiring for workshops and factories — and how the quote is made.',
+                'sections' => [
+                    [
+                        'title' => 'Why it is priced on quote',
+                        'text' => 'A workshop is not a house: power demand, number of machines, three-phase wiring, safety. The price is calculated after a technical visit.',
+                    ],
+                    [
+                        'title' => 'What is included',
+                        'text' => 'The study, the electrical panel, the wiring, the protections and the commissioning. Every item is detailed in the written quote.',
+                    ],
+                    [
+                        'title' => 'Safety first',
+                        'text' => 'An industrial installation must meet the standards: proper protections, earthing, labelled panel. Rushed work costs more afterwards.',
+                    ],
+                ],
+            ],
+            'prix-maintenance-maroc' => [
+                'title' => 'Home maintenance prices in Morocco',
+                'intro' => 'How much does a maintenance contract or an urgent repair cost? The starting prices and what is included.',
+                'sections' => [
+                    [
+                        'title' => 'Preventive or urgent?',
+                        'text' => 'A preventive check (from 300 DH) inspects the installation before it breaks: panel, sockets, lighting. An urgent repair (from 200 DH) fixes things when something stops working.',
+                    ],
+                    [
+                        'title' => 'What is included',
+                        'text' => 'The visit, the diagnosis and the labour. Replaced parts (socket, breaker) are added to the quote with their exact price, before we start.',
+                    ],
+                    [
+                        'title' => 'How often?',
+                        'text' => 'One check a year is enough for a home. For a shop or a workshop, one check every 6 months is recommended.',
+                    ],
+                ],
+            ],
+            'prix-piscine-maroc' => [
+                'title' => 'Swimming pool prices in Morocco: cleaning and maintenance',
+                'intro' => 'How much do swimming pool cleaning and maintenance cost? The starting prices and what is included.',
+                'sections' => [
+                    [
+                        'title' => 'Cleaning or maintenance?',
+                        'text' => 'Cleaning (from 300 DH): water, walls, filter and skimmer. Pump maintenance (from 200 DH): checking and repairing the pump and the filter.',
+                    ],
+                    [
+                        'title' => 'What sets the price',
+                        'text' => 'The pool size, the water condition and access to the pump. A green pool after winter needs more work than a regular cleaning.',
+                    ],
+                    [
+                        'title' => 'How often?',
+                        'text' => 'In summer, cleaning every 2 weeks. In winter, one check a month is enough. A regular maintenance contract costs less than one-off visits.',
+                    ],
+                ],
+            ],
+            'prix-puits-maroc' => [
+                'title' => 'Well repair prices in Morocco',
+                'intro' => 'How much do well repair and pump installation cost? The starting prices and what is included.',
+                'sections' => [
+                    [
+                        'title' => 'Diagnosis first',
+                        'text' => 'We check first: the pump, the power supply, the water level. The diagnosis is included in the quote, never billed as a surprise.',
+                    ],
+                    [
+                        'title' => 'Repair or a new pump?',
+                        'text' => 'Well repair starts at 500 DH. If the pump is dead, installing a new pump starts at 800 DH (pump price not included, depends on the model).',
+                    ],
+                    [
+                        'title' => 'What to check',
+                        'text' => 'Check that the quote lists: the pump, the wiring, the protection and the commissioning. A badly fitted pump breaks down fast.',
+                    ],
+                ],
+            ],
         ],
         'pages' => [
             'how-it-works' => [
@@ -424,8 +643,8 @@ return [
         ],
         'whatsapp-float' => [
             'teaser' => 'Got a question? Chat with us on WhatsApp',
-            'message' => 'Hello DarLux, I would like to ask about: :page — :url',
-            'message-generic' => 'Hello DarLux, I would like to ask about your services.',
+            'message' => 'Hello Squidlux, I would like to ask about: :page — :url',
+            'message-generic' => 'Hello Squidlux, I would like to ask about your services.',
             'close' => 'Close',
             'catalogues-label' => 'Catalogues',
             'estimator-label' => 'Price estimator',
@@ -433,57 +652,57 @@ return [
         ],
         'seo' => [
             'hub' => [
-                'title' => 'DarLux — Electrician and MDF carpenter in Casablanca | Air conditioning and home design',
-                'description' => 'DarLux: electricity, custom MDF, air conditioning and full home design in Casablanca and 10 cities. Book a visit, written quote within 24 hours, pay on delivery.',
+                'title' => 'Squidlux — Electrician and MDF carpenter in Casablanca | Air conditioning and home design',
+                'description' => 'Squidlux: electricity, custom MDF, air conditioning and full home design in Casablanca and 10 cities. Book a visit, written quote within 24 hours, pay on delivery.',
             ],
             'pillar' => [
                 'electricite' => [
-                    'title' => 'DarLux — Electrician in Casablanca | Repairs, LED, panels',
+                    'title' => 'Squidlux — Electrician in Casablanca | Repairs, LED, panels',
                     'description' => 'Electrician in Casablanca: repairs, new points, LED spots and panels. From 50 DH. Book a visit, written quote in 24h.',
                 ],
                 'mdf' => [
-                    'title' => 'DarLux — MDF carpenter in Casablanca | TV unit, wardrobe, dressing',
+                    'title' => 'Squidlux — MDF carpenter in Casablanca | TV unit, wardrobe, dressing',
                     'description' => 'Made-to-measure MDF in Casablanca: TV unit from 2,500 DH, wardrobe from 2,200 DH/m², dressing from 2,800 DH/m². Book a visit.',
                 ],
                 'salon' => [
-                    'title' => 'DarLux — Salon furnishing in Casablanca | Packs from 7,900 DH',
+                    'title' => 'Squidlux — Salon furnishing in Casablanca | Packs from 7,900 DH',
                     'description' => 'Complete Moroccan salon furnishing in Casablanca: MDF + electricity + LED. Packs from 7,900 DH. Book a visit, written quote in 24h.',
                 ],
                 'climatisation' => [
-                    'title' => 'DarLux — Air conditioning in Casablanca | Installation, servicing, repair',
+                    'title' => 'Squidlux — Air conditioning in Casablanca | Installation, servicing, repair',
                     'description' => 'Air conditioner installation from 400 DH in Casablanca: split installation, servicing from 200 DH, repair from 150 DH. Book a visit, written quote within 24 hours.',
                 ],
                 'design' => [
-                    'title' => 'DarLux — Complete home design in Casablanca | Designed from scratch, fully furnished',
+                    'title' => 'Squidlux — Complete home design in Casablanca | Designed from scratch, fully furnished',
                     'description' => 'Complete home design in Casablanca: your whole home designed from scratch with all the furniture. One team, one plan, one quote. Book a visit.',
                 ],
                 'industrie' => [
-                    'title' => 'DarLux — Industrial electricity in Casablanca | Installations, panels, cabling',
+                    'title' => 'Squidlux — Industrial electricity in Casablanca | Installations, panels, cabling',
                     'description' => 'Industrial electrical work in Casablanca: installations, panels and cabling for workshops and factories. Quote after a technical visit.',
                 ],
                 'maintenance' => [
-                    'title' => 'DarLux — Maintenance in Casablanca | Contracts, inspections, emergency repair',
+                    'title' => 'Squidlux — Maintenance in Casablanca | Contracts, inspections, emergency repair',
                     'description' => 'Maintenance in Casablanca: maintenance contracts, preventive inspections from 300 DH and emergency repairs from 200 DH. Book a visit.',
                 ],
                 'piscines' => [
-                    'title' => 'DarLux — Swimming pools in Casablanca | Construction, cleaning, servicing',
+                    'title' => 'Squidlux — Swimming pools in Casablanca | Construction, cleaning, servicing',
                     'description' => 'Swimming pools in Casablanca: construction, cleaning from 300 DH and pump servicing from 200 DH. Book a visit, written quote within 24 hours.',
                 ],
                 'puits' => [
-                    'title' => 'DarLux — Wells in Casablanca | Well repair & pump installation',
+                    'title' => 'Squidlux — Wells in Casablanca | Well repair & pump installation',
                     'description' => 'Well repair from 500 DH and well pump installation from 800 DH in Casablanca. Book a visit, written quote within 24 hours.',
                 ],
             ],
             'service' => [
-                'title' => ':name | DarLux — Casablanca, from :price DH',
-                'description' => 'DarLux — :name in Casablanca and 10 cities. :description',
+                'title' => ':name | Squidlux — Casablanca, from :price DH',
+                'description' => 'Squidlux — :name in Casablanca and 10 cities. :description',
             ],
             'city' => [
-                'title' => 'DarLux — Electrician & MDF carpenter in :city',
+                'title' => 'Squidlux — Electrician & MDF carpenter in :city',
                 'description' => 'Electricity, MDF woodwork and salon furnishing in :city. Travel :travel_fee. Book a visit, written quote in 24h.',
             ],
             'reservation' => [
-                'title' => 'DarLux — Book a visit | Electrician & MDF in Casablanca',
+                'title' => 'Squidlux — Book a visit | Electrician & MDF in Casablanca',
                 'description' => 'Book an electrician or MDF carpenter visit in Casablanca and 10 cities. Pick a date and time slot — no online payment.',
             ],
             'how-it-works' => [
@@ -519,15 +738,39 @@ return [
                     'title' => 'How to read a quote | Electrician & MDF',
                     'description' => 'Price, deadline, included and excluded: how to read an electricity or MDF quote — and what to ask before you sign.',
                 ],
+                'prix-climatisation-maroc' => [
+                    'title' => 'Air conditioning prices in Morocco (2026)',
+                    'description' => 'Split installation from 400 DH, servicing from 200 DH, repair from 150 DH in Casablanca. Free written quote within 24 hours.',
+                ],
+                'prix-design-maison-maroc' => [
+                    'title' => 'Complete home design prices in Morocco (2026)',
+                    'description' => 'Your whole home designed from scratch with all the furniture: one team, one plan, one written quote. Free visit in Casablanca.',
+                ],
+                'prix-electricite-industrielle-maroc' => [
+                    'title' => 'Industrial electricity prices in Morocco (2026)',
+                    'description' => 'Installations, panels and wiring for workshops and factories in Casablanca. Quote after a technical visit. Book a free visit.',
+                ],
+                'prix-maintenance-maroc' => [
+                    'title' => 'Home maintenance prices in Morocco (2026)',
+                    'description' => 'Preventive checks from 300 DH, urgent repairs from 200 DH in Casablanca. Book a visit, written quote within 24 hours.',
+                ],
+                'prix-piscine-maroc' => [
+                    'title' => 'Swimming pool prices in Morocco (2026) | Cleaning and maintenance',
+                    'description' => 'Pool cleaning from 300 DH, pump maintenance from 200 DH in Casablanca. Book a visit, written quote within 24 hours.',
+                ],
+                'prix-puits-maroc' => [
+                    'title' => 'Well repair prices in Morocco (2026)',
+                    'description' => 'Well repair from 500 DH, pump installation from 800 DH in Casablanca. Book a visit, written quote within 24 hours.',
+                ],
             ],
             'catalogues' => [
-                'title' => 'Service catalogues PDF | DarLux — Casablanca',
-                'description' => 'Download the DarLux catalogues as PDF: electricity, MDF, salons, air conditioning and home design in Casablanca — models and designs, cash on delivery.',
+                'title' => 'Service catalogues PDF | Squidlux — Casablanca',
+                'description' => 'Download the Squidlux catalogues as PDF: electricity, MDF, salons, air conditioning and home design in Casablanca — models and designs, cash on delivery.',
             ],
         ],
         'brand' => [
-            'name' => 'DarLux',
-            'name-latin' => 'DarLux',
+            'name' => 'Squidlux',
+            'name-latin' => 'Squidlux',
             'tagline' => 'The home, our craft',
             'quality-title' => 'Quality first',
             'quality-text' => 'We commit to quality on every job: selected materials, clean finishes and guaranteed work.',
@@ -551,14 +794,14 @@ return [
             'services-title' => 'Models',
             'price-on-request' => 'Price on request — contact us for a quote',
             'cover-title' => 'Catalogue :name',
-            'meta-title' => ':name catalogue | DarLux — Download PDF',
-            'meta-description' => 'Download the :name catalogue as PDF: all models and designs, with installation and delivery. DarLux — Casablanca. Cash on delivery.',
+            'meta-title' => ':name catalogue | Squidlux — Download PDF',
+            'meta-description' => 'Download the :name catalogue as PDF: all models and designs, with installation and delivery. Squidlux — Casablanca. Cash on delivery.',
             'contact-title' => 'Contact us',
             'contact-site' => 'Website: squidlux.com',
             'contact-whatsapp' => 'WhatsApp / phone: 0664880065 — Hay El Fellah, Casablanca',
         ],
         'estimator' => [
-            'seo-title' => 'Online quote estimator | DarLux — Casablanca',
+            'seo-title' => 'Online quote estimator | Squidlux — Casablanca',
             'seo-description' => 'Calculate an indicative estimate for electricity, MDF woodwork, air conditioning or Moroccan living room work including city travel fees.',
             'title' => 'Quick quote estimator',
             'subtitle' => 'Get an indicative price range in seconds (work + travel fee for your city), with no obligation.',
@@ -581,8 +824,8 @@ return [
             'disclaimer' => 'Indicative estimate only: an exact written quote is sent free within 24 hours after an on-site visit.',
         ],
         'track' => [
-            'seo-title' => 'Track my booking | DarLux',
-            'seo-description' => 'Check the status of your DarLux visit reservation using your reference and phone number.',
+            'seo-title' => 'Track my booking | Squidlux',
+            'seo-description' => 'Check the status of your Squidlux visit reservation using your reference and phone number.',
             'title' => 'Track my booking',
             'subtitle' => 'Enter your reference (e.g. RES-20261211-0001) and phone number to check your visit status.',
             'submit' => 'Check status',

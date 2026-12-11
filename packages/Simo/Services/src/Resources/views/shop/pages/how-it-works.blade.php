@@ -3,7 +3,7 @@
     <meta name="description" content="@lang('simo-services::app.shop.seo.how-it-works.description')" />
     <link rel="canonical" href="{{ url()->full() }}" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="DarLux" />
+    <meta property="og:site_name" content="Squidlux" />
     <meta property="og:title" content="@lang('simo-services::app.shop.seo.how-it-works.title')" />
     <meta property="og:description" content="@lang('simo-services::app.shop.seo.how-it-works.description')" />
     <meta property="og:url" content="{{ url()->full() }}" />

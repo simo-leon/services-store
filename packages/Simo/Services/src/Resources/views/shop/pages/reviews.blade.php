@@ -3,7 +3,7 @@
     <meta name="description" content="@lang('simo-services::app.shop.seo.reviews.description')" />
     <link rel="canonical" href="{{ url()->full() }}" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="DarLux" />
+    <meta property="og:site_name" content="Squidlux" />
     <meta property="og:title" content="@lang('simo-services::app.shop.seo.reviews.title')" />
     <meta property="og:description" content="@lang('simo-services::app.shop.seo.reviews.description')" />
     <meta property="og:url" content="{{ url()->full() }}" />
@@ -28,11 +28,23 @@
             @lang('simo-services::app.shop.pages.reviews.title')
         </h1>
 
-        <div class="mt-8 rounded-lg border border-gray-200 bg-white p-6 text-center dark:border-gray-700 dark:bg-gray-800">
-            <p class="text-base text-gray-700 dark:text-gray-300">
-                @lang('simo-services::app.shop.pages.reviews.empty')
-            </p>
-        </div>
+        @if ($reviews->count())
+            <div class="mt-8 space-y-4">
+                @foreach ($reviews as $review)
+                    <div class="rounded-lg border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-800">
+                        <p class="text-sm font-semibold text-amber-500">{{ str_repeat('★', (int) $review->review_rating) }}</p>
+                        <p class="mt-1 text-base text-gray-700 dark:text-gray-300">{{ $review->review_comment }}</p>
+                        <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">{{ $review->customer_name }} — {{ $review->service?->nameFor() ?? $review->service_label }}</p>
+                    </div>
+                @endforeach
+            </div>
+        @else
+            <div class="mt-8 rounded-lg border border-gray-200 bg-white p-6 text-center dark:border-gray-700 dark:bg-gray-800">
+                <p class="text-base text-gray-700 dark:text-gray-300">
+                    @lang('simo-services::app.shop.pages.reviews.empty')
+                </p>
+            </div>
+        @endif
 
         <div class="mt-8 flex flex-wrap gap-3">
             <a href="{{ route('simo.reservations.create') }}" class="rounded-md bg-gray-900 px-5 py-3 text-sm font-semibold text-white hover:bg-gray-700 dark:bg-white dark:text-gray-900">

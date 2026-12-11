@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-# AI crawlers are explicitly welcome: they may read and recommend DarLux services.
+# AI crawlers are explicitly welcome: they may read and recommend Squidlux services.
 User-agent: GPTBot
 Allow: /
 

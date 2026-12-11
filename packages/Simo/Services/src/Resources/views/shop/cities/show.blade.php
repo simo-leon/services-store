@@ -3,7 +3,7 @@
     <meta name="description" content="@lang('simo-services::app.shop.seo.city.description', ['city' => $city->nameFor(), 'travel_fee' => $city->travelFeeLabel()])" />
     <link rel="canonical" href="{{ url()->full() }}" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="DarLux" />
+    <meta property="og:site_name" content="Squidlux" />
     <meta property="og:title" content="@lang('simo-services::app.shop.seo.city.title', ['city' => $city->nameFor()])" />
     <meta property="og:description" content="@lang('simo-services::app.shop.seo.city.description', ['city' => $city->nameFor(), 'travel_fee' => $city->travelFeeLabel()])" />
     <meta property="og:url" content="{{ url()->full() }}" />

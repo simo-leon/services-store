@@ -92,6 +92,34 @@ class ReservationRepository extends Repository
             ->get();
     }
 
+    public function getReviewed()
+    {
+        return $this->model
+            ->with('service')
+            ->whereNotNull('review_rating')
+            ->orderByDesc('reviewed_at')
+            ->get();
+    }
+
+    public function getReviewedForService(int $serviceId)
+    {
+        return $this->model
+            ->where('service_id', $serviceId)
+            ->whereNotNull('review_rating')
+            ->orderByDesc('reviewed_at')
+            ->get();
+    }
+
+    public function getReviewedForCategory(string $category)
+    {
+        return $this->model
+            ->with('service')
+            ->whereNotNull('review_rating')
+            ->whereHas('service', fn ($query) => $query->where('category', $category))
+            ->orderByDesc('reviewed_at')
+            ->get();
+    }
+
     public function countByService()
     {
         return $this->model

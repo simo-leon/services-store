@@ -45,7 +45,7 @@ class InstallServicesCommand extends Command
             '--force' => true,
         ]);
 
-        $this->info('Configuration DarLux (nom, WhatsApp, téléphone, adresse, logo)…');
+        $this->info('Configuration Squidlux (nom, WhatsApp, téléphone, adresse, logo)…');
 
         $this->setBusinessConfig();
         $this->setChannelBranding();
@@ -57,7 +57,7 @@ class InstallServicesCommand extends Command
     }
 
     /**
-     * Real business details given by Simo: DarLux, WhatsApp/phone 0664880065,
+     * Real business details given by Simo: Squidlux, WhatsApp/phone 0664880065,
      * address Hay El Fellah, Casablanca.
      *
      * The address is locale-based (see system.php): one row per locale,
@@ -68,7 +68,7 @@ class InstallServicesCommand extends Command
     protected function setBusinessConfig(): void
     {
         $business = [
-            'general.services.business.business_name' => 'DarLux',
+            'general.services.business.business_name' => 'Squidlux',
             'general.services.business.whatsapp_number' => '212664880065',
             'general.services.business.phone' => '0664880065',
         ];
@@ -112,7 +112,7 @@ class InstallServicesCommand extends Command
             'channel_code' => null,
             'locale_code' => null,
         ], [
-            'value' => 'channel/darlux-logo.png',
+            'value' => 'channel/squidlux-logo.png',
         ]);
 
         $this->coreConfigRepository->updateOrCreate([
@@ -120,7 +120,7 @@ class InstallServicesCommand extends Command
             'channel_code' => null,
             'locale_code' => null,
         ], [
-            'value' => 'channel/darlux-logo-mark.png',
+            'value' => 'channel/squidlux-logo-mark.png',
         ]);
 
         $headerOffers = [
@@ -166,7 +166,7 @@ class InstallServicesCommand extends Command
     }
 
     /**
-     * Copy the DarLux logo into storage and point the default channel at it,
+     * Copy the Squidlux logo into storage and point the default channel at it,
      * so the shop header (desktop + mobile) and the favicon show the brand.
      */
     protected function setChannelBranding(): void
@@ -174,12 +174,12 @@ class InstallServicesCommand extends Command
         $sourceDir = __DIR__.'/../Resources/assets/images';
 
         Storage::disk('public')->put(
-            'channel/darlux-logo.png',
+            'channel/squidlux-logo.png',
             file_get_contents($sourceDir.'/logo.png')
         );
 
         Storage::disk('public')->put(
-            'channel/darlux-logo-mark.png',
+            'channel/squidlux-logo-mark.png',
             file_get_contents($sourceDir.'/logo-mark.png')
         );
 
@@ -191,27 +191,27 @@ class InstallServicesCommand extends Command
             return;
         }
 
-        $channel->logo = 'channel/darlux-logo.png';
-        $channel->favicon = 'channel/darlux-logo-mark.png';
+        $channel->logo = 'channel/squidlux-logo.png';
+        $channel->favicon = 'channel/squidlux-logo-mark.png';
         $channel->save();
 
         foreach (['ar', 'fr', 'en'] as $locale) {
-            $channel->translateOrNew($locale)->logo_alt = 'DarLux';
+            $channel->translateOrNew($locale)->logo_alt = 'Squidlux';
         }
 
         $channel->save();
     }
 
     /**
-     * Replace Bagisto's demo footer links and copyright with DarLux's localized links
+     * Replace Bagisto's demo footer links and copyright with Squidlux's localized links
      * inside the original beige footer.
      */
     protected function setFooterThemeLinks(): void
     {
         $copyrights = [
-            'fr' => '© '.date('Y').' DarLux — Casablanca. Tous droits réservés.',
-            'ar' => '© '.date('Y').' DarLux — الدار البيضاء. جميع الحقوق محفوظة.',
-            'en' => '© '.date('Y').' DarLux — Casablanca. All rights reserved.',
+            'fr' => '© '.date('Y').' Squidlux — Casablanca. Tous droits réservés.',
+            'ar' => '© '.date('Y').' Squidlux — الدار البيضاء. جميع الحقوق محفوظة.',
+            'en' => '© '.date('Y').' Squidlux — Casablanca. All rights reserved.',
         ];
 
         foreach ($copyrights as $locale => $text) {
