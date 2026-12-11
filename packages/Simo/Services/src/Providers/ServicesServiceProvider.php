@@ -10,10 +10,12 @@ use Simo\Services\Console\GenerateLlmsTxtCommand;
 use Simo\Services\Console\InstallServicesCommand;
 use Simo\Services\Console\SeedTestDataCommand;
 use Simo\Services\Core\LatinDigitsCore;
+use Simo\Services\Http\Controllers\MinimalOnepageController;
 use Simo\Services\Http\Requests\MinimalCartAddressRequest;
 use Simo\Services\Http\Requests\MinimalCustomerAddressRequest;
 use Webkul\Core\Core;
 use Webkul\Core\Http\Middleware\NoCacheMiddleware;
+use Webkul\Shop\Http\Controllers\API\OnepageController;
 use Webkul\Shop\Http\Requests\CartAddressRequest;
 use Webkul\Shop\Http\Requests\Customer\AddressRequest;
 use Webkul\Theme\ViewRenderEventManager;
@@ -31,13 +33,18 @@ class ServicesServiceProvider extends ServiceProvider
         $this->app->singleton(Core::class, LatinDigitsCore::class);
 
         /*
-         * Minimal checkout: the shop address forms only ask for first name,
-         * last name, phone, city and street address, with an optional email.
-         * The core request classes are untouched; the container resolves
-         * these subclasses instead, wherever the core classes are type-hinted.
+         * Minimal checkout: the shop address form only asks for a full
+         * name, phone, city and street address, with no email field. The
+         * shipping method (Flat Rate) and the payment method (Cash on
+         * Delivery) are stored automatically after the address step, and
+         * the order controller makes sure both are stored before the
+         * order is created. The core classes are untouched; the
+         * container resolves these subclasses instead, wherever the core
+         * classes are type-hinted or resolved.
          */
         $this->app->bind(CartAddressRequest::class, MinimalCartAddressRequest::class);
         $this->app->bind(AddressRequest::class, MinimalCustomerAddressRequest::class);
+        $this->app->bind(OnepageController::class, MinimalOnepageController::class);
 
         $this->mergeConfigFrom(
             __DIR__.'/../Config/menu.php',
@@ -79,9 +86,10 @@ class ServicesServiceProvider extends ServiceProvider
         $this->loadViewsFrom(__DIR__.'/../Resources/views', 'simo-services');
 
         /*
-         * Minimal checkout views. These override two core Shop views
-         * (address form + guest address step) without touching the core
-         * files: the Simo path is checked first for the `shop` namespace.
+         * Minimal checkout views. These override core Shop views (address
+         * form, guest + customer address steps, onepage layout, success
+         * page) without touching the core files: the Simo path is checked
+         * first for the `shop` namespace.
          */
         $this->app['view']->getFinder()->prependNamespace('shop', __DIR__.'/../Resources/views/overrides/shop');
 

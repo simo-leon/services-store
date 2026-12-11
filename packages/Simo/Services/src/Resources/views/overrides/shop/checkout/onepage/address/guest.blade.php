@@ -8,7 +8,10 @@
     says "Delivery address" instead of "Billing address", and the
     "use billing address for shipping" checkbox is gone — the delivery
     address is always the one the customer just typed, so the separate
-    shipping address form never shows.
+    shipping address form never shows. After the address is stored, the
+    shipping method (Flat Rate) and the payment method (Cash on Delivery)
+    are stored automatically, so the customer goes straight to the review
+    step: the shipping and payment sections are hidden.
 --}}
 {!! view_render_event('bagisto.shop.checkout.onepage.address.guest.before') !!}
 
@@ -130,32 +133,64 @@
 
                     params['billing']['use_for_shipping'] = this.useBillingAddressForShipping;
 
-                    this.moveToNextStep();
-
                     this.$axios.post('{{ route('shop.checkout.onepage.addresses.store') }}', params)
                         .then((response) => {
+                            if (response.data.data.redirect_url) {
+                                window.location.href = response.data.data.redirect_url;
+
+                                return;
+                            }
+
+                            return this.storeShippingAndPayment();
+                        })
+                        .then((paymentResponse) => {
+                            if (! paymentResponse) {
+                                return;
+                            }
+
                             this.isStoring = false;
 
                             this.isAddressUpdated = false;
 
-                            if (response.data.data.redirect_url) {
-                                window.location.href = response.data.data.redirect_url;
-                            } else {
-                                if (this.cart.have_stockable_items) {
-                                    this.$emit('processed', response.data.data.shippingMethods);
-                                } else {
-                                    this.$emit('processed', response.data.data.payment_methods);
-                                }
-                            }
+                            this.$emit('processed', paymentResponse.data);
+
+                            this.$emit('processing', 'review');
                         })
                         .catch(error => {
                             this.isStoring = false;
 
                             this.$emit('processing', 'address');
 
-                            if (error.response.status == 422) {
+                            if (error.response && error.response.status == 422) {
                                 setErrors(error.response.data.errors);
+                            } else if (error.response && error.response.data && error.response.data.redirect_url) {
+                                window.location.href = error.response.data.redirect_url;
+                            } else if (error.response && error.response.data && error.response.data.message) {
+                                this.$emitter.emit('add-flash', { type: 'error', message: error.response.data.message });
                             }
+                        });
+                },
+
+                storeShippingAndPayment() {
+                    if (! this.cart.have_stockable_items) {
+                        return this.$axios.post('{{ route('shop.checkout.onepage.payment_methods.store') }}', {
+                            payment: { method: 'cashondelivery' },
+                        });
+                    }
+
+                    return this.$axios.post('{{ route('shop.checkout.onepage.shipping_methods.store') }}', {
+                        shipping_method: 'flatrate_flatrate',
+                    })
+                        .then((response) => {
+                            if (response.data.redirect_url) {
+                                window.location.href = response.data.redirect_url;
+
+                                return;
+                            }
+
+                            return this.$axios.post('{{ route('shop.checkout.onepage.payment_methods.store') }}', {
+                                payment: { method: 'cashondelivery' },
+                            });
                         });
                 },
 
@@ -166,14 +201,6 @@
 
                     this.$emit('processing', 'address');
                 },
-
-                moveToNextStep() {
-                    if (this.cart.have_stockable_items) {
-                        this.$emit('processing', 'shipping');
-                    } else {
-                        this.$emit('processing', 'payment');
-                    }
-                }
             }
         });
     </script>

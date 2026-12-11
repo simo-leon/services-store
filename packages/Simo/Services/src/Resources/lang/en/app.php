@@ -653,7 +653,12 @@ return [
         'buy-now' => 'Buy now',
         'checkout' => [
             'delivery-address' => 'Delivery address',
-            'email-optional' => 'Optional — your phone number is enough',
+            'full-name' => 'Full name',
+            'success' => [
+                'whatsapp-info' => 'We will send your order details and tracking info to you on WhatsApp',
+                'whatsapp-button' => 'Message us on WhatsApp about your order',
+                'whatsapp-message' => 'Hello Squidlux, about my order :order (:total)',
+            ],
         ],
         'seo' => [
             'hub' => [

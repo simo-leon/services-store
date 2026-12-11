@@ -4,10 +4,11 @@
     `prependNamespace('shop', ...)` in the Simo service provider; the core
     file itself is untouched).
 
-    Compared to the core form, a Moroccan COD customer only types: first name,
-    last name, phone, city and street address. Email is optional, the country
-    is always Morocco (hidden field), state and postcode are not asked, and
-    company name / VAT ID are gone.
+    Compared to the core form, a Moroccan COD customer only types: full
+    name, phone, city and street address. There is no email field, the
+    country is always Morocco (hidden field), state and postcode are not
+    asked, and company name / VAT ID are gone. The single full-name
+    field is split into first/last name server-side.
 --}}
 @pushOnce('scripts')
     <script
@@ -23,71 +24,27 @@
                 />
             </x-shop::form.control-group>
 
-            <!-- First Name -->
-            <div class="grid grid-cols-2 gap-x-5 max-md:grid-cols-1">
-                <x-shop::form.control-group>
-                    <x-shop::form.control-group.label class="required !mt-0">
-                        @lang('shop::app.checkout.onepage.address.first-name')
-                    </x-shop::form.control-group.label>
-
-                    <x-shop::form.control-group.control
-                        type="text"
-                        ::name="controlName + '.first_name'"
-                        ::value="address.first_name"
-                        rules="required"
-                        :label="trans('shop::app.checkout.onepage.address.first-name')"
-                        :placeholder="trans('shop::app.checkout.onepage.address.first-name')"
-                    />
-
-                    <x-shop::form.control-group.error ::name="controlName + '.first_name'" />
-                </x-shop::form.control-group>
-
-                {!! view_render_event('bagisto.shop.checkout.onepage.address.form.first_name.after') !!}
-
-                <!-- Last Name -->
-                <x-shop::form.control-group>
-                    <x-shop::form.control-group.label class="required !mt-0">
-                        @lang('shop::app.checkout.onepage.address.last-name')
-                    </x-shop::form.control-group.label>
-
-                    <x-shop::form.control-group.control
-                        type="text"
-                        ::name="controlName + '.last_name'"
-                        ::value="address.last_name"
-                        rules="required"
-                        :label="trans('shop::app.checkout.onepage.address.last-name')"
-                        :placeholder="trans('shop::app.checkout.onepage.address.last-name')"
-                    />
-
-                    <x-shop::form.control-group.error ::name="controlName + '.last_name'" />
-                </x-shop::form.control-group>
-
-                {!! view_render_event('bagisto.shop.checkout.onepage.address.form.last_name.after') !!}
-            </div>
-
-            <!-- Email (optional: the phone number is enough for a COD order) -->
+            <!-- Full Name -->
             <x-shop::form.control-group>
-                <x-shop::form.control-group.label class="!mt-0">
-                    @lang('shop::app.checkout.onepage.address.email')
+                <x-shop::form.control-group.label class="required !mt-0">
+                    @lang('simo-services::app.shop.checkout.full-name')
                 </x-shop::form.control-group.label>
 
                 <x-shop::form.control-group.control
-                    type="email"
-                    ::name="controlName + '.email'"
-                    ::value="address.email"
-                    rules="email"
-                    :label="trans('shop::app.checkout.onepage.address.email')"
-                    placeholder="email@example.com"
+                    type="text"
+                    ::name="controlName + '.full_name'"
+                    ::value="(address.first_name || '') + (address.last_name ? ' ' + address.last_name : '')"
+                    rules="required"
+                    :label="trans('simo-services::app.shop.checkout.full-name')"
+                    :placeholder="trans('simo-services::app.shop.checkout.full-name')"
                 />
 
-                <p class="text-sm text-zinc-500 max-sm:text-xs">
-                    @lang('simo-services::app.shop.checkout.email-optional')
-                </p>
-
-                <x-shop::form.control-group.error ::name="controlName + '.email'" />
+                <x-shop::form.control-group.error ::name="controlName + '.full_name'" />
             </x-shop::form.control-group>
 
-            {!! view_render_event('bagisto.shop.checkout.onepage.address.form.email.after') !!}
+            {!! view_render_event('bagisto.shop.checkout.onepage.address.form.first_name.after') !!}
+
+            {!! view_render_event('bagisto.shop.checkout.onepage.address.form.last_name.after') !!}
 
             <!-- Street Address -->
             <x-shop::form.control-group>
@@ -200,6 +157,7 @@
                         company_name: '',
                         first_name: '',
                         last_name: '',
+                        full_name: '',
                         email: '',
                         address: [],
                         country: '',
