@@ -22,6 +22,18 @@ class ServiceController extends Controller
 
     public function index()
     {
+        $prices = Service::query()
+            ->where('is_active', true)
+            ->whereNotNull('price_from')
+            ->selectRaw('MIN(price_from) as min_price, MAX(price_from) as max_price')
+            ->first();
+
+        $priceRange = null;
+
+        if ($prices && $prices->min_price !== null) {
+            $priceRange = number_format((float) $prices->min_price, 0, '.', ',').' DH - '.number_format((float) $prices->max_price, 0, '.', ',').' DH';
+        }
+
         return view('simo-services::shop.services.index', [
             'pillars' => collect(Service::CATEGORIES)->mapWithKeys(fn ($label, $category) => [
                 $category => $this->serviceRepository->getActiveByCategory($category),
@@ -29,6 +41,13 @@ class ServiceController extends Controller
             'shopCategories' => $this->getShopCategories(),
             'cities' => $this->cityPageRepository->getAllActiveOrdered(),
             'catalogues' => $this->catalogueList->all(),
+            'priceRange' => $priceRange,
+            'guides' => [
+                'prix-electricien-maroc',
+                'prix-placard-dressing-maroc',
+                'prix-salon-marocain-maroc',
+                'comment-lire-un-devis',
+            ],
         ]);
     }
 

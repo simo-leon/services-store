@@ -1,6 +1,18 @@
 @push('meta')
     <meta name="title" content="@lang('simo-services::app.shop.seo.pillar.'.$category.'.title')" />
     <meta name="description" content="@lang('simo-services::app.shop.seo.pillar.'.$category.'.description')" />
+    <link rel="canonical" href="{{ url()->full() }}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DarLux" />
+    <meta property="og:title" content="@lang('simo-services::app.shop.seo.pillar.'.$category.'.title')" />
+    <meta property="og:description" content="@lang('simo-services::app.shop.seo.pillar.'.$category.'.description')" />
+    <meta property="og:url" content="{{ url()->full() }}" />
+    <meta property="og:locale" content="{{ app()->getLocale() === 'ar' ? 'ar_MA' : (app()->getLocale() === 'fr' ? 'fr_FR' : 'en_US') }}" />
+    <meta property="og:image" content="{{ asset('vendor/simo-services/images/'.$category.'.jpg') }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@lang('simo-services::app.shop.seo.pillar.'.$category.'.title')" />
+    <meta name="twitter:description" content="@lang('simo-services::app.shop.seo.pillar.'.$category.'.description')" />
+    <meta name="twitter:image" content="{{ asset('vendor/simo-services/images/'.$category.'.jpg') }}" />
     <link rel="alternate" hreflang="fr" href="{{ route('simo.services.pillar.'.$category) }}?locale=fr" />
     <link rel="alternate" hreflang="ar" href="{{ route('simo.services.pillar.'.$category) }}?locale=ar" />
     <link rel="alternate" hreflang="en" href="{{ route('simo.services.pillar.'.$category) }}?locale=en" />
@@ -19,7 +31,7 @@
                 ['@type' => 'ListItem', 'position' => 1, 'name' => trans('simo-services::app.shop.nav.services'), 'item' => route('simo.services.index')],
                 ['@type' => 'ListItem', 'position' => 2, 'name' => trans('simo-services::app.shop.categories.'.$category), 'item' => url()->current()],
             ],
-        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) !!}
     </script>
 
     <div class="mx-auto max-w-7xl px-4 py-6 md:py-10">
@@ -52,6 +64,22 @@
                         @lang('simo-services::app.shop.catalogues.download-pillar', ['name' => trans('simo-services::app.shop.categories.'.$category)])
                     </a>
                 </div>
+
+                @php
+                    $pillarGuide = [
+                        'electricite' => 'prix-electricien-maroc',
+                        'mdf' => 'prix-placard-dressing-maroc',
+                        'salon' => 'prix-salon-marocain-maroc',
+                    ][$category] ?? null;
+                @endphp
+
+                @if ($pillarGuide)
+                    <p class="mt-4 text-sm">
+                        <a href="{{ route('simo.guides.show', ['slug' => $pillarGuide]) }}" class="font-medium text-white underline">
+                            @lang('simo-services::app.shop.guides.'.$pillarGuide.'.title')
+                        </a>
+                    </p>
+                @endif
             </div>
         </section>
 

@@ -38,14 +38,14 @@
                 <label for="inquiry-phone" class="block text-sm font-medium text-gray-900 dark:text-white">
                     @lang('simo-services::app.shop.inquiries.form.phone')
                 </label>
-                <input type="tel" name="phone" id="inquiry-phone" required placeholder="06XXXXXXXX" value="{{ old('phone') }}" class="mt-1 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white" />
+                <input type="tel" name="phone" id="inquiry-phone" required placeholder="06XXXXXXXX" inputmode="tel" pattern="(\+212|0)(6|7)[0-9]{8}" maxlength="13" value="{{ old('phone') }}" class="mt-1 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white" />
             </div>
 
             <div class="md:col-span-1">
                 <label for="inquiry-question" class="block text-sm font-medium text-gray-900 dark:text-white">
                     @lang('simo-services::app.shop.inquiries.form.question')
                 </label>
-                <input type="text" name="question" id="inquiry-question" required maxlength="1000" placeholder="@lang('simo-services::app.shop.inquiries.form.question-placeholder')" value="{{ old('question') }}" class="mt-1 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white" />
+                <textarea name="question" id="inquiry-question" required rows="3" maxlength="1000" placeholder="@lang('simo-services::app.shop.inquiries.form.question-placeholder')" class="mt-1 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white">{{ old('question') }}</textarea>
             </div>
 
             <div class="md:col-span-3">

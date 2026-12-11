@@ -12,6 +12,11 @@
         @lang('simo-services::app.shop.reservations.confirmation.title')
     </x-slot>
 
+    @push('meta')
+        <meta name="robots" content="noindex, nofollow">
+        <meta name="description" content="@lang('simo-services::app.shop.reservations.confirmation.meta-description')">
+    @endpush
+
     <div class="mx-auto max-w-2xl px-4 py-10">
         @if (session('success'))
             <div class="rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-800 dark:border-green-700 dark:bg-green-900/30 dark:text-green-200">
@@ -33,23 +38,23 @@
             </p>
 
             <dl class="mt-6 space-y-3 text-sm">
-                <div class="flex justify-between border-b border-gray-100 pb-2 dark:border-gray-700">
+                <div class="flex flex-wrap justify-between gap-2 border-b border-gray-100 pb-2 dark:border-gray-700">
                     <dt class="font-medium text-gray-500 dark:text-gray-400">@lang('simo-services::app.shop.reservations.confirmation.reference')</dt>
                     <dd class="font-bold text-gray-900 dark:text-white">{{ $reservation->reference }}</dd>
                 </div>
-                <div class="flex justify-between border-b border-gray-100 pb-2 dark:border-gray-700">
+                <div class="flex flex-wrap justify-between gap-2 border-b border-gray-100 pb-2 dark:border-gray-700">
                     <dt class="font-medium text-gray-500 dark:text-gray-400">@lang('simo-services::app.shop.reservations.form.service')</dt>
                     <dd class="text-gray-900 dark:text-white">{{ $reservation->service_label }}</dd>
                 </div>
-                <div class="flex justify-between border-b border-gray-100 pb-2 dark:border-gray-700">
+                <div class="flex flex-wrap justify-between gap-2 border-b border-gray-100 pb-2 dark:border-gray-700">
                     <dt class="font-medium text-gray-500 dark:text-gray-400">@lang('simo-services::app.shop.reservations.form.date')</dt>
                     <dd class="text-gray-900 dark:text-white">{{ $reservation->service_date->format('Y-m-d') }} · {{ $reservation->time_slot }}</dd>
                 </div>
-                <div class="flex justify-between border-b border-gray-100 pb-2 dark:border-gray-700">
+                <div class="flex flex-wrap justify-between gap-2 border-b border-gray-100 pb-2 dark:border-gray-700">
                     <dt class="font-medium text-gray-500 dark:text-gray-400">@lang('simo-services::app.shop.reservations.form.city')</dt>
-                    <dd class="text-gray-900 dark:text-white">{{ $reservation->city }}</dd>
+                    <dd class="text-gray-900 dark:text-white">{{ $cityName }}</dd>
                 </div>
-                <div class="flex justify-between">
+                <div class="flex flex-wrap justify-between gap-2">
                     <dt class="font-medium text-gray-500 dark:text-gray-400">@lang('simo-services::app.shop.reservations.form.phone')</dt>
                     <dd class="text-gray-900 dark:text-white">{{ $reservation->phone }}</dd>
                 </div>

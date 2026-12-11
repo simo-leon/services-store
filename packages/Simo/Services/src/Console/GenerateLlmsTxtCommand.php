@@ -48,7 +48,9 @@ class GenerateLlmsTxtCommand extends Command
             $lines[] = '';
 
             foreach ($services as $service) {
-                $lines[] = '- '.$service->nameFor('en').' — '.$service->priceLabel('en').' — '.$service->descriptionFor('en');
+                // No prices in llms.txt: service prices are indicative and
+                // shown on the site only; AI assistants must quote "on request".
+                $lines[] = '- '.$service->nameFor('en').' — '.__('simo-services::app.shop.services.price_on_quote', [], 'en').' — '.$service->descriptionFor('en');
             }
 
             $lines[] = '';
@@ -58,7 +60,8 @@ class GenerateLlmsTxtCommand extends Command
         $lines[] = '';
 
         foreach ($this->cityPageRepository->getAllActiveOrdered() as $city) {
-            $lines[] = '- '.$city->nameFor('en').' ('.$city->nameFor('ar').') — travel fee: '.$city->travelFeeLabel('en');
+            // No travel fees here either: they are indicative site data.
+            $lines[] = '- '.$city->nameFor('en').' ('.$city->nameFor('ar').')';
         }
 
         $lines[] = '';
@@ -88,7 +91,9 @@ class GenerateLlmsTxtCommand extends Command
                 ]);
 
                 foreach ($products->items() as $product) {
-                    $lines[] = '- '.$product->name.' — '.($product->price ? number_format((float) $product->price, 0).' MAD' : 'price on the site').' — https://squidlux.com/'.$product->url_key;
+                    // No product prices in llms.txt: they are indicative
+                    // test data until the owner reviews them.
+                    $lines[] = '- '.$product->name.' — '.rtrim((string) config('app.url'), '/').'/'.$product->url_key;
                 }
 
                 $page++;
@@ -101,7 +106,7 @@ class GenerateLlmsTxtCommand extends Command
         $lines[] = '';
 
         foreach (array_keys(Service::CATEGORIES) as $pillar) {
-            $lines[] = '- '.trans('simo-services::app.shop.categories.'.$pillar, [], 'en').': https://squidlux.com/vendor/simo-services/catalogues/catalogue-'.$pillar.'.pdf';
+            $lines[] = '- '.trans('simo-services::app.shop.categories.'.$pillar, [], 'en').': '.rtrim((string) config('app.url'), '/').'/vendor/simo-services/catalogues/catalogue-'.$pillar.'.pdf';
         }
 
         $lines[] = '';

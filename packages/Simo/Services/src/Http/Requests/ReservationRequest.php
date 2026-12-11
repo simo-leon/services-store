@@ -3,6 +3,7 @@
 namespace Simo\Services\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Simo\Services\Models\Reservation;
 use Simo\Services\Repositories\CityPageRepository;
 
@@ -21,7 +22,7 @@ class ReservationRequest extends FormRequest
             ->all();
 
         return [
-            'service_id' => ['required', 'exists:simo_services,id'],
+            'service_id' => ['required', Rule::exists('simo_services', 'id')->where('is_active', true)],
             'service_date' => ['required', 'date', 'after:today'],
             'time_slot' => ['required', 'in:'.implode(',', Reservation::TIME_SLOTS)],
             'city' => ['required', 'in:'.implode(',', $citySlugs)],

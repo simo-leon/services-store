@@ -296,8 +296,123 @@
     background-color: rgb(217 119 6);
 }
 
+.bg-green-600 {
+    background-color: rgb(22 163 74);
+}
+
+.bg-green-50 {
+    background-color: rgb(240 253 244);
+}
+
+.border-green-200 {
+    border-color: rgb(187 247 208);
+}
+
+.text-green-800 {
+    color: rgb(22 101 52);
+}
+
+.border-red-200 {
+    border-color: rgb(254 202 202);
+}
+
+.border-gray-100 {
+    border-color: rgb(243 244 246);
+}
+
+.border-white\/10 {
+    border-color: rgb(255 255 255 / 0.1);
+}
+
+.file\:me-3::file-selector-button {
+    margin-inline-end: 0.75rem;
+}
+
+.file\:rounded-md::file-selector-button {
+    border-radius: 0.375rem;
+}
+
+.file\:border-0::file-selector-button {
+    border-width: 0;
+}
+
+.file\:bg-gray-900::file-selector-button {
+    background-color: rgb(17 24 39);
+}
+
+.file\:px-3::file-selector-button {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}
+
+.file\:py-2::file-selector-button {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+.file\:text-sm::file-selector-button {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+}
+
+.file\:font-medium::file-selector-button {
+    font-weight: 500;
+}
+
+.file\:text-white::file-selector-button {
+    color: rgb(255 255 255);
+}
+
+.hover\:bg-green-700:hover {
+    background-color: rgb(21 128 61);
+}
+
 .hover\:bg-gray-700:hover {
     background-color: rgb(55 65 81);
+}
+
+.bg-amber-50 {
+    background-color: rgb(255 251 235);
+}
+
+.bg-amber-100 {
+    background-color: rgb(254 243 199);
+}
+
+.border-amber-200 {
+    border-color: rgb(253 230 138);
+}
+
+.text-amber-700 {
+    color: rgb(180 83 9);
+}
+
+.text-amber-800 {
+    color: rgb(146 64 14);
+}
+
+.bg-blue-100 {
+    background-color: rgb(219 234 254);
+}
+
+.text-blue-800 {
+    color: rgb(30 64 175);
+}
+
+.accent-amber-500 {
+    accent-color: rgb(245 158 11);
+}
+
+.bg-white\/10 {
+    background-color: rgb(255 255 255 / 0.1);
+}
+
+.border-white\/50 {
+    border-color: rgb(255 255 255 / 0.5);
+}
+
+.hover\:bg-white\/20:hover {
+    background-color: rgb(255 255 255 / 0.2);
 }
 
 @media (min-width: 640px) {
@@ -416,8 +531,17 @@
         grid-column: span 1 / span 1;
     }
 
+    .md\:col-span-2 {
+        grid-column: span 2 / span 2;
+    }
+
     .md\:col-span-3 {
         grid-column: span 3 / span 3;
+    }
+
+    .md\:py-12 {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
     }
 
     .md\:gap-6 {

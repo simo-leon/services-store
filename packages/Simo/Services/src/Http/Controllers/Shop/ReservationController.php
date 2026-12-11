@@ -2,7 +2,10 @@
 
 namespace Simo\Services\Http\Controllers\Shop;
 
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Simo\Services\Http\Requests\ReservationRequest;
 use Simo\Services\Models\Reservation;
 use Simo\Services\Repositories\CityPageRepository;
@@ -36,31 +39,37 @@ class ReservationController extends Controller
         ]);
     }
 
+    /**
+     * Store a booking. The request validation already requires an active
+     * service, but the service may have been deactivated or deleted
+     * between validation and this point, so it is checked again here.
+     * A duplicate reference (unique column) is retried with a fresh one
+     * instead of failing the booking with a 500.
+     */
     public function store(ReservationRequest $request)
     {
         $service = $this->serviceRepository->find($request->input('service_id'));
 
-        $reservation = $this->reservationRepository->create([
-            'reference' => $this->reservationRepository->nextReference(),
-            'service_id' => $service->id,
-            'service_label' => $service->text('name'),
-            'customer_name' => $request->input('customer_name'),
-            'phone' => $request->input('phone'),
-            'city' => $request->input('city'),
-            'service_date' => $request->input('service_date'),
-            'time_slot' => $request->input('time_slot'),
-            'notes' => $request->input('notes'),
-            'status' => 'new',
-        ]);
+        if (! $service || ! $service->is_active) {
+            return back()
+                ->withErrors(['service_id' => __('validation.exists', ['attribute' => trans('simo-services::app.shop.reservations.form.service')])])
+                ->withInput();
+        }
 
-        foreach ($request->file('design_files', []) as $file) {
-            $this->reservationFileRepository->create([
-                'reservation_id' => $reservation->id,
-                'path' => $file->store('reservations/'.$reservation->reference, 'public'),
-                'original_name' => $file->getClientOriginalName(),
-                'mime_type' => $file->getMimeType(),
-                'size' => $file->getSize(),
-            ]);
+        $phone = $this->normalizePhone($request->input('phone'));
+
+        $attempts = 0;
+
+        while (true) {
+            try {
+                $reservation = $this->createReservationWithFiles($request, $service, $phone);
+
+                break;
+            } catch (QueryException $e) {
+                if ($e->getCode() !== '23000' || ++$attempts >= 3) {
+                    throw $e;
+                }
+            }
         }
 
         return redirect()
@@ -68,16 +77,93 @@ class ReservationController extends Controller
             ->with('success', trans('simo-services::app.shop.reservations.created'));
     }
 
+    /**
+     * Create the reservation and its design files atomically: the files
+     * are stored first, then the reservation + file rows are written in
+     * one transaction; any failure deletes the stored files again so no
+     * half-created booking (or orphan file) is ever left behind.
+     *
+     * Design files live on the private disk — client plans and photos
+     * are personal data and must not be world-readable. Only the admin
+     * can download them (admin download route).
+     */
+    protected function createReservationWithFiles(ReservationRequest $request, $service, string $phone): Reservation
+    {
+        $reference = $this->reservationRepository->nextReference();
+
+        $storedPaths = [];
+
+        try {
+            foreach ($request->file('design_files', []) as $file) {
+                $storedPaths[] = $file->store('reservations/'.$reference, 'local');
+            }
+
+            return DB::transaction(function () use ($request, $service, $phone, $reference, $storedPaths) {
+                $reservation = $this->reservationRepository->create([
+                    'reference' => $reference,
+                    'service_id' => $service->id,
+                    'service_label' => $service->text('name'),
+                    'customer_name' => $request->input('customer_name'),
+                    'phone' => $phone,
+                    'city' => $request->input('city'),
+                    'service_date' => $request->input('service_date'),
+                    'time_slot' => $request->input('time_slot'),
+                    'notes' => $request->input('notes'),
+                    'status' => 'new',
+                ]);
+
+                foreach ($request->file('design_files', []) as $index => $file) {
+                    $this->reservationFileRepository->create([
+                        'reservation_id' => $reservation->id,
+                        'path' => $storedPaths[$index],
+                        'original_name' => $file->getClientOriginalName(),
+                        'mime_type' => $file->getMimeType(),
+                        'size' => $file->getSize(),
+                    ]);
+                }
+
+                return $reservation;
+            });
+        } catch (\Throwable $e) {
+            foreach ($storedPaths as $path) {
+                Storage::disk('local')->delete($path);
+            }
+
+            throw $e;
+        }
+    }
+
+    /**
+     * Moroccan numbers are stored in one form (+212…) whether the
+     * customer typed 06… or +2126…, so the admin list, WhatsApp links
+     * and any future dedup see one identity per customer.
+     */
+    protected function normalizePhone(string $phone): string
+    {
+        $phone = (string) preg_replace('/[\s\-]/', '', $phone);
+
+        if (str_starts_with($phone, '0')) {
+            return '+212'.substr($phone, 1);
+        }
+
+        return $phone;
+    }
+
     public function confirmation(string $reference)
     {
         $reservation = $this->reservationRepository->findByReference($reference);
 
         if (! $reservation) {
-            abort(404);
+            return redirect()
+                ->route('simo.reservations.create')
+                ->withErrors(['reference' => trans('simo-services::app.shop.reservations.confirmation.not-found')]);
         }
+
+        $city = $this->cityPageRepository->findActiveBySlug((string) $reservation->city);
 
         return view('simo-services::shop.reservations.confirmation', [
             'reservation' => $reservation,
+            'cityName' => $city ? $city->nameFor() : $reservation->city,
         ]);
     }
 }

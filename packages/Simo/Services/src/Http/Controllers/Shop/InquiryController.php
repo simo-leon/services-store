@@ -16,7 +16,7 @@ class InquiryController extends Controller
     {
         $this->inquiryRepository->create([
             'name' => $request->input('name'),
-            'phone' => $request->input('phone'),
+            'phone' => $this->normalizePhone($request->input('phone')),
             'question' => $request->input('question'),
             'status' => 'new',
         ]);
@@ -24,5 +24,20 @@ class InquiryController extends Controller
         return redirect()
             ->back()
             ->with('inquiry_success', trans('simo-services::app.shop.inquiries.created'));
+    }
+
+    /**
+     * Moroccan numbers are stored in one form (+212…) whether the
+     * customer typed 06… or +2126….
+     */
+    protected function normalizePhone(string $phone): string
+    {
+        $phone = (string) preg_replace('/[\s\-]/', '', $phone);
+
+        if (str_starts_with($phone, '0')) {
+            return '+212'.substr($phone, 1);
+        }
+
+        return $phone;
     }
 }
