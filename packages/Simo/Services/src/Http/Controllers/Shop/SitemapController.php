@@ -43,7 +43,7 @@ class SitemapController extends Controller
             ['route' => 'simo.reservations.create'],
         ];
 
-        foreach (['prix-electricien-maroc', 'prix-placard-dressing-maroc', 'prix-salon-marocain-maroc', 'comment-lire-un-devis'] as $guide) {
+        foreach (['prix-electricien-maroc', 'prix-placard-dressing-maroc', 'prix-salon-marocain-maroc', 'comment-lire-un-devis', 'prix-climatisation-maroc', 'prix-design-maison-maroc', 'prix-electricite-industrielle-maroc', 'prix-maintenance-maroc', 'prix-piscine-maroc', 'prix-puits-maroc'] as $guide) {
             $pages[] = ['route' => 'simo.guides.show', 'params' => ['slug' => $guide]];
         }
 

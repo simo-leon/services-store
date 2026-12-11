@@ -1,23 +1,3 @@
-@push('meta')
-    <meta name="title" content="@lang('simo-services::app.shop.seo.service.title', ['name' => $service->nameFor(), 'price' => $service->price_from])" />
-    <meta name="description" content="@lang('simo-services::app.shop.seo.service.description', ['name' => $service->nameFor(), 'description' => $service->descriptionFor()])" />
-    <link rel="canonical" href="{{ url()->full() }}" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="DarLux" />
-    <meta property="og:title" content="@lang('simo-services::app.shop.seo.service.title', ['name' => $service->nameFor(), 'price' => $service->price_from])" />
-    <meta property="og:description" content="@lang('simo-services::app.shop.seo.service.description', ['name' => $service->nameFor(), 'description' => $service->descriptionFor()])" />
-    <meta property="og:url" content="{{ url()->full() }}" />
-    <meta property="og:locale" content="{{ app()->getLocale() === 'ar' ? 'ar_MA' : (app()->getLocale() === 'fr' ? 'fr_FR' : 'en_US') }}" />
-    <meta property="og:image" content="{{ $service->imageUrl() }}" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="@lang('simo-services::app.shop.seo.service.title', ['name' => $service->nameFor(), 'price' => $service->price_from])" />
-    <meta name="twitter:description" content="@lang('simo-services::app.shop.seo.service.description', ['name' => $service->nameFor(), 'description' => $service->descriptionFor()])" />
-    <meta name="twitter:image" content="{{ $service->imageUrl() }}" />
-    <link rel="alternate" hreflang="fr" href="{{ route('simo.services.show', ['slug' => $service->slug]) }}?locale=fr" />
-    <link rel="alternate" hreflang="ar" href="{{ route('simo.services.show', ['slug' => $service->slug]) }}?locale=ar" />
-    <link rel="alternate" hreflang="en" href="{{ route('simo.services.show', ['slug' => $service->slug]) }}?locale=en" />
-@endPush
-
 @php
     $serviceSchema = [
         '@type' => 'Service',
@@ -26,7 +6,7 @@
         'areaServed' => $cities->map(fn ($city) => $city->nameFor())->all(),
         'provider' => [
             '@type' => 'LocalBusiness',
-            'name' => 'DarLux',
+            'name' => 'Squidlux',
             'telephone' => '+212664880065',
             'address' => [
                 '@type' => 'PostalAddress',
@@ -51,10 +31,24 @@
     }
 @endphp
 
-<x-shop::layouts :has-feature="false">
-    <x-slot:title>
-        @lang('simo-services::app.shop.seo.service.title', ['name' => $service->nameFor(), 'price' => $service->price_from])
-    </x-slot>
+@push('meta')
+    <meta name="title" content="@lang('simo-services::app.shop.seo.service.title', ['name' => $service->nameFor(), 'price' => $service->price_from])" />
+    <meta name="description" content="@lang('simo-services::app.shop.seo.service.description', ['name' => $service->nameFor(), 'description' => $service->descriptionFor()])" />
+    <link rel="canonical" href="{{ url()->full() }}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Squidlux" />
+    <meta property="og:title" content="@lang('simo-services::app.shop.seo.service.title', ['name' => $service->nameFor(), 'price' => $service->price_from])" />
+    <meta property="og:description" content="@lang('simo-services::app.shop.seo.service.description', ['name' => $service->nameFor(), 'description' => $service->descriptionFor()])" />
+    <meta property="og:url" content="{{ url()->full() }}" />
+    <meta property="og:locale" content="{{ app()->getLocale() === 'ar' ? 'ar_MA' : (app()->getLocale() === 'fr' ? 'fr_FR' : 'en_US') }}" />
+    <meta property="og:image" content="{{ $service->imageUrl() }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@lang('simo-services::app.shop.seo.service.title', ['name' => $service->nameFor(), 'price' => $service->price_from])" />
+    <meta name="twitter:description" content="@lang('simo-services::app.shop.seo.service.description', ['name' => $service->nameFor(), 'description' => $service->descriptionFor()])" />
+    <meta name="twitter:image" content="{{ $service->imageUrl() }}" />
+    <link rel="alternate" hreflang="fr" href="{{ route('simo.services.show', ['slug' => $service->slug]) }}?locale=fr" />
+    <link rel="alternate" hreflang="ar" href="{{ route('simo.services.show', ['slug' => $service->slug]) }}?locale=ar" />
+    <link rel="alternate" hreflang="en" href="{{ route('simo.services.show', ['slug' => $service->slug]) }}?locale=en" />
 
     <script type="application/ld+json">
         {!! json_encode([
@@ -77,9 +71,23 @@
                         ['@type' => 'ListItem', 'position' => 3, 'name' => $service->nameFor(), 'item' => url()->current()],
                     ],
                 ],
+                ...$reviews->map(fn ($review) => [
+                    '@type' => 'Review',
+                    'author' => ['@type' => 'Person', 'name' => $review->customer_name],
+                    'reviewRating' => ['@type' => 'Rating', 'ratingValue' => $review->review_rating, 'bestRating' => 5],
+                    'reviewBody' => $review->review_comment,
+                    'datePublished' => $review->reviewed_at?->toDateString(),
+                    'itemReviewed' => ['@type' => 'Service', 'name' => $service->nameFor()],
+                ])->all(),
             ],
         ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) !!}
     </script>
+@endPush
+
+<x-shop::layouts :has-feature="false">
+    <x-slot:title>
+        @lang('simo-services::app.shop.seo.service.title', ['name' => $service->nameFor(), 'price' => $service->price_from])
+    </x-slot>
 
     <div class="mx-auto max-w-7xl px-4 py-10">
         <p class="text-sm text-gray-500 dark:text-gray-400">
@@ -154,6 +162,58 @@
                         </div>
                     </div>
                 </section>
+
+                @php
+                    $serviceGuide = [
+                        'electricite' => 'prix-electricien-maroc',
+                        'mdf' => 'prix-placard-dressing-maroc',
+                        'salon' => 'prix-salon-marocain-maroc',
+                        'climatisation' => 'prix-climatisation-maroc',
+                        'design' => 'prix-design-maison-maroc',
+                        'industrie' => 'prix-electricite-industrielle-maroc',
+                        'maintenance' => 'prix-maintenance-maroc',
+                        'piscines' => 'prix-piscine-maroc',
+                        'puits' => 'prix-puits-maroc',
+                    ][$service->category] ?? null;
+                @endphp
+
+                @if ($serviceGuide)
+                    <section class="mt-10">
+                        <h2 class="text-xl font-bold text-gray-900 dark:text-white">@lang('simo-services::app.shop.hub.guides-title')</h2>
+
+                        <p class="mt-2 text-base">
+                            <a href="{{ route('simo.guides.show', ['slug' => $serviceGuide]) }}" class="font-medium text-gray-900 underline dark:text-white">
+                                @lang('simo-services::app.shop.guides.'.$serviceGuide.'.title')
+                            </a>
+                        </p>
+                    </section>
+                @endif
+
+                <section class="mt-10">
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white">@lang('simo-services::app.shop.nav.zones')</h2>
+
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        @foreach ($cities as $city)
+                            <a href="{{ route('simo.cities.show', ['slug' => $city->slug]) }}" class="rounded-full border border-gray-200 bg-white px-3 py-1 text-sm text-gray-700 underline dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300">{{ $city->nameFor() }}</a>
+                        @endforeach
+                    </div>
+                </section>
+
+                @if ($reviews->count())
+                    <section class="mt-10">
+                        <h2 class="text-xl font-bold text-gray-900 dark:text-white">@lang('simo-services::app.shop.pages.reviews.title')</h2>
+
+                        <div class="mt-4 space-y-4">
+                            @foreach ($reviews as $review)
+                                <div class="rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
+                                    <p class="text-sm font-semibold text-amber-500">{{ str_repeat('★', (int) $review->review_rating) }}</p>
+                                    <p class="mt-1 text-sm text-gray-600 dark:text-gray-300">{{ $review->review_comment }}</p>
+                                    <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">{{ $review->customer_name }}</p>
+                                </div>
+                            @endforeach
+                        </div>
+                    </section>
+                @endif
             </div>
 
             <div>

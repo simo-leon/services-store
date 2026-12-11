@@ -3,7 +3,7 @@
     <meta name="description" content="@lang('simo-services::app.shop.seo.guide.'.$slug.'.description')" />
     <link rel="canonical" href="{{ url()->full() }}" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="DarLux" />
+    <meta property="og:site_name" content="Squidlux" />
     <meta property="og:title" content="@lang('simo-services::app.shop.seo.guide.'.$slug.'.title')" />
     <meta property="og:description" content="@lang('simo-services::app.shop.seo.guide.'.$slug.'.description')" />
     <meta property="og:url" content="{{ url()->full() }}" />
@@ -81,5 +81,29 @@
         <p class="mt-6 text-sm text-gray-500 dark:text-gray-400">
             @lang('simo-services::app.shop.common.no-payment')
         </p>
+
+        @if ($category)
+            <p class="mt-6 text-base">
+                <a href="{{ route('simo.services.pillar.'.$category) }}" class="font-medium text-gray-900 underline dark:text-white">
+                    @lang('simo-services::app.shop.categories.'.$category)
+                </a>
+            </p>
+        @endif
+
+        <section class="mt-10">
+            <h2 class="text-xl font-bold text-gray-900 dark:text-white">@lang('simo-services::app.shop.hub.guides-title')</h2>
+
+            <div class="mt-4 space-y-2">
+                @foreach ($allGuides as $guide)
+                    @if ($guide !== $slug)
+                        <p class="text-base">
+                            <a href="{{ route('simo.guides.show', ['slug' => $guide]) }}" class="font-medium text-gray-900 underline dark:text-white">
+                                @lang('simo-services::app.shop.guides.'.$guide.'.title')
+                            </a>
+                        </p>
+                    @endif
+                @endforeach
+            </div>
+        </section>
     </div>
 </x-shop::layouts>

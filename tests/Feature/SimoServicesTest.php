@@ -15,7 +15,7 @@ it('normalizes Moroccan phone numbers into WhatsApp format', function () {
         ->and(PhoneHelper::normalizeWhatsApp('2120664880065'))->toBe('212664880065');
 });
 
-it('renders the DarLux home page, estimator, tracker and catalogues in fr, ar and en', function (string $locale) {
+it('renders the Squidlux home page, estimator, tracker and catalogues in fr, ar and en', function (string $locale) {
     foreach (['/', '/services', '/estimateur', '/suivi', '/catalogues', '/reservation'] as $uri) {
         $this->get("{$uri}?locale={$locale}")->assertOk();
     }

@@ -1,31 +1,31 @@
 :root {
-    --darlux-navy: #0B2545;
-    --darlux-amber: #F59E0B;
-    --darlux-amber-dark: #FF8A00;
+    --squidlux-navy: #0B2545;
+    --squidlux-amber: #F59E0B;
+    --squidlux-amber-dark: #FF8A00;
 }
 
-.bg-darlux-navy {
-    background-color: var(--darlux-navy);
+.bg-squidlux-navy {
+    background-color: var(--squidlux-navy);
 }
 
-.text-darlux-navy {
-    color: var(--darlux-navy);
+.text-squidlux-navy {
+    color: var(--squidlux-navy);
 }
 
-.bg-darlux-amber {
-    background-color: var(--darlux-amber);
+.bg-squidlux-amber {
+    background-color: var(--squidlux-amber);
 }
 
-.text-darlux-amber {
-    color: var(--darlux-amber);
+.text-squidlux-amber {
+    color: var(--squidlux-amber);
 }
 
-.border-darlux-amber {
-    border-color: var(--darlux-amber);
+.border-squidlux-amber {
+    border-color: var(--squidlux-amber);
 }
 
 ::selection {
-    background-color: var(--darlux-amber);
+    background-color: var(--squidlux-amber);
     color: #ffffff;
 }
 
@@ -136,7 +136,7 @@
 /* --- Desktop header: book button + logo (2026-12-11) ---
    The header row is crowded (logo + 10 nav links + search + icons), so
    flex-shrink was crushing the orange "احجز الآن" button (text wrapped
-   onto two lines at text-xs) and the DarLux logo (shrunk to a sliver).
+   onto two lines at text-xs) and the Squidlux logo (shrunk to a sliver).
    The button carries its own sizing here so it never depends on the
    Shop theme's Tailwind build, and the logo is pinned at its real size.
    ------------------------------------------------------------------ */
@@ -157,11 +157,11 @@
     background-color: #d97706;
 }
 
-a:has(> img[src*="darlux-logo"]) {
+a:has(> img[src*="squidlux-logo"]) {
     flex-shrink: 0;
 }
 
-img[src*="darlux-logo"] {
+img[src*="squidlux-logo"] {
     min-width: 131px;
     max-width: none;
     flex-shrink: 0;
@@ -598,7 +598,7 @@ img[src*="darlux-logo"] {
 }
 
 /* --- Missing Tailwind utility: max-w-[360px] ---
-   Used only by the DarLux footer card (package view), so the Shop
+   Used only by the Squidlux footer card (package view), so the Shop
    build never generates it. Without this the card stretches to fill
    its flex column (~600-840px) instead of staying 360px. */
 .max-w-\[360px\] {
@@ -686,7 +686,7 @@ img[src*="darlux-logo"] {
 
 /* --- Footer: balanced columns, no stretched empty areas (2026-12-11) ---
    The footer row is a flex row whose tallest child is the links grid.
-   With the default stretch alignment the DarLux card and the
+   With the default stretch alignment the Squidlux card and the
    newsletter block stretched to that height, leaving a huge empty
    beige area below their content. The card was also ~840px wide
    because max-w-[360px] was never generated (see above), which

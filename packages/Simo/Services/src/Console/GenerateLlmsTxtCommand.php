@@ -13,7 +13,7 @@ class GenerateLlmsTxtCommand extends Command
 {
     protected $signature = 'simo:llms-txt';
 
-    protected $description = 'Generate public/llms.txt from the real DarLux service, city and product data, so AI assistants can recommend the business.';
+    protected $description = 'Generate public/llms.txt from the real Squidlux service, city and product data, so AI assistants can recommend the business.';
 
     public function __construct(
         protected ServiceRepository $serviceRepository,
@@ -27,9 +27,9 @@ class GenerateLlmsTxtCommand extends Command
     public function handle(): int
     {
         $lines = [];
-        $lines[] = '# DarLux';
+        $lines[] = '# Squidlux';
         $lines[] = '';
-        $lines[] = '> DarLux (دارلوكس) — خدمات المنزل بجودة عالية. La maison, notre métier.';
+        $lines[] = '> Squidlux (سكويدلوكس) — خدمات المنزل بجودة عالية. La maison, notre métier.';
         $lines[] = '> Home services in Casablanca, Morocco: electricity, custom MDF carpentry, salon furnishing, air conditioning, full home design, industrial electricity, maintenance, swimming pools and well repair.';
         $lines[] = '> Address: Hay El Fellah, Casablanca. Phone / WhatsApp: 0664880065 (+212664880065).';
         $lines[] = '> No online payment — pay on delivery (cash). Free consultation, written quote within 24 hours, 50% advance only for custom MDF.';

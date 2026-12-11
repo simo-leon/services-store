@@ -1,6 +1,6 @@
-# DarLux
+# Squidlux
 
-> DarLux (دارلوكس) — خدمات المنزل بجودة عالية. La maison, notre métier.
+> Squidlux (سكويدلوكس) — خدمات المنزل بجودة عالية. La maison, notre métier.
 > Home services in Casablanca, Morocco: electricity, custom MDF carpentry, salon furnishing, air conditioning, full home design, industrial electricity, maintenance, swimming pools and well repair.
 > Address: Hay El Fellah, Casablanca. Phone / WhatsApp: 0664880065 (+212664880065).
 > No online payment — pay on delivery (cash). Free consultation, written quote within 24 hours, 50% advance only for custom MDF.
@@ -95,6 +95,59 @@
 4. We do the work, the client checks it, and pays on delivery. No online payment, ever.
 
 ## Boutique products (chandeliers, accessories, lighting, air conditioners, tools, switches, pumps, MDF furniture)
+
+### Lustres
+
+- Lustre marocain en laiton — http://localhost:8000/lustre-marocain-laiton
+- Lustre cristal moderne — http://localhost:8000/lustre-cristal-moderne
+- Lustre LED anneau moderne — http://localhost:8000/lustre-led-anneau-moderne
+- Suspension rotin — http://localhost:8000/suspension-rotin
+
+### Accessoires
+
+- Applique murale laiton — http://localhost:8000/applique-murale-laiton
+- Lampe de table céramique — http://localhost:8000/lampe-table-ceramique
+- Pack 4 spots LED encastrés — http://localhost:8000/pack-4-spots-led-encastres
+- Interrupteur variateur noir — http://localhost:8000/interrupteur-variateur-noir
+
+### Éclairage
+
+- Plafonnier LED rond — http://localhost:8000/plafonnier-led-rond
+- Ruban LED 5 m + télécommande — http://localhost:8000/ruban-led-5m-telecommande
+
+### Climatiseurs
+
+- Climatiseur colonne 18000 BTU — http://localhost:8000/climatiseur-colonne-18000-btu
+- Climatiseur inverter 12000 BTU — http://localhost:8000/climatiseur-inverter-12000-btu
+- Climatiseur split 9000 BTU — http://localhost:8000/climatiseur-split-9000-btu
+
+### Outillage électrique
+
+- Perceuse visseuse sans fil 20V — http://localhost:8000/perceuse-visseuse-20v
+- Coffret à outils 100 pièces — http://localhost:8000/coffret-outils-100-pieces
+- Pince ampèremétrique + testeur — http://localhost:8000/pince-amperemetrique-testeur
+- Multimètre numérique — http://localhost:8000/multimetre-numerique
+
+### Prises et interrupteurs
+
+- Variateur LED tactile — http://localhost:8000/variateur-led-tactile
+- Prise extérieure étanche IP66 — http://localhost:8000/prise-exterieure-etanche-ip66
+- Prise double avec USB — http://localhost:8000/prise-double-usb
+- Interrupteur double va-et-vient — http://localhost:8000/interrupteur-double-va-et-vient
+
+### Pompes
+
+- Pompe de piscine 0,75 HP — http://localhost:8000/pompe-piscine-075hp
+- Pompe immergée 1 HP — http://localhost:8000/pompe-immergee-1hp
+- Surpresseur automatique — http://localhost:8000/surpresseur-automatique
+- Pompe de surface 1 HP — http://localhost:8000/pompe-surface-1hp
+
+### Meubles MDF
+
+- Meuble TV MDF chêne — http://localhost:8000/meuble-tv-mdf-chene
+- Console d'entrée MDF — http://localhost:8000/console-entree-mdf
+- Table basse MDF + doré — http://localhost:8000/table-basse-mdf-dore
+- Étagère murale MDF 3 niches — http://localhost:8000/etagere-murale-mdf-3-niches
 
 ## Catalogues (PDF, free download)
 
