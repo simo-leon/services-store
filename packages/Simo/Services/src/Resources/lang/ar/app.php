@@ -653,7 +653,12 @@ return [
         'buy-now' => 'اشتري الآن',
         'checkout' => [
             'delivery-address' => 'عنوان التوصيل',
-            'email-optional' => 'اختياري — يكفي رقم الهاتف',
+            'full-name' => 'الاسم الكامل',
+            'success' => [
+                'whatsapp-info' => 'سنرسل لك تفاصيل طلبك ومعلومات التتبع على واتساب',
+                'whatsapp-button' => 'تواصل معنا على واتساب بخصوص طلبك',
+                'whatsapp-message' => 'مرحبا Squidlux، بخصوص طلبي رقم :order بمبلغ :total',
+            ],
         ],
         'seo' => [
             'hub' => [

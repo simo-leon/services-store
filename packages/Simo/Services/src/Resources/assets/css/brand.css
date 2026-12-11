@@ -814,6 +814,29 @@ body.simo-whatsapp-float-on {
     color: #111827;
 }
 
+/* WhatsApp button on the order success page: same green as the floating
+   WhatsApp button, with the order number and total already filled in
+   the chat message. */
+.simo-whatsapp-success {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+    padding: 12px 24px;
+    border-radius: 16px;
+    background-color: #25d366;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.simo-whatsapp-success:hover {
+    background-color: #1eb856;
+    color: #ffffff;
+}
+
 /* Buy Now button: sits in the product actions area, same amber as the
    header "Book now" button.
    The core actions row is capped at 470px and the quantity changer +
