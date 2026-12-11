@@ -120,6 +120,16 @@ return [
                 'domain-verification' => 'Code de vérification du domaine',
                 'domain-verification-info' => 'Le contenu de la balise meta facebook-domain-verification.',
             ],
+            'whatsapp-float' => [
+                'title' => 'Bouton WhatsApp flottant',
+                'title-info' => 'Bouton WhatsApp sur toutes les pages de la boutique, avec un message pré-rempli selon la page.',
+                'enabled' => 'Activé',
+                'enabled-info' => 'Afficher le bouton WhatsApp flottant sur toutes les pages de la boutique.',
+                'teaser' => 'Texte de la bulle',
+                'teaser-info' => 'Texte court à côté du bouton. Laisser vide pour utiliser le texte par défaut. Apparaît après 10 secondes ou au défilement.',
+                'message' => 'Message pré-rempli',
+                'message-info' => 'Message WhatsApp pré-rempli. :page est le nom du service ou de la page, :url est le lien de la page. Laisser vide pour utiliser le texte par défaut.',
+            ],
         ],
     ],
     'shop' => [
@@ -411,6 +421,15 @@ return [
             'phone' => '0664880065',
             'phone-label' => 'Téléphone',
             'free-consultation' => 'Consultation gratuite',
+        ],
+        'whatsapp-float' => [
+            'teaser' => 'Une question ? Contactez-nous sur WhatsApp',
+            'message' => 'Bonjour DarLux, je voudrais un renseignement sur : :page — :url',
+            'message-generic' => 'Bonjour DarLux, je voudrais un renseignement sur vos services.',
+            'close' => 'Fermer',
+            'catalogues-label' => 'Catalogues',
+            'estimator-label' => 'Estimateur de prix',
+            'reservation-label' => 'Réservation',
         ],
         'seo' => [
             'hub' => [

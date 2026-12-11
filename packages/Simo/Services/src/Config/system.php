@@ -66,5 +66,33 @@ return [
                 'channel_based' => true,
             ],
         ],
+    ], [
+        'key' => 'general.services.whatsapp-float',
+        'name' => 'simo-services::app.configuration.services.whatsapp-float.title',
+        'info' => 'simo-services::app.configuration.services.whatsapp-float.title-info',
+        'sort' => 3,
+        'fields' => [
+            [
+                'name' => 'enabled',
+                'title' => 'simo-services::app.configuration.services.whatsapp-float.enabled',
+                'info' => 'simo-services::app.configuration.services.whatsapp-float.enabled-info',
+                'type' => 'boolean',
+                'default' => true,
+            ], [
+                'name' => 'teaser',
+                'title' => 'simo-services::app.configuration.services.whatsapp-float.teaser',
+                'info' => 'simo-services::app.configuration.services.whatsapp-float.teaser-info',
+                'type' => 'text',
+                'locale_based' => true,
+                'default' => '',
+            ], [
+                'name' => 'message',
+                'title' => 'simo-services::app.configuration.services.whatsapp-float.message',
+                'info' => 'simo-services::app.configuration.services.whatsapp-float.message-info',
+                'type' => 'textarea',
+                'locale_based' => true,
+                'default' => '',
+            ],
+        ],
     ],
 ];

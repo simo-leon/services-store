@@ -120,6 +120,16 @@ return [
                 'domain-verification' => 'Domain verification code',
                 'domain-verification-info' => 'The content of the facebook-domain-verification meta tag.',
             ],
+            'whatsapp-float' => [
+                'title' => 'Floating WhatsApp button',
+                'title-info' => 'WhatsApp button on every shop page, with a pre-filled message based on the page.',
+                'enabled' => 'Enabled',
+                'enabled-info' => 'Show the floating WhatsApp button on every shop page.',
+                'teaser' => 'Bubble text',
+                'teaser-info' => 'Short text next to the button. Leave empty to use the default text. Appears after 10 seconds or on scroll.',
+                'message' => 'Pre-filled message',
+                'message-info' => 'Pre-filled WhatsApp message. :page is the service or page name, :url is the page link. Leave empty to use the default text.',
+            ],
         ],
     ],
     'shop' => [
@@ -411,6 +421,15 @@ return [
             'phone' => '0664880065',
             'phone-label' => 'Phone',
             'free-consultation' => 'Free consultation',
+        ],
+        'whatsapp-float' => [
+            'teaser' => 'Got a question? Chat with us on WhatsApp',
+            'message' => 'Hello DarLux, I would like to ask about: :page — :url',
+            'message-generic' => 'Hello DarLux, I would like to ask about your services.',
+            'close' => 'Close',
+            'catalogues-label' => 'Catalogues',
+            'estimator-label' => 'Price estimator',
+            'reservation-label' => 'Booking',
         ],
         'seo' => [
             'hub' => [

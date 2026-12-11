@@ -120,6 +120,16 @@ return [
                 'domain-verification' => 'رمز التحقق من الدومين',
                 'domain-verification-info' => 'محتوى وسم meta الخاص بـ facebook-domain-verification.',
             ],
+            'whatsapp-float' => [
+                'title' => 'زر واتساب العائم',
+                'title-info' => 'زر واتساب يظهر في كل صفحات المتجر، مع رسالة جاهزة حسب الصفحة.',
+                'enabled' => 'مفعّل',
+                'enabled-info' => 'أظهر زر واتساب العائم في كل صفحات المتجر.',
+                'teaser' => 'نص الفقاعة',
+                'teaser-info' => 'النص القصير بجانب الزر. اتركه فارغا لاستعمال النص الافتراضي. يظهر بعد 10 ثوانٍ أو عند التمرير.',
+                'message' => 'نص الرسالة الجاهزة',
+                'message-info' => 'رسالة واتساب الجاهزة. :page هو اسم الخدمة أو الصفحة، و:url هو رابط الصفحة. اتركه فارغا لاستعمال النص الافتراضي.',
+            ],
         ],
     ],
     'shop' => [
@@ -411,6 +421,15 @@ return [
             'phone' => '0664880065',
             'phone-label' => 'الهاتف',
             'free-consultation' => 'استشارة مجانية',
+        ],
+        'whatsapp-float' => [
+            'teaser' => 'عندك سؤال؟ تواصل معنا فواتساب',
+            'message' => 'مرحبا DarLux، بغيت نسول على: :page — :url',
+            'message-generic' => 'مرحبا DarLux، بغيت نسول على خدماتكم.',
+            'close' => 'إغلاق',
+            'catalogues-label' => 'الكتالوجات',
+            'estimator-label' => 'حاسبة الثمن',
+            'reservation-label' => 'الحجز',
         ],
         'seo' => [
             'hub' => [

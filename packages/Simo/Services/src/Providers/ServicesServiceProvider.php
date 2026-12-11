@@ -75,6 +75,10 @@ class ServicesServiceProvider extends ServiceProvider
             $viewRenderEventManager->addTemplate('simo-services::shop.partials.brand-head');
         });
 
+        Event::listen('bagisto.shop.layout.body.after', function (ViewRenderEventManager $viewRenderEventManager) {
+            $viewRenderEventManager->addTemplate('simo-services::shop.partials.whatsapp-float');
+        });
+
         Event::listen('bagisto.shop.layout.footer.newsletter_subscription.before', function (ViewRenderEventManager $viewRenderEventManager) {
             $viewRenderEventManager->addTemplate('simo-services::shop.partials.brand-footer');
         });
