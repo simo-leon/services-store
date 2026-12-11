@@ -650,6 +650,11 @@ return [
             'estimator-label' => 'Estimateur de prix',
             'reservation-label' => 'Réservation',
         ],
+        'buy-now' => 'Acheter maintenant',
+        'checkout' => [
+            'delivery-address' => 'Adresse de livraison',
+            'email-optional' => 'Facultatif — le téléphone suffit',
+        ],
         'seo' => [
             'hub' => [
                 'title' => 'Squidlux — Électricien et menuisier MDF à Casablanca | Climatisation et design de maisons',

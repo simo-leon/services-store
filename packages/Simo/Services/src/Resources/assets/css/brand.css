@@ -814,3 +814,49 @@ body.simo-whatsapp-float-on {
     color: #111827;
 }
 
+/* Buy Now button: sits in the product actions area, same amber as the
+   header "Book now" button.
+   The core actions row is capped at 470px and the quantity changer +
+   "Add to cart" already fill it, so a third button cannot fit beside them
+   (the French label is the longest) — squeezing it in truncates the label.
+   The row wraps instead and Buy Now takes the full second line, directly
+   under "Add to cart", at every screen size and in every locale. */
+div:has(> .simo-buy-now) {
+    flex-wrap: wrap;
+}
+
+.simo-buy-now {
+    flex: 1 1 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    padding: 1rem 1.5rem;
+    border-radius: 0.75rem;
+    background-color: #f59e0b;
+    border: 1px solid #f59e0b;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+
+.simo-buy-now:hover {
+    opacity: 0.9;
+}
+
+.simo-buy-now:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+    .simo-buy-now {
+        padding: 0.375rem 1rem;
+        border-radius: 0.5rem;
+        font-size: 0.875rem;
+    }
+}

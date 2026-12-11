@@ -650,6 +650,11 @@ return [
             'estimator-label' => 'Price estimator',
             'reservation-label' => 'Booking',
         ],
+        'buy-now' => 'Buy now',
+        'checkout' => [
+            'delivery-address' => 'Delivery address',
+            'email-optional' => 'Optional — your phone number is enough',
+        ],
         'seo' => [
             'hub' => [
                 'title' => 'Squidlux — Electrician and MDF carpenter in Casablanca | Air conditioning and home design',

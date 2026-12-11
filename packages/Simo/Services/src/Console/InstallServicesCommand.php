@@ -123,6 +123,19 @@ class InstallServicesCommand extends Command
             'value' => 'channel/squidlux-logo-mark.png',
         ]);
 
+        /*
+         * The native Bagisto Buy Now button stays off: the shop shows the
+         * Simo package's own amber Buy Now button next to "Add to cart"
+         * instead, so the customer never sees two buy-now buttons.
+         */
+        $this->coreConfigRepository->updateOrCreate([
+            'code' => 'catalog.products.storefront.buy_now_button_display',
+            'channel_code' => 'default',
+            'locale_code' => null,
+        ], [
+            'value' => '0',
+        ]);
+
         $headerOffers = [
             'fr' => [
                 'title' => 'Devis écrit sous 24 h · Paiement à la livraison —',
