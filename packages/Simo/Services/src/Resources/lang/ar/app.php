@@ -650,6 +650,11 @@ return [
             'estimator-label' => 'حاسبة الثمن',
             'reservation-label' => 'الحجز',
         ],
+        'buy-now' => 'اشتري الآن',
+        'checkout' => [
+            'delivery-address' => 'عنوان التوصيل',
+            'email-optional' => 'اختياري — يكفي رقم الهاتف',
+        ],
         'seo' => [
             'hub' => [
                 'title' => 'Squidlux — كهربائي ونجار MDF في الدار البيضاء | تكييف وتصميم المنازل',

@@ -10,8 +10,12 @@ use Simo\Services\Console\GenerateLlmsTxtCommand;
 use Simo\Services\Console\InstallServicesCommand;
 use Simo\Services\Console\SeedTestDataCommand;
 use Simo\Services\Core\LatinDigitsCore;
+use Simo\Services\Http\Requests\MinimalCartAddressRequest;
+use Simo\Services\Http\Requests\MinimalCustomerAddressRequest;
 use Webkul\Core\Core;
 use Webkul\Core\Http\Middleware\NoCacheMiddleware;
+use Webkul\Shop\Http\Requests\CartAddressRequest;
+use Webkul\Shop\Http\Requests\Customer\AddressRequest;
 use Webkul\Theme\ViewRenderEventManager;
 
 class ServicesServiceProvider extends ServiceProvider
@@ -25,6 +29,16 @@ class ServicesServiceProvider extends ServiceProvider
          * which only transliterates Eastern digits in formatted prices.
          */
         $this->app->singleton(Core::class, LatinDigitsCore::class);
+
+        /*
+         * Minimal checkout: the shop address forms only ask for first name,
+         * last name, phone, city and street address, with an optional email.
+         * The core request classes are untouched; the container resolves
+         * these subclasses instead, wherever the core classes are type-hinted.
+         */
+        $this->app->bind(CartAddressRequest::class, MinimalCartAddressRequest::class);
+        $this->app->bind(AddressRequest::class, MinimalCustomerAddressRequest::class);
+
         $this->mergeConfigFrom(
             __DIR__.'/../Config/menu.php',
             'menu.admin'
@@ -63,6 +77,27 @@ class ServicesServiceProvider extends ServiceProvider
         $this->loadTranslationsFrom(__DIR__.'/../Resources/lang', 'simo-services');
 
         $this->loadViewsFrom(__DIR__.'/../Resources/views', 'simo-services');
+
+        /*
+         * Minimal checkout views. These override two core Shop views
+         * (address form + guest address step) without touching the core
+         * files: the Simo path is checked first for the `shop` namespace.
+         */
+        $this->app['view']->getFinder()->prependNamespace('shop', __DIR__.'/../Resources/views/overrides/shop');
+
+        Event::listen('bagisto.shop.products.view.add_to_cart.after', function (ViewRenderEventManager $viewRenderEventManager) {
+            $product = $viewRenderEventManager->getParam('product');
+
+            if (
+                ! $product
+                || ! core()->getConfigData('sales.checkout.shopping_cart.cart_page')
+                || ! $product->isSaleable(1)
+            ) {
+                return;
+            }
+
+            $viewRenderEventManager->addTemplate('simo-services::shop.partials.buy-now-button');
+        });
 
         $this->publishes([
             __DIR__.'/../Resources/assets/images' => public_path('vendor/simo-services/images'),
