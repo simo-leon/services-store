@@ -5,8 +5,10 @@
     file itself is untouched). It is an exact copy of the core view except
     that the shipping-methods and payment-methods steps are removed: both
     are stored automatically (Flat Rate + Cash on Delivery) right after
-    the address step, so the customer goes straight to review. The order
-    summary still shows the stored shipping and payment methods.
+    the address step, and the address step's own button places the order
+    straight away — there is no separate review step and no second
+    place-order button. The order summary still shows the stored shipping
+    and payment amounts.
 --}}
 
 <!-- SEO Meta Content -->
@@ -105,31 +107,6 @@
                         <div class="block max-md:hidden">
                             @include('shop::checkout.onepage.summary')
                         </div>
-
-                        <div
-                            class="flex justify-end"
-                            v-if="canPlaceOrder"
-                        >
-                            <template v-if="(selectedPaymentMethod || cart.payment_method) == 'paypal_smart_button'">
-                                {!! view_render_event('bagisto.shop.checkout.onepage.summary.paypal_smart_button.before') !!}
-
-                                <!-- Paypal Smart Button Vue Component -->
-                                <v-paypal-smart-button></v-paypal-smart-button>
-
-                                {!! view_render_event('bagisto.shop.checkout.onepage.summary.paypal_smart_button.after') !!}
-                            </template>
-
-                            <template v-else>
-                                <x-shop::button
-                                    type="button"
-                                    class="primary-button w-max rounded-2xl bg-navyBlue px-11 py-3 max-md:mb-4 max-md:w-full max-md:max-w-full max-md:rounded-lg max-sm:py-1.5"
-                                    :title="trans('shop::app.checkout.onepage.summary.place-order')"
-                                    ::disabled="isPlacingOrder"
-                                    ::loading="isPlacingOrder"
-                                    @click="placeOrder"
-                                />
-                            </template>
-                        </div>
                     </div>
                 </div>
             </template>
@@ -150,8 +127,6 @@
                             
                             shipping: "{{ core()->getConfigData('sales.taxes.shopping_cart.display_shipping_amount') }}",
                         },
-
-                        isPlacingOrder: false,
 
                         currentStep: 'address',
 
@@ -224,30 +199,6 @@
                     setSelectedPaymentMethod(method) {
                         this.selectedPaymentMethod = method;
                     },
-
-                    placeOrder() {
-                        if ((this.selectedPaymentMethod || this.cart.payment_method) == 'paypal_smart_button') {
-                            return;
-                        }
-
-                        this.isPlacingOrder = true;
-
-                        this.$axios.post('{{ route('shop.checkout.onepage.orders.store') }}')
-                            .then(response => {
-                                if (response.data.data.redirect) {
-                                    window.location.href = response.data.data.redirect_url;
-                                } else {
-                                    window.location.href = '{{ route('shop.checkout.onepage.success') }}';
-                                }
-
-                                this.isPlacingOrder = false;
-                            })
-                            .catch(error => {
-                                this.isPlacingOrder = false
-
-                                this.$emitter.emit('add-flash', { type: 'error', message: error.response.data.message });
-                            });
-                    }
                 },
             });
         </script>

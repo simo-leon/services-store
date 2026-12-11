@@ -13,6 +13,7 @@ use Simo\Services\Core\LatinDigitsCore;
 use Simo\Services\Http\Controllers\MinimalOnepageController;
 use Simo\Services\Http\Requests\MinimalCartAddressRequest;
 use Simo\Services\Http\Requests\MinimalCustomerAddressRequest;
+use Simo\Services\Shipping\Carriers\FlatRate;
 use Webkul\Core\Core;
 use Webkul\Core\Http\Middleware\NoCacheMiddleware;
 use Webkul\Shop\Http\Controllers\API\OnepageController;
@@ -71,6 +72,16 @@ class ServicesServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        /*
+         * Delivery rule (Simo, 2026-12-11): the Flat Rate carrier is the
+         * package subclass, which charges a fixed 45 DH per order when no
+         * item has installation selected, and 0 DH when any item does.
+         * The shipping module reads the carrier class from this config,
+         * so pointing it here replaces the rate everywhere it is
+         * collected. The core carrier class itself is untouched.
+         */
+        config(['carriers.flatrate.class' => FlatRate::class]);
+
         $this->makeHeaderOfferLocaleBased();
 
         Route::middleware(['web', 'shop'])->group(function () {

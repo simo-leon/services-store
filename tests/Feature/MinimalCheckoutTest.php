@@ -1,5 +1,6 @@
 <?php
 
+use Tests\TestCase;
 use Webkul\Checkout\Models\Cart;
 use Webkul\Checkout\Models\CartItem;
 use Webkul\Faker\Helpers\Product as ProductFaker;
@@ -7,7 +8,7 @@ use Webkul\Sales\Models\Order;
 
 use function Pest\Laravel\postJson;
 
-uses(Tests\TestCase::class);
+uses(TestCase::class);
 
 beforeEach(function () {
     $product = (new ProductFaker([
@@ -123,7 +124,89 @@ it('creates a cash-on-delivery order with Flat Rate shipping when neither was st
         ->and($order->customer_first_name)->toBe('Simo')
         ->and($order->customer_last_name)->toBe('Test');
 
-    expect((float) $order->grand_total)->toEqualWithDelta((float) $order->sub_total + 10.0, 0.01);
+    expect((float) $order->grand_total)->toEqualWithDelta((float) $order->sub_total + 45.0, 0.01);
+});
+
+it('charges no delivery when an item has installation selected', function () {
+    $item = cart()->getCart()->items->firstOrFail();
+
+    $additional = $item->additional;
+
+    $additional['formatted_customizable_options'] = [[
+        'id' => 1,
+        'type' => 'checkbox',
+        'label' => ['ar' => 'تركيب', 'fr' => 'Installation', 'en' => 'Installation'],
+        'prices' => [['id' => 1, 'label' => 'تركيب', 'price' => 30]],
+        'total_price' => 30,
+    ]];
+
+    $item->additional = $additional;
+
+    $item->save();
+
+    postJson(route('shop.checkout.onepage.addresses.store'), [
+        'billing' => ($this->minimalAddress)(),
+    ])->assertOk();
+
+    postJson(route('shop.checkout.onepage.orders.store'))->assertOk();
+
+    $order = Order::query()->latest('id')->firstOrFail();
+
+    expect($order->shipping_method)->toBe('flatrate_flatrate')
+        ->and((float) $order->shipping_amount)->toEqualWithDelta(0.0, 0.01)
+        ->and((float) $order->grand_total)->toEqualWithDelta((float) $order->sub_total, 0.01);
+
+    $this->get(route('shop.checkout.onepage.success').'?locale=ar')
+        ->assertOk()
+        ->assertSee('سنتصل بك هاتفيا أو على واتساب لتحديد موعد التركيب');
+});
+
+it('charges no delivery for a mixed cart with one installation item', function () {
+    $cart = cart()->getCart();
+
+    $second = $cart->items->firstOrFail()->replicate();
+
+    $additional = $second->additional;
+
+    $additional['formatted_customizable_options'] = [[
+        'id' => 1,
+        'type' => 'checkbox',
+        'label' => ['ar' => 'تركيب', 'fr' => 'Installation', 'en' => 'Installation'],
+        'prices' => [['id' => 1, 'label' => 'تركيب', 'price' => 30]],
+        'total_price' => 30,
+    ]];
+
+    $second->additional = $additional;
+
+    $second->save();
+
+    postJson(route('shop.checkout.onepage.addresses.store'), [
+        'billing' => ($this->minimalAddress)(),
+    ])->assertOk();
+
+    postJson(route('shop.checkout.onepage.orders.store'))->assertOk();
+
+    $order = Order::query()->latest('id')->firstOrFail();
+
+    expect((float) $order->shipping_amount)->toEqualWithDelta(0.0, 0.01)
+        ->and((float) $order->grand_total)->toEqualWithDelta((float) $order->sub_total, 0.01);
+});
+
+it('charges the fixed 45 DH once per order for a multi-item cart without installation', function () {
+    $cart = cart()->getCart();
+
+    $cart->items->firstOrFail()->replicate()->save();
+
+    postJson(route('shop.checkout.onepage.addresses.store'), [
+        'billing' => ($this->minimalAddress)(),
+    ])->assertOk();
+
+    postJson(route('shop.checkout.onepage.orders.store'))->assertOk();
+
+    $order = Order::query()->latest('id')->firstOrFail();
+
+    expect((float) $order->shipping_amount)->toEqualWithDelta(45.0, 0.01)
+        ->and((float) $order->grand_total)->toEqualWithDelta((float) $order->sub_total + 45.0, 0.01);
 });
 
 it('shows WhatsApp order details on the success page and no email wording', function () {
@@ -141,5 +224,6 @@ it('shows WhatsApp order details on the success page and no email wording', func
         ->assertSee('https://wa.me/212664880065')
         ->assertSee((string) $order->increment_id)
         ->assertDontSee('سنقوم بإرسال تفاصيل طلبك')
-        ->assertDontSee('إلى بريدك الإلكتروني');
+        ->assertDontSee('إلى بريدك الإلكتروني')
+        ->assertDontSee('سنتصل بك هاتفيا');
 });

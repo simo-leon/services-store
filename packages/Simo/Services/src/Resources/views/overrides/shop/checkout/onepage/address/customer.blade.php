@@ -5,8 +5,12 @@
     file itself is untouched). It is an exact copy of the core view except
     for `addAddressToCart`: after the address is stored, the shipping
     method (Flat Rate) and the payment method (Cash on Delivery) are
-    stored automatically, so the customer goes straight to the review
-    step — the shipping and payment sections are hidden.
+    stored automatically and the order is placed right away: the button
+    on this step is the place-order button, so there is one click from
+    the address form to the order, and no separate review step — the
+    shipping and payment sections are hidden. The create/edit address
+    form keeps its own save button; that only saves the address book
+    entry, it never places an order.
 --}}
 
 {!! view_render_event('bagisto.shop.checkout.onepage.address.customer.before') !!}
@@ -290,14 +294,14 @@
                             </div>
                         </transition>
 
-                        <!-- Proceed Button -->
+                        <!-- Place Order Button -->
                         <div
                             class="mt-4 flex justify-end max-md:my-4"
                             v-if="currentStep == 'address' || isStoring"
                         >
                             <x-shop::button
                                 class="primary-button rounded-2xl px-11 py-3 max-md:rounded-lg max-sm:w-full max-sm:max-w-full max-sm:py-1.5"
-                                :title="trans('shop::app.checkout.onepage.address.proceed')"
+                                :title="trans('simo-services::app.shop.checkout.place-order')"
                                 ::loading="isStoring"
                                 ::disabled="isStoring"
                             />
@@ -635,13 +639,11 @@
                                 return;
                             }
 
-                            this.isStoring = false;
-
                             this.isAddressUpdated = false;
 
                             this.$emit('processed', paymentResponse.data);
 
-                            this.$emit('processing', 'review');
+                            return this.placeOrder();
                         })
                         .catch(error => {
                             this.isStoring = false;
@@ -688,6 +690,19 @@
                             return this.$axios.post('{{ route('shop.checkout.onepage.payment_methods.store') }}', {
                                 payment: { method: 'cashondelivery' },
                             });
+                        });
+                },
+
+                placeOrder() {
+                    return this.$axios.post('{{ route('shop.checkout.onepage.orders.store') }}')
+                        .then((response) => {
+                            this.isStoring = false;
+
+                            if (response.data.data.redirect) {
+                                window.location.href = response.data.data.redirect_url;
+                            } else {
+                                window.location.href = '{{ route('shop.checkout.onepage.success') }}';
+                            }
                         });
                 },
 
