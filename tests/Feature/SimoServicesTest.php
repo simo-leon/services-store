@@ -1,0 +1,102 @@
+<?php
+
+use Simo\Services\Models\Reservation;
+use Simo\Services\Models\Service;
+use Simo\Services\Repositories\ReservationRepository;
+use Simo\Services\Support\PhoneHelper;
+use Tests\TestCase;
+
+uses(TestCase::class);
+
+it('normalizes Moroccan phone numbers into WhatsApp format', function () {
+    expect(PhoneHelper::normalizeWhatsApp('0664880065'))->toBe('212664880065')
+        ->and(PhoneHelper::normalizeWhatsApp('+212 664-880065'))->toBe('212664880065')
+        ->and(PhoneHelper::normalizeWhatsApp('00212664880065'))->toBe('212664880065')
+        ->and(PhoneHelper::normalizeWhatsApp('2120664880065'))->toBe('212664880065');
+});
+
+it('renders the DarLux home page, estimator, tracker and catalogues in fr, ar and en', function (string $locale) {
+    foreach (['/', '/services', '/estimateur', '/suivi', '/catalogues', '/reservation'] as $uri) {
+        $this->get("{$uri}?locale={$locale}")->assertOk();
+    }
+})->with(['fr', 'ar', 'en']);
+
+it('serves translated French category tree and category page', function () {
+    $this->getJson('/api/categories/tree?locale=fr')
+        ->assertOk()
+        ->assertJsonFragment(['name' => 'Lustres', 'slug' => 'lustres']);
+
+    $this->get('/lustres?locale=fr')->assertOk();
+});
+
+it('pre-fills reservation form and lets clients track bookings by normalized phone', function () {
+    $service = Service::query()->where('is_active', true)->firstOrFail();
+
+    $this->get("/reservation?service={$service->slug}&city=rabat&notes=Estimation+test")
+        ->assertOk()
+        ->assertSee('Estimation test');
+
+    $response = $this->post('/reservation', [
+        'service_id' => $service->id,
+        'service_date' => now()->addDays(2)->toDateString(),
+        'time_slot' => Reservation::TIME_SLOTS[0],
+        'city' => 'casablanca',
+        'customer_name' => 'Karim Test',
+        'phone' => '0664880065',
+        'notes' => 'Test booking',
+    ]);
+
+    $reservation = Reservation::query()->latest('id')->firstOrFail();
+
+    $response->assertRedirect(route('simo.reservations.confirmation', ['reference' => $reservation->reference]));
+
+    $this->get('/suivi?reference='.$reservation->reference.'&phone='.urlencode('+212 664 880 065'))
+        ->assertOk()
+        ->assertSee($reservation->reference);
+
+    $this->get('/suivi?reference='.$reservation->reference.'&phone=0600000000')
+        ->assertOk()
+        ->assertDontSee($reservation->service_label);
+});
+
+it('avoids reference collisions when an earlier reservation is deleted', function () {
+    $service = Service::query()->where('is_active', true)->firstOrFail();
+    $repo = app(ReservationRepository::class);
+
+    $firstRef = $repo->nextReference();
+    $first = $repo->create([
+        'reference' => $firstRef,
+        'service_id' => $service->id,
+        'service_label' => 'Test',
+        'customer_name' => 'First',
+        'phone' => '0611111111',
+        'city' => 'casablanca',
+        'service_date' => now()->addDay()->toDateString(),
+        'time_slot' => Reservation::TIME_SLOTS[0],
+        'status' => 'new',
+    ]);
+
+    $secondRef = $repo->nextReference();
+    $repo->create([
+        'reference' => $secondRef,
+        'service_id' => $service->id,
+        'service_label' => 'Test',
+        'customer_name' => 'Second',
+        'phone' => '0622222222',
+        'city' => 'casablanca',
+        'service_date' => now()->addDay()->toDateString(),
+        'time_slot' => Reservation::TIME_SLOTS[0],
+        'status' => 'new',
+    ]);
+
+    $first->delete();
+
+    expect($repo->nextReference())->not->toBe($secondRef);
+});
+
+it('exposes home, estimator and tracker in sitemap-services.xml', function () {
+    $this->get('/sitemap-services.xml')
+        ->assertOk()
+        ->assertSee('/estimateur')
+        ->assertSee('/suivi');
+});

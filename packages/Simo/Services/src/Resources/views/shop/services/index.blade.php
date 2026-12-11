@@ -1,9 +1,13 @@
+@php
+    $business = \Simo\Services\Support\PhoneHelper::businessConfig();
+@endphp
+
 @push('meta')
     <meta name="title" content="@lang('simo-services::app.shop.seo.hub.title')" />
     <meta name="description" content="@lang('simo-services::app.shop.seo.hub.description')" />
     <link rel="canonical" href="{{ url()->full() }}" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="DarLux" />
+    <meta property="og:site_name" content="{{ $business['name'] }}" />
     <meta property="og:title" content="@lang('simo-services::app.shop.seo.hub.title')" />
     <meta property="og:description" content="@lang('simo-services::app.shop.seo.hub.description')" />
     <meta property="og:url" content="{{ url()->full() }}" />
@@ -13,9 +17,9 @@
     <meta name="twitter:title" content="@lang('simo-services::app.shop.seo.hub.title')" />
     <meta name="twitter:description" content="@lang('simo-services::app.shop.seo.hub.description')" />
     <meta name="twitter:image" content="{{ asset('vendor/simo-services/images/hero.jpg') }}" />
-    <link rel="alternate" hreflang="fr" href="{{ route('simo.services.index') }}?locale=fr" />
-    <link rel="alternate" hreflang="ar" href="{{ route('simo.services.index') }}?locale=ar" />
-    <link rel="alternate" hreflang="en" href="{{ route('simo.services.index') }}?locale=en" />
+    <link rel="alternate" hreflang="fr" href="{{ route('shop.home.index') }}?locale=fr" />
+    <link rel="alternate" hreflang="ar" href="{{ route('shop.home.index') }}?locale=ar" />
+    <link rel="alternate" hreflang="en" href="{{ route('shop.home.index') }}?locale=en" />
 @endPush
 
 <x-shop::layouts :has-feature="false">
@@ -27,12 +31,12 @@
         {!! json_encode([
             '@context' => 'https://schema.org',
             '@type' => 'LocalBusiness',
-            'name' => 'DarLux',
+            'name' => $business['name'],
             'description' => trans('simo-services::app.shop.seo.hub.description'),
-            'telephone' => '+212664880065',
+            'telephone' => '+'.ltrim($business['whatsapp'] ?: $business['phone'], '+'),
             'address' => [
                 '@type' => 'PostalAddress',
-                'streetAddress' => trans('simo-services::app.shop.common.address'),
+                'streetAddress' => $business['address'],
                 'addressLocality' => 'Casablanca',
                 'addressCountry' => 'MA',
             ],
@@ -64,6 +68,13 @@
                         class="rounded-lg bg-amber-500 px-5 py-3 text-sm font-semibold text-white hover:bg-amber-600"
                     >
                         @lang('simo-services::app.shop.hub.cta')
+                    </a>
+
+                    <a
+                        href="{{ route('simo.estimator.index') }}"
+                        class="rounded-lg border border-white/50 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/20"
+                    >
+                        @lang('simo-services::app.shop.nav.estimator')
                     </a>
 
                     @include('simo-services::shop.partials.whatsapp-button')

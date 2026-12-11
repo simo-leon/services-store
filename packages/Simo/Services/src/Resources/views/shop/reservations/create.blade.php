@@ -92,7 +92,7 @@
                 </label>
                 <select name="city" id="city" required class="mt-1 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white">
                     @foreach ($cities as $city)
-                        <option value="{{ $city->slug }}" {{ old('city') === $city->slug ? 'selected' : '' }}>
+                        <option value="{{ $city->slug }}" {{ old('city', $selectedCity ?? null) === $city->slug ? 'selected' : '' }}>
                             {{ $city->nameFor() }} — {{ $city->travelFeeLabel() }}
                         </option>
                     @endforeach
@@ -119,7 +119,7 @@
                 <label for="notes" class="block text-sm font-medium text-gray-900 dark:text-white">
                     @lang('simo-services::app.shop.reservations.form.notes')
                 </label>
-                <textarea name="notes" id="notes" rows="3" maxlength="1000" placeholder="@lang('simo-services::app.shop.reservations.form.notes-placeholder')" class="mt-1 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white">{{ old('notes') }}</textarea>
+                <textarea name="notes" id="notes" rows="3" maxlength="1000" placeholder="@lang('simo-services::app.shop.reservations.form.notes-placeholder')" class="mt-1 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white">{{ old('notes', $prefilledNotes ?? '') }}</textarea>
             </div>
 
             <div>

@@ -22,7 +22,10 @@ class SitemapController extends Controller
     public function index(): Response
     {
         $pages = [
+            ['route' => 'shop.home.index'],
             ['route' => 'simo.services.index'],
+            ['route' => 'simo.estimator.index'],
+            ['route' => 'simo.reservations.track'],
             ['route' => 'simo.services.pillar.electricite'],
             ['route' => 'simo.services.pillar.mdf'],
             ['route' => 'simo.services.pillar.salon'],

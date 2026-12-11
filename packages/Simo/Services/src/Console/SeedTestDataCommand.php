@@ -119,9 +119,20 @@ class SeedTestDataCommand extends Command
         ]);
 
         foreach (['fr', 'ar', 'en'] as $locale) {
+            $existingChannelTrans = DB::table('channel_translations')
+                ->where('channel_id', $channelId)
+                ->where('locale', $locale)
+                ->first();
+
+            $values = ['logo_alt' => 'DarLux'];
+
+            if (! $existingChannelTrans || empty($existingChannelTrans->name)) {
+                $values['name'] = 'DarLux';
+            }
+
             DB::table('channel_translations')->updateOrInsert(
                 ['channel_id' => $channelId, 'locale' => $locale],
-                ['logo_alt' => 'DarLux']
+                $values
             );
         }
 
@@ -140,8 +151,9 @@ class SeedTestDataCommand extends Command
             $existing = DB::table('category_translations')->where('slug', $slug)->value('category_id');
 
             if ($existing) {
+                $this->syncCategoryTranslations($existing, $slug, $category);
                 $ids[$slug] = $existing;
-                $this->info("Category {$slug} already exists.");
+                $this->info("Category {$slug} already exists (translations synced).");
 
                 continue;
             }
@@ -166,9 +178,7 @@ class SeedTestDataCommand extends Command
 
             $created = $this->categoryRepository->create($data);
 
-            DB::table('category_translations')
-                ->where('category_id', $created->id)
-                ->update(['url_path' => $slug]);
+            $this->syncCategoryTranslations($created->id, $slug, $category);
 
             $ids[$slug] = $created->id;
 
@@ -177,7 +187,66 @@ class SeedTestDataCommand extends Command
             $position++;
         }
 
+        $this->syncRootCategoryTranslations();
+
         return $ids;
+    }
+
+    /**
+     * Ensure fr/ar/en translations exist in category_translations for a category.
+     */
+    protected function syncCategoryTranslations(int $categoryId, string $slug, array $category): void
+    {
+        foreach (['fr', 'ar', 'en'] as $locale) {
+            $localeId = DB::table('locales')->where('code', $locale)->value('id');
+
+            if (! $localeId) {
+                continue;
+            }
+
+            DB::table('category_translations')->updateOrInsert(
+                ['category_id' => $categoryId, 'locale' => $locale],
+                [
+                    'locale_id' => $localeId,
+                    'name' => $category['name'][$locale],
+                    'slug' => $slug,
+                    'url_path' => $slug,
+                    'description' => $category['description'][$locale],
+                    'meta_title' => $category['name'][$locale],
+                    'meta_description' => $category['description'][$locale],
+                ]
+            );
+        }
+    }
+
+    /**
+     * Ensure root category (id 1) has translations for every active locale.
+     */
+    protected function syncRootCategoryTranslations(): void
+    {
+        if (! DB::table('categories')->where('id', 1)->exists()) {
+            return;
+        }
+
+        $names = ['fr' => 'Racine', 'ar' => 'الرئيسية', 'en' => 'Root'];
+
+        foreach ($names as $locale => $name) {
+            $localeId = DB::table('locales')->where('code', $locale)->value('id');
+
+            if (! $localeId) {
+                continue;
+            }
+
+            DB::table('category_translations')->updateOrInsert(
+                ['category_id' => 1, 'locale' => $locale],
+                [
+                    'locale_id' => $localeId,
+                    'name' => $name,
+                    'slug' => 'root',
+                    'url_path' => '',
+                ]
+            );
+        }
     }
 
     /**

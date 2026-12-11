@@ -1,8 +1,8 @@
 @php
-    $whatsappNumber = core()->getConfigData('general.services.business.whatsapp_number');
+    $whatsappNumber = \Simo\Services\Support\PhoneHelper::businessConfig()['whatsapp'];
 @endphp
 
-@if (! empty($whatsappNumber))
+@if ($whatsappNumber !== '')
     <a
         href="https://wa.me/{{ $whatsappNumber }}{{ isset($message) ? '?text='.urlencode($message) : '' }}"
         target="_blank"

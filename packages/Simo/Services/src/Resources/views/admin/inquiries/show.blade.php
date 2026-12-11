@@ -26,7 +26,7 @@
                     <dd class="mt-1 text-gray-900 dark:text-white">
                         <a href="tel:{{ $inquiry->phone }}" class="underline">{{ $inquiry->phone }}</a>
                         ·
-                        <a href="https://wa.me/{{ preg_replace('/^(\+212|0)/', '212', $inquiry->phone) }}" target="_blank" rel="noopener" class="underline">WhatsApp</a>
+                        <a href="https://wa.me/{{ \Simo\Services\Support\PhoneHelper::normalizeWhatsApp($inquiry->phone) }}" target="_blank" rel="noopener" class="underline">WhatsApp</a>
                     </dd>
                 </div>
 

@@ -92,7 +92,7 @@
         </section>
 
         <div class="mt-10 flex flex-wrap gap-3">
-            <a href="{{ route('simo.reservations.create') }}" class="rounded-md bg-gray-900 px-5 py-3 text-sm font-semibold text-white hover:bg-gray-700 dark:bg-white dark:text-gray-900">
+            <a href="{{ route('simo.reservations.create', ['city' => $city->slug]) }}" class="rounded-md bg-gray-900 px-5 py-3 text-sm font-semibold text-white hover:bg-gray-700 dark:bg-white dark:text-gray-900">
                 @lang('simo-services::app.shop.cities.book-in-city', ['city' => $city->nameFor()])
             </a>
 

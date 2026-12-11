@@ -4,6 +4,7 @@ namespace Simo\Services\Http\Controllers\Shop;
 
 use Simo\Services\Http\Requests\InquiryRequest;
 use Simo\Services\Repositories\InquiryRepository;
+use Simo\Services\Support\AdminNotifier;
 use Webkul\Shop\Http\Controllers\Controller;
 
 class InquiryController extends Controller
@@ -14,12 +15,14 @@ class InquiryController extends Controller
 
     public function store(InquiryRequest $request)
     {
-        $this->inquiryRepository->create([
+        $inquiry = $this->inquiryRepository->create([
             'name' => $request->input('name'),
             'phone' => $this->normalizePhone($request->input('phone')),
             'question' => $request->input('question'),
             'status' => 'new',
         ]);
+
+        AdminNotifier::notifyInquiry($inquiry);
 
         return redirect()
             ->back()
