@@ -39,4 +39,3 @@ User-agent: DuckAssistBot
 Allow: /
 
 Sitemap: https://squidlux.com/sitemap-services.xml
-Sitemap: https://squidlux.com/sitemap.xml

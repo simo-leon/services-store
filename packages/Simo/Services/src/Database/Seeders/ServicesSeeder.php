@@ -3,7 +3,6 @@
 namespace Simo\Services\Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
 use Simo\Services\Models\Service;
 
 class ServicesSeeder extends Seeder
@@ -19,9 +18,10 @@ class ServicesSeeder extends Seeder
             );
         }
 
-        DB::table('simo_services')
-            ->whereNotIn('code', array_column($services, 'code'))
-            ->delete();
+        // No prune-delete here on purpose: re-running the installer
+        // must never silently delete a service that was added outside
+        // the seeder (direct DB edit or a future admin create). A
+        // service that should disappear is deactivated in the admin.
     }
 
     private function services(): array

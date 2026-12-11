@@ -32,7 +32,7 @@
                 </div>
                 <div class="flex justify-between border-b border-gray-100 pb-2 dark:border-gray-700">
                     <dt class="font-medium text-gray-500 dark:text-gray-400">@lang('simo-services::app.admin.reservations.table.city')</dt>
-                    <dd class="text-gray-900 dark:text-white">{{ $reservation->city }}</dd>
+                    <dd class="text-gray-900 dark:text-white">{{ $cityName }}</dd>
                 </div>
                 <div class="flex justify-between border-b border-gray-100 pb-2 dark:border-gray-700">
                     <dt class="font-medium text-gray-500 dark:text-gray-400">@lang('simo-services::app.admin.reservations.table.date')</dt>

@@ -34,8 +34,10 @@ class SitemapController extends Controller
             ['route' => 'simo.services.pillar.puits'],
             ['route' => 'simo.pages.how-it-works'],
             ['route' => 'simo.pages.realisations'],
+            ['route' => 'simo.pages.reviews'],
             ['route' => 'simo.pages.zones'],
             ['route' => 'simo.catalogues.index'],
+            ['route' => 'simo.reservations.create'],
         ];
 
         foreach (['prix-electricien-maroc', 'prix-placard-dressing-maroc', 'prix-salon-marocain-maroc', 'comment-lire-un-devis'] as $guide) {

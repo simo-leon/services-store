@@ -1,11 +1,18 @@
 @push('meta')
     <meta name="title" content="@lang('simo-services::app.shop.seo.service.title', ['name' => $service->nameFor(), 'price' => $service->price_from])" />
     <meta name="description" content="@lang('simo-services::app.shop.seo.service.description', ['name' => $service->nameFor(), 'description' => $service->descriptionFor()])" />
+    <link rel="canonical" href="{{ url()->full() }}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="DarLux" />
     <meta property="og:title" content="@lang('simo-services::app.shop.seo.service.title', ['name' => $service->nameFor(), 'price' => $service->price_from])" />
     <meta property="og:description" content="@lang('simo-services::app.shop.seo.service.description', ['name' => $service->nameFor(), 'description' => $service->descriptionFor()])" />
+    <meta property="og:url" content="{{ url()->full() }}" />
+    <meta property="og:locale" content="{{ app()->getLocale() === 'ar' ? 'ar_MA' : (app()->getLocale() === 'fr' ? 'fr_FR' : 'en_US') }}" />
     <meta property="og:image" content="{{ $service->imageUrl() }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@lang('simo-services::app.shop.seo.service.title', ['name' => $service->nameFor(), 'price' => $service->price_from])" />
+    <meta name="twitter:description" content="@lang('simo-services::app.shop.seo.service.description', ['name' => $service->nameFor(), 'description' => $service->descriptionFor()])" />
+    <meta name="twitter:image" content="{{ $service->imageUrl() }}" />
     <link rel="alternate" hreflang="fr" href="{{ route('simo.services.show', ['slug' => $service->slug]) }}?locale=fr" />
     <link rel="alternate" hreflang="ar" href="{{ route('simo.services.show', ['slug' => $service->slug]) }}?locale=ar" />
     <link rel="alternate" hreflang="en" href="{{ route('simo.services.show', ['slug' => $service->slug]) }}?locale=en" />
@@ -71,7 +78,7 @@
                     ],
                 ],
             ],
-        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) !!}
     </script>
 
     <div class="mx-auto max-w-7xl px-4 py-10">
@@ -85,7 +92,7 @@
 
         <div class="mt-6 grid gap-10 lg:grid-cols-3">
             <div class="lg:col-span-2">
-                <img src="{{ $service->imageUrl() }}" alt="{{ $service->nameFor() }}" class="w-full rounded-xl object-cover" />
+                <img src="{{ $service->imageUrl() }}" alt="{{ $service->nameFor() }}" class="h-64 w-full rounded-xl object-cover md:h-80" loading="lazy" />
 
                 <h1 class="mt-6 text-3xl font-bold text-gray-900 dark:text-white">
                     {{ $service->nameFor() }}
@@ -109,7 +116,7 @@
                 <div class="mt-8 overflow-x-auto rounded-lg border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800">
                     <table class="w-full text-sm">
                         <thead>
-                            <tr class="border-b border-gray-200 text-left dark:border-gray-700">
+                            <tr class="border-b border-gray-200 text-start dark:border-gray-700">
                                 <th class="px-4 py-3 font-semibold text-gray-900 dark:text-white">@lang('simo-services::app.shop.nav.services')</th>
                                 <th class="px-4 py-3 font-semibold text-gray-900 dark:text-white">@lang('simo-services::app.shop.services.from')</th>
                             </tr>
@@ -128,7 +135,7 @@
                 </p>
 
                 <section class="mt-10">
-                    <h2 class="text-xl font-bold text-gray-900 dark:text-white">FAQ</h2>
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white">@lang('simo-services::app.shop.services.faq.title')</h2>
 
                     <div class="mt-4 space-y-4">
                         <div class="rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
@@ -182,7 +189,7 @@
         @if ($related->count())
             <section class="mt-12">
                 <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
-                    @lang('simo-services::app.shop.categories.'.$service->category)
+                    @lang('simo-services::app.shop.services.related-title', ['category' => trans('simo-services::app.shop.categories.'.$service->category)])
                 </h2>
 
                 <div class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">

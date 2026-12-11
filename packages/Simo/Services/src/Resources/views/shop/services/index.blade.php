@@ -1,11 +1,18 @@
 @push('meta')
     <meta name="title" content="@lang('simo-services::app.shop.seo.hub.title')" />
     <meta name="description" content="@lang('simo-services::app.shop.seo.hub.description')" />
+    <link rel="canonical" href="{{ url()->full() }}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="DarLux" />
     <meta property="og:title" content="@lang('simo-services::app.shop.seo.hub.title')" />
     <meta property="og:description" content="@lang('simo-services::app.shop.seo.hub.description')" />
+    <meta property="og:url" content="{{ url()->full() }}" />
+    <meta property="og:locale" content="{{ app()->getLocale() === 'ar' ? 'ar_MA' : (app()->getLocale() === 'fr' ? 'fr_FR' : 'en_US') }}" />
     <meta property="og:image" content="{{ asset('vendor/simo-services/images/hero.jpg') }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@lang('simo-services::app.shop.seo.hub.title')" />
+    <meta name="twitter:description" content="@lang('simo-services::app.shop.seo.hub.description')" />
+    <meta name="twitter:image" content="{{ asset('vendor/simo-services/images/hero.jpg') }}" />
     <link rel="alternate" hreflang="fr" href="{{ route('simo.services.index') }}?locale=fr" />
     <link rel="alternate" hreflang="ar" href="{{ route('simo.services.index') }}?locale=ar" />
     <link rel="alternate" hreflang="en" href="{{ route('simo.services.index') }}?locale=en" />
@@ -30,10 +37,10 @@
                 'addressCountry' => 'MA',
             ],
             'areaServed' => $cities->map(fn ($city) => $city->nameFor())->all(),
-            'priceRange' => '50 DH - 24,900 DH',
+            ...($priceRange ? ['priceRange' => $priceRange] : []),
             'currenciesAccepted' => 'MAD',
             'paymentAccepted' => 'Cash',
-        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) !!}
     </script>
 
     <div class="mx-auto max-w-7xl px-4 py-6 md:py-10">
@@ -230,6 +237,21 @@
             @endforeach
         @endif
 
+        <section class="mt-12 md:mt-16">
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+                @lang('simo-services::app.shop.hub.guides-title')
+            </h2>
+
+            <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                @foreach ($guides as $guide)
+                    <a href="{{ route('simo.guides.show', ['slug' => $guide]) }}" class="rounded-lg border border-gray-200 bg-white p-5 hover:shadow-md dark:border-gray-700 dark:bg-gray-800">
+                        <p class="text-base font-bold text-gray-900 dark:text-white">@lang('simo-services::app.shop.guides.'.$guide.'.title')</p>
+                        <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">@lang('simo-services::app.shop.guides.'.$guide.'.intro')</p>
+                    </a>
+                @endforeach
+            </div>
+        </section>
+
         @include('simo-services::shop.partials.inquiry-form')
 
         <section class="mt-12 md:mt-16">
@@ -298,6 +320,18 @@
                         <x-shop::products.card ::mode="'grid'" v-for="product in products" />
                     </div>
                 </template>
+
+                <template v-else-if="hasError">
+                    <p class="mt-6 text-sm text-gray-500 dark:text-gray-400">
+                        @lang('simo-services::app.shop.hub.products-error')
+                    </p>
+                </template>
+
+                <template v-else>
+                    <p class="mt-6 text-sm text-gray-500 dark:text-gray-400">
+                        @lang('simo-services::app.shop.hub.boutique-empty')
+                    </p>
+                </template>
             </div>
         </script>
 
@@ -321,6 +355,8 @@
                     return {
                         isLoading: true,
 
+                        hasError: false,
+
                         products: [],
                     };
                 },
@@ -334,15 +370,20 @@
                         this.$axios.get("{{ route('shop.api.products.index') }}", {
                             params: {
                                 category_id: this.categoryId,
+                                limit: this.limit,
                             },
                         })
                             .then(response => {
                                 this.isLoading = false;
 
+                                this.hasError = false;
+
                                 this.products = (response.data.data ?? []).slice(0, this.limit);
                             })
                             .catch(() => {
                                 this.isLoading = false;
+
+                                this.hasError = true;
                             });
                     },
                 },

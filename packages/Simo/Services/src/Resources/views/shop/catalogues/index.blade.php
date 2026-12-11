@@ -1,6 +1,21 @@
 @push('meta')
     <meta name="title" content="@lang('simo-services::app.shop.seo.catalogues.title')" />
     <meta name="description" content="@lang('simo-services::app.shop.seo.catalogues.description')" />
+    <link rel="canonical" href="{{ url()->full() }}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DarLux" />
+    <meta property="og:title" content="@lang('simo-services::app.shop.seo.catalogues.title')" />
+    <meta property="og:description" content="@lang('simo-services::app.shop.seo.catalogues.description')" />
+    <meta property="og:url" content="{{ url()->full() }}" />
+    <meta property="og:locale" content="{{ app()->getLocale() === 'ar' ? 'ar_MA' : (app()->getLocale() === 'fr' ? 'fr_FR' : 'en_US') }}" />
+    <meta property="og:image" content="{{ asset('vendor/simo-services/images/hero.jpg') }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@lang('simo-services::app.shop.seo.catalogues.title')" />
+    <meta name="twitter:description" content="@lang('simo-services::app.shop.seo.catalogues.description')" />
+    <meta name="twitter:image" content="{{ asset('vendor/simo-services/images/hero.jpg') }}" />
+    <link rel="alternate" hreflang="fr" href="{{ route('simo.catalogues.index') }}?locale=fr" />
+    <link rel="alternate" hreflang="ar" href="{{ route('simo.catalogues.index') }}?locale=ar" />
+    <link rel="alternate" hreflang="en" href="{{ route('simo.catalogues.index') }}?locale=en" />
     <script type="application/ld+json">
         {!! json_encode([
             '@context' => 'https://schema.org',
@@ -23,7 +38,7 @@
                     ])->values()->all(),
                 ],
             ],
-        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) !!}
     </script>
 @endPush
 
@@ -33,7 +48,13 @@
     </x-slot>
 
     <div class="mx-auto max-w-6xl px-4 py-6 md:py-10">
-        <img src="{{ asset('vendor/simo-services/images/hero.jpg') }}" alt="@lang('simo-services::app.shop.catalogues.title')" class="simo-page-hero w-full rounded-2xl object-cover" />
+        <p class="text-sm text-gray-500 dark:text-gray-400">
+            <a href="{{ route('simo.services.index') }}" class="underline">@lang('simo-services::app.shop.nav.services')</a>
+            /
+            @lang('simo-services::app.shop.catalogues.title')
+        </p>
+
+        <img src="{{ asset('vendor/simo-services/images/hero.jpg') }}" alt="@lang('simo-services::app.shop.catalogues.title')" class="simo-page-hero mt-6 w-full rounded-2xl object-cover" loading="lazy" />
 
         <h1 class="mt-6 text-3xl font-bold text-gray-900 dark:text-white">
             @lang('simo-services::app.shop.catalogues.title')

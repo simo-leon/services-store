@@ -1,5 +1,5 @@
 <a href="{{ route('simo.services.pillar.'.$category) }}" class="group overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition hover:shadow-md dark:border-gray-700 dark:bg-gray-800">
-    <img src="{{ asset('vendor/simo-services/images/'.$category.'.jpg') }}" alt="@lang('simo-services::app.shop.categories.'.$category)" class="simo-card-img w-full object-cover transition group-hover:scale-105" />
+    <img src="{{ asset('vendor/simo-services/images/'.$category.'.jpg') }}" alt="@lang('simo-services::app.shop.categories.'.$category)" class="simo-card-img w-full object-cover transition group-hover:scale-105" loading="lazy" />
 
     <div class="p-5">
         <h3 class="text-lg font-semibold text-gray-900 dark:text-white">

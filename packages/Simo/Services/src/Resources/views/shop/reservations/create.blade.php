@@ -1,6 +1,21 @@
 @push('meta')
     <meta name="title" content="@lang('simo-services::app.shop.seo.reservation.title')" />
     <meta name="description" content="@lang('simo-services::app.shop.seo.reservation.description')" />
+    <link rel="canonical" href="{{ url()->full() }}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DarLux" />
+    <meta property="og:title" content="@lang('simo-services::app.shop.seo.reservation.title')" />
+    <meta property="og:description" content="@lang('simo-services::app.shop.seo.reservation.description')" />
+    <meta property="og:url" content="{{ url()->full() }}" />
+    <meta property="og:locale" content="{{ app()->getLocale() === 'ar' ? 'ar_MA' : (app()->getLocale() === 'fr' ? 'fr_FR' : 'en_US') }}" />
+    <meta property="og:image" content="{{ asset('vendor/simo-services/images/hero.jpg') }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@lang('simo-services::app.shop.seo.reservation.title')" />
+    <meta name="twitter:description" content="@lang('simo-services::app.shop.seo.reservation.description')" />
+    <meta name="twitter:image" content="{{ asset('vendor/simo-services/images/hero.jpg') }}" />
+    <link rel="alternate" hreflang="fr" href="{{ route('simo.reservations.create') }}?locale=fr" />
+    <link rel="alternate" hreflang="ar" href="{{ route('simo.reservations.create') }}?locale=ar" />
+    <link rel="alternate" hreflang="en" href="{{ route('simo.reservations.create') }}?locale=en" />
 @endPush
 
 <x-shop::layouts :has-feature="false">
@@ -9,7 +24,13 @@
     </x-slot>
 
     <div class="mx-auto max-w-2xl px-4 py-6 md:py-10">
-        <img src="{{ asset('vendor/simo-services/images/hero.jpg') }}" alt="@lang('simo-services::app.shop.reservations.title')" class="w-full rounded-2xl object-cover" />
+        <p class="text-sm text-gray-500 dark:text-gray-400">
+            <a href="{{ route('simo.services.index') }}" class="underline">@lang('simo-services::app.shop.nav.services')</a>
+            /
+            @lang('simo-services::app.shop.reservations.title')
+        </p>
+
+        <img src="{{ asset('vendor/simo-services/images/hero.jpg') }}" alt="@lang('simo-services::app.shop.reservations.title')" class="simo-page-hero mt-6 w-full rounded-2xl object-cover" loading="lazy" />
 
         <h1 class="mt-6 text-3xl font-bold text-gray-900 dark:text-white">
             @lang('simo-services::app.shop.reservations.title')
@@ -90,7 +111,7 @@
                     <label for="phone" class="block text-sm font-medium text-gray-900 dark:text-white">
                         @lang('simo-services::app.shop.reservations.form.phone')
                     </label>
-                    <input type="tel" name="phone" id="phone" required placeholder="06XXXXXXXX" value="{{ old('phone') }}" class="mt-1 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white" />
+                    <input type="tel" name="phone" id="phone" required placeholder="06XXXXXXXX" inputmode="tel" pattern="(\+212|0)(6|7)[0-9]{8}" maxlength="13" value="{{ old('phone') }}" class="mt-1 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white" />
                 </div>
             </div>
 

@@ -44,12 +44,12 @@ Route::group(['prefix' => 'services'], function () {
 });
 
 Route::get('reservation', [ReservationController::class, 'create'])->name('simo.reservations.create');
-Route::post('reservation', [ReservationController::class, 'store'])->name('simo.reservations.store');
+Route::post('reservation', [ReservationController::class, 'store'])->middleware('throttle:10,1')->name('simo.reservations.store');
 Route::get('reservation/{reference}', [ReservationController::class, 'confirmation'])->name('simo.reservations.confirmation');
 
 Route::get('catalogues', [CatalogueController::class, 'index'])->name('simo.catalogues.index');
 
-Route::post('inquiries', [InquiryController::class, 'store'])->name('simo.inquiries.store');
+Route::post('inquiries', [InquiryController::class, 'store'])->middleware('throttle:10,1')->name('simo.inquiries.store');
 
 Route::get('villes/{slug}', [CityController::class, 'show'])->name('simo.cities.show');
 Route::get('guides/{slug}', [GuideController::class, 'show'])->name('simo.guides.show');

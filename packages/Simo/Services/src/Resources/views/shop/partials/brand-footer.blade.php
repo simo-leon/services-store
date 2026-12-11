@@ -1,3 +1,7 @@
+@php
+    $footerPhone = core()->getConfigData('general.services.business.whatsapp_number');
+@endphp
+
 <div class="bg-darlux-navy text-white">
     <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 md:flex-row md:items-center md:justify-between">
         <div class="flex items-center gap-4">
@@ -18,7 +22,11 @@
 
             <p class="mt-1">
                 <span class="text-gray-400">@lang('simo-services::app.shop.common.phone-label'):</span>
-                <a href="tel:+212664880065" class="font-semibold underline">@lang('simo-services::app.shop.common.phone')</a>
+                @if (! empty($footerPhone))
+                    <a href="tel:+{{ $footerPhone }}" class="font-semibold underline">@lang('simo-services::app.shop.common.phone')</a>
+                @else
+                    @lang('simo-services::app.shop.common.phone')
+                @endif
             </p>
 
             <p class="mt-2">

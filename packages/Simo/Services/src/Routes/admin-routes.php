@@ -9,6 +9,7 @@ Route::group(['prefix' => 'simo-services'], function () {
     Route::get('reservations', [ReservationController::class, 'index'])->name('admin.simo.services.reservations.index');
     Route::get('reservations/{id}', [ReservationController::class, 'show'])->name('admin.simo.services.reservations.show');
     Route::put('reservations/{id}', [ReservationController::class, 'update'])->name('admin.simo.services.reservations.update');
+    Route::get('reservations/files/{file}', [ReservationController::class, 'file'])->name('admin.simo.services.reservations.file');
 
     Route::get('inquiries', [InquiryController::class, 'index'])->name('admin.simo.services.inquiries.index');
     Route::get('inquiries/{id}', [InquiryController::class, 'show'])->name('admin.simo.services.inquiries.show');
