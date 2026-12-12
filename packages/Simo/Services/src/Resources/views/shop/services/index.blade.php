@@ -332,7 +332,7 @@
 
             <p class="mt-6">
                 <a href="{{ route('simo.pages.how-it-works') }}" class="text-sm font-medium text-gray-900 underline dark:text-white">
-                    @lang('simo-services::app.shop.pages.how-it-works.title')
+                    @lang('simo-services::app.shop.hub.how-cta')
                 </a>
             </p>
         </section>
