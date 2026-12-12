@@ -92,6 +92,13 @@ class Service extends Model
 
     /**
      * "à partir de X DH" label, localized.
+     *
+     * The formatted number is wrapped in Unicode bidi isolates
+     * (U+2066 LEFT-TO-RIGHT ISOLATE … U+2069 POP DIRECTIONAL ISOLATE)
+     * so a space-separated thousands group ("2 200") always reads
+     * left-to-right inside Arabic RTL text instead of flipping to
+     * "200 2". Text-level isolation is used (not <bdi>) because the
+     * label is also rendered inside an <option> in the reservation form.
      */
     public function priceLabel(?string $locale = null): string
     {
@@ -102,7 +109,7 @@ class Service extends Model
         }
 
         $label = __('simo-services::app.shop.services.from_price', [
-            'price' => number_format($this->price_from, 0, ',', ' '),
+            'price' => "\u{2066}".number_format($this->price_from, 0, ',', ' ')."\u{2069}",
         ], $locale);
 
         $unit = $this->unit
