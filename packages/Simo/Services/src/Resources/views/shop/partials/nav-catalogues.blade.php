@@ -1,5 +1,5 @@
 @if (($variant ?? 'desktop') === 'mobile')
-    <a href="{{ route('shop.home.index') }}" class="flex items-center justify-between px-6 py-2 text-base font-medium text-gray-900 hover:bg-gray-100">
+    <a href="{{ route('simo.services.index') }}" class="flex items-center justify-between px-6 py-2 text-base font-medium text-gray-900 hover:bg-gray-100">
         @lang('simo-services::app.shop.nav.services')
     </a>
 
@@ -22,7 +22,7 @@
     </a>
 @else
     <div class="group relative flex h-[77px] shrink-0 items-center border-b-4 border-transparent hover:border-b-4 hover:border-navyBlue">
-        <a href="{{ route('shop.home.index') }}" class="inline-block whitespace-nowrap px-4 uppercase">
+        <a href="{{ route('simo.services.index') }}" class="inline-block whitespace-nowrap px-4 uppercase">
             @lang('simo-services::app.shop.nav.services')
         </a>
     </div>

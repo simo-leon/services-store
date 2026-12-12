@@ -112,3 +112,14 @@ it('bidi-isolates thousands prices so they do not flip in Arabic RTL text', func
 
     expect($small->priceLabel('ar'))->toBe("ابتداء من \u{2066}800\u{2069} درهم");
 });
+
+it('shows real Squidlux facts instead of demo template leftovers', function () {
+    $this->get('/table-basse-mdf-dore?locale=ar')
+        ->assertOk()
+        ->assertSee('الدفع عند الاستلام')
+        ->assertSee('التوصيل 45 درهم ومجاني مع التركيب')
+        ->assertDontSee('Free Shipping')
+        ->assertDontSee('Emi Available')
+        ->assertDontSee('email@example.com')
+        ->assertSee('href="'.url('/services').'"', false);
+});
