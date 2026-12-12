@@ -94,11 +94,51 @@ it('avoids reference collisions when an earlier reservation is deleted', functio
     expect($repo->nextReference())->not->toBe($secondRef);
 });
 
-it('exposes home, estimator and tracker in sitemap-services.xml', function () {
-    $this->get('/sitemap-services.xml')
+it('serves a sitemap index at sitemap.xml pointing at the services sitemap', function () {
+    $this->get('/sitemap.xml')
         ->assertOk()
-        ->assertSee('/estimateur')
-        ->assertSee('/suivi');
+        ->assertSee('<sitemapindex', false)
+        ->assertSee('/sitemap-services.xml</loc>', false)
+        ->assertSee('<lastmod>', false);
+});
+
+it('exposes every public page type in all locales in sitemap-services.xml', function () {
+    $service = Service::query()->where('is_active', true)->firstOrFail();
+
+    $response = $this->get('/sitemap-services.xml')->assertOk();
+
+    foreach (['fr', 'ar', 'en'] as $locale) {
+        $response
+            ->assertSee(route('shop.home.index')."?locale={$locale}", false)
+            ->assertSee("/services?locale={$locale}", false)
+            ->assertSee("/services/electricite?locale={$locale}", false)
+            ->assertSee("/services/{$service->slug}?locale={$locale}", false)
+            ->assertSee("/villes/casablanca?locale={$locale}", false)
+            ->assertSee("/guides/prix-electricien-maroc?locale={$locale}", false)
+            ->assertSee("/catalogues?locale={$locale}", false)
+            ->assertSee("/realisations?locale={$locale}", false)
+            ->assertSee("/avis?locale={$locale}", false)
+            ->assertSee("/estimateur?locale={$locale}", false)
+            ->assertSee("/lustres?locale={$locale}", false)
+            ->assertSee("/table-basse-mdf-dore?locale={$locale}", false);
+    }
+
+    $response
+        ->assertSee('hreflang="x-default"', false)
+        ->assertSee('<lastmod>', false)
+        ->assertDontSee('/suivi', false)
+        ->assertDontSee('/checkout', false)
+        ->assertDontSee('/admin', false)
+        ->assertDontSee('/customer', false);
+
+    expect(substr_count($response->getContent(), '<loc>'))->toBeGreaterThan(300);
+});
+
+it('lists both sitemaps in robots.txt', function () {
+    $robots = file_get_contents(public_path('robots.txt'));
+
+    expect($robots)->toContain('Sitemap: https://squidlux.com/sitemap.xml')
+        ->and($robots)->toContain('Sitemap: https://squidlux.com/sitemap-services.xml');
 });
 
 it('bidi-isolates thousands prices so they do not flip in Arabic RTL text', function () {

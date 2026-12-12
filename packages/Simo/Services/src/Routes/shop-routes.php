@@ -66,4 +66,5 @@ Route::get('realisations', [PageController::class, 'realisations'])->name('simo.
 Route::get('avis', [PageController::class, 'reviews'])->name('simo.pages.reviews');
 Route::get('zones-intervention', [PageController::class, 'zones'])->name('simo.pages.zones');
 
+Route::get('sitemap.xml', [SitemapController::class, 'sitemapIndex'])->name('simo.sitemap.index');
 Route::get('sitemap-services.xml', [SitemapController::class, 'index'])->name('simo.sitemap');
