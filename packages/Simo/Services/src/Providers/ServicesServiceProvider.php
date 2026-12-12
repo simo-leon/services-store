@@ -11,12 +11,14 @@ use Simo\Services\Console\InstallServicesCommand;
 use Simo\Services\Console\SeedTestDataCommand;
 use Simo\Services\Core\LatinDigitsCore;
 use Simo\Services\Http\Controllers\MinimalOnepageController;
+use Simo\Services\Http\Controllers\RandomRelatedProductController;
 use Simo\Services\Http\Requests\MinimalCartAddressRequest;
 use Simo\Services\Http\Requests\MinimalCustomerAddressRequest;
 use Simo\Services\Shipping\Carriers\FlatRate;
 use Webkul\Core\Core;
 use Webkul\Core\Http\Middleware\NoCacheMiddleware;
 use Webkul\Shop\Http\Controllers\API\OnepageController;
+use Webkul\Shop\Http\Controllers\API\ProductController;
 use Webkul\Shop\Http\Requests\CartAddressRequest;
 use Webkul\Shop\Http\Requests\Customer\AddressRequest;
 use Webkul\Theme\ViewRenderEventManager;
@@ -46,6 +48,15 @@ class ServicesServiceProvider extends ServiceProvider
         $this->app->bind(CartAddressRequest::class, MinimalCartAddressRequest::class);
         $this->app->bind(AddressRequest::class, MinimalCustomerAddressRequest::class);
         $this->app->bind(OnepageController::class, MinimalOnepageController::class);
+
+        /*
+         * Related products (Simo, 2026-12-12): random products from the
+         * viewed product's categories on every visit, instead of the
+         * core manually-linked relations (none are set up, so the
+         * section was always empty). Only the related endpoint is
+         * overridden; listing and up-sell stay core.
+         */
+        $this->app->bind(ProductController::class, RandomRelatedProductController::class);
 
         $this->mergeConfigFrom(
             __DIR__.'/../Config/menu.php',
