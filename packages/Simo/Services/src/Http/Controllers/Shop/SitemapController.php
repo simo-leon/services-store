@@ -2,6 +2,7 @@
 
 namespace Simo\Services\Http\Controllers\Shop;
 
+use Carbon\Carbon;
 use Illuminate\Http\Response;
 use Simo\Services\Models\Service;
 use Simo\Services\Repositories\CityPageRepository;
@@ -19,13 +20,54 @@ class SitemapController extends Controller
         protected ProductRepository $productRepository
     ) {}
 
+    public function sitemapIndex(): Response
+    {
+        return response()
+            ->view('simo-services::shop.sitemap-index', [
+                'sitemaps' => [
+                    [
+                        'loc' => route('simo.sitemap'),
+                        'lastmod' => now()->toDateString(),
+                    ],
+                ],
+            ])
+            ->header('Content-Type', 'application/xml');
+    }
+
     public function index(): Response
     {
+        $services = collect($this->serviceRepository->getAllActiveOrdered());
+
+        $cities = collect($this->cityPageRepository->getAllActiveOrdered());
+
+        $categories = collect($this->categoryRepository->getAll(['status' => 1, 'only_children' => true, 'locale' => 'fr', 'limit' => 100])->items());
+
+        $products = collect();
+
+        $page = 1;
+
+        do {
+            request()->merge(['page' => $page]);
+
+            $result = $this->productRepository->getAll(['status' => 1, 'limit' => 48]);
+
+            $products = $products->merge($result->items());
+
+            $page++;
+        } while ($result->hasMorePages());
+
+        $contentLastmod = collect([$services, $cities, $categories, $products])
+            ->flatten(1)
+            ->map(fn ($item) => $item->updated_at)
+            ->filter()
+            ->max();
+
+        $contentLastmod = $contentLastmod ? Carbon::parse($contentLastmod)->toDateString() : now()->toDateString();
+
         $pages = [
             ['route' => 'shop.home.index'],
             ['route' => 'simo.services.index'],
             ['route' => 'simo.estimator.index'],
-            ['route' => 'simo.reservations.track'],
             ['route' => 'simo.services.pillar.electricite'],
             ['route' => 'simo.services.pillar.mdf'],
             ['route' => 'simo.services.pillar.salon'],
@@ -47,14 +89,6 @@ class SitemapController extends Controller
             $pages[] = ['route' => 'simo.guides.show', 'params' => ['slug' => $guide]];
         }
 
-        foreach ($this->serviceRepository->getAllActiveOrdered() as $service) {
-            $pages[] = ['route' => 'simo.services.show', 'params' => ['slug' => $service->slug]];
-        }
-
-        foreach ($this->cityPageRepository->getAllActiveOrdered() as $city) {
-            $pages[] = ['route' => 'simo.cities.show', 'params' => ['slug' => $city->slug]];
-        }
-
         $urls = [];
 
         foreach ($pages as $page) {
@@ -64,19 +98,39 @@ class SitemapController extends Controller
                 $alternates[$locale] = $this->localizedUrl($page['route'], $locale, $page['params'] ?? []);
             }
 
-            $urls[] = [
-                'loc' => $alternates['fr'],
-                'alternates' => $alternates,
-            ];
+            $urls = array_merge($urls, $this->localizedEntries($alternates, $contentLastmod));
+        }
+
+        foreach ($services as $service) {
+            $alternates = [];
+
+            foreach (['fr', 'ar', 'en'] as $locale) {
+                $alternates[$locale] = $this->localizedUrl('simo.services.show', $locale, ['slug' => $service->slug]);
+            }
+
+            $urls = array_merge($urls, $this->localizedEntries($alternates, $this->lastmod($service->updated_at, $contentLastmod)));
+        }
+
+        foreach ($cities as $city) {
+            $alternates = [];
+
+            foreach (['fr', 'ar', 'en'] as $locale) {
+                $alternates[$locale] = $this->localizedUrl('simo.cities.show', $locale, ['slug' => $city->slug]);
+            }
+
+            $urls = array_merge($urls, $this->localizedEntries($alternates, $this->lastmod($city->updated_at, $contentLastmod)));
         }
 
         foreach (array_keys(Service::CATEGORIES) as $pillar) {
+            $path = public_path('vendor/simo-services/catalogues/catalogue-'.$pillar.'.pdf');
+
             $urls[] = [
                 'loc' => asset('vendor/simo-services/catalogues/catalogue-'.$pillar.'.pdf'),
+                'lastmod' => file_exists($path) ? date('Y-m-d', filemtime($path)) : $contentLastmod,
             ];
         }
 
-        foreach ($this->categoryRepository->getAll(['status' => 1, 'only_children' => true, 'locale' => 'fr', 'limit' => 100]) as $category) {
+        foreach ($categories as $category) {
             if (! $category->slug) {
                 continue;
             }
@@ -87,42 +141,48 @@ class SitemapController extends Controller
                 $alternates[$locale] = url($category->slug).'?locale='.$locale;
             }
 
-            $urls[] = [
-                'loc' => $alternates['fr'],
-                'alternates' => $alternates,
-            ];
+            $urls = array_merge($urls, $this->localizedEntries($alternates, $this->lastmod($category->updated_at, $contentLastmod)));
         }
 
-        $page = 1;
-
-        do {
-            request()->merge(['page' => $page]);
-
-            $products = $this->productRepository->getAll(['status' => 1, 'limit' => 48]);
-
-            foreach ($products->items() as $product) {
-                if (! $product->url_key) {
-                    continue;
-                }
-
-                $alternates = [];
-
-                foreach (['fr', 'ar', 'en'] as $locale) {
-                    $alternates[$locale] = url($product->url_key).'?locale='.$locale;
-                }
-
-                $urls[] = [
-                    'loc' => $alternates['fr'],
-                    'alternates' => $alternates,
-                ];
+        foreach ($products as $product) {
+            if (! $product->url_key) {
+                continue;
             }
 
-            $page++;
-        } while ($products->hasMorePages());
+            $alternates = [];
+
+            foreach (['fr', 'ar', 'en'] as $locale) {
+                $alternates[$locale] = url($product->url_key).'?locale='.$locale;
+            }
+
+            $urls = array_merge($urls, $this->localizedEntries($alternates, $this->lastmod($product->updated_at, $contentLastmod)));
+        }
 
         return response()
             ->view('simo-services::shop.sitemap', ['urls' => $urls])
             ->header('Content-Type', 'application/xml');
+    }
+
+    private function localizedEntries(array $alternates, string $lastmod): array
+    {
+        $alternates['x-default'] = $alternates['ar'];
+
+        $entries = [];
+
+        foreach (['fr', 'ar', 'en'] as $locale) {
+            $entries[] = [
+                'loc' => $alternates[$locale],
+                'alternates' => $alternates,
+                'lastmod' => $lastmod,
+            ];
+        }
+
+        return $entries;
+    }
+
+    private function lastmod($updatedAt, string $fallback): string
+    {
+        return $updatedAt ? Carbon::parse($updatedAt)->toDateString() : $fallback;
     }
 
     private function localizedUrl(string $route, string $locale, array $params = []): string
