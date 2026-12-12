@@ -124,18 +124,56 @@
                     </p>
                 </div>
 
-                <a href="{{ route('simo.catalogues.index') }}" class="text-sm font-medium text-gray-900 underline dark:text-white">
-                    @lang('simo-services::app.shop.hub.catalogues-cta')
-                </a>
+                <div class="flex items-center gap-3">
+                    <a href="{{ route('simo.catalogues.index') }}" class="text-sm font-medium text-gray-900 underline dark:text-white">
+                        @lang('simo-services::app.shop.hub.catalogues-cta')
+                    </a>
+
+                    <div class="simo-carousel-nav">
+                        <button type="button" class="simo-carousel-btn" data-simo-carousel-prev aria-label="@lang('shop::app.components.products.carousel.previous')">
+                            <span class="simo-carousel-arrow" aria-hidden="true">&#8249;</span>
+                        </button>
+
+                        <button type="button" class="simo-carousel-btn" data-simo-carousel-next aria-label="@lang('shop::app.components.products.carousel.next')">
+                            <span class="simo-carousel-arrow" aria-hidden="true">&#8250;</span>
+                        </button>
+                    </div>
+                </div>
             </div>
 
-            <div class="simo-catalogue-strip mt-6 flex gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:overflow-visible">
+            <div class="simo-catalogue-carousel mt-6" data-simo-carousel>
                 @foreach ($catalogues as $catalogue)
                     <div class="simo-catalogue-item">
                         @include('simo-services::shop.partials.catalogue-card', ['catalogue' => $catalogue])
                     </div>
                 @endforeach
             </div>
+
+            <script>
+                (function () {
+                    document.addEventListener('click', function (event) {
+                        var next = event.target.closest('[data-simo-carousel-next]');
+                        var prev = event.target.closest('[data-simo-carousel-prev]');
+
+                        if (! next && ! prev) {
+                            return;
+                        }
+
+                        var strip = document.querySelector('[data-simo-carousel]');
+
+                        if (! strip) {
+                            return;
+                        }
+
+                        var sign = document.documentElement.dir === 'rtl' ? -1 : 1;
+
+                        strip.scrollBy({
+                            left: (next ? 1 : -1) * sign * strip.clientWidth * 0.9,
+                            behavior: 'smooth'
+                        });
+                    });
+                })();
+            </script>
         </section>
 
         <section class="mt-10 overflow-hidden rounded-2xl border border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/40 md:mt-14">
