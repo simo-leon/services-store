@@ -100,3 +100,15 @@ it('exposes home, estimator and tracker in sitemap-services.xml', function () {
         ->assertSee('/estimateur')
         ->assertSee('/suivi');
 });
+
+it('bidi-isolates thousands prices so they do not flip in Arabic RTL text', function () {
+    $service = new Service(['price_from' => 2200, 'unit' => 'm2']);
+
+    expect($service->priceLabel('ar'))->toBe("ابتداء من \u{2066}2 200\u{2069} درهم / م²")
+        ->and($service->priceLabel('fr'))->toBe("À partir de \u{2066}2 200\u{2069} DH / m²")
+        ->and($service->priceLabel('en'))->toBe("From \u{2066}2 200\u{2069} DH / m²");
+
+    $small = new Service(['price_from' => 800, 'unit' => null]);
+
+    expect($small->priceLabel('ar'))->toBe("ابتداء من \u{2066}800\u{2069} درهم");
+});
