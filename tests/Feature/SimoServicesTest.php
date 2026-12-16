@@ -163,3 +163,12 @@ it('shows real Squidlux facts instead of demo template leftovers', function () {
         ->assertDontSee('email@example.com')
         ->assertSee('href="'.url('/services').'"', false);
 });
+
+it('shows category pages without the filters sidebar but keeps sorting', function (string $locale) {
+    $this->get("/lustres?locale={$locale}")
+        ->assertOk()
+        ->assertDontSee('v-filters', false)
+        ->assertDontSee('icon-filter-1', false)
+        ->assertSee('icon-sort-1', false)
+        ->assertSee('simo-category-grid', false);
+})->with(['fr', 'ar', 'en']);
