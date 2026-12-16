@@ -67,13 +67,29 @@ Route::get('avis', [PageController::class, 'reviews'])->name('simo.pages.reviews
 Route::get('zones-intervention', [PageController::class, 'zones'])->name('simo.pages.zones');
 
 /*
- * Legacy demo CMS page from the Jemla copy (Simo, 2026-12-16):
- * permanent redirect to the homepage so its 4,211 historical
- * external links pass their signal there. The matching controller
- * binding (LegacyPageRedirectController) guarantees the redirect
- * even when this literal route is matched after core `page/{slug}`.
+ * Legacy demo CMS pages from the Jemla copy (Simo, 2026-12-16):
+ * permanent redirects to the homepage so return-policy's 4,211
+ * historical external links pass their signal there and the other
+ * nine English-only demo pages stop serving stray content. The
+ * matching controller binding (LegacyPageRedirectController)
+ * guarantees the redirects even when these literal routes are
+ * matched after core `page/{slug}`. Removing a slug here and from
+ * the controller list restores that CMS page.
  */
-Route::redirect('page/return-policy', '/', 301)->name('simo.legacy.return-policy');
+foreach ([
+    'return-policy',
+    'about-us',
+    'refund-policy',
+    'terms-conditions',
+    'terms-of-use',
+    'customer-service',
+    'whats-new',
+    'payment-policy',
+    'shipping-policy',
+    'privacy-policy',
+] as $legacySlug) {
+    Route::redirect("page/{$legacySlug}", '/', 301)->name("simo.legacy.{$legacySlug}");
+}
 
 Route::get('sitemap.xml', [SitemapController::class, 'sitemapIndex'])->name('simo.sitemap.index');
 Route::get('sitemap-services.xml', [SitemapController::class, 'index'])->name('simo.sitemap');

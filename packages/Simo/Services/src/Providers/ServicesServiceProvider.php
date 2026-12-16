@@ -61,10 +61,12 @@ class ServicesServiceProvider extends ServiceProvider
         $this->app->bind(ProductController::class, RandomRelatedProductController::class);
 
         /*
-         * Legacy demo CMS page (Simo, 2026-12-16): /page/return-policy
-         * is a leftover from the Jemla copy and carries 4,211 historical
-         * external links. It permanently redirects (301) to the
-         * homepage; every other CMS page is served by core unchanged.
+         * Legacy demo CMS pages (Simo, 2026-12-16): the ten English-only
+         * Bagisto demo pages left over from the Jemla copy permanently
+         * redirect (301) to the homepage — return-policy alone carries
+         * 4,211 historical external links. Every other CMS page is
+         * served by core unchanged; the slug list lives in the
+         * controller and removing a slug restores that page.
          */
         $this->app->bind(PageController::class, LegacyPageRedirectController::class);
 
