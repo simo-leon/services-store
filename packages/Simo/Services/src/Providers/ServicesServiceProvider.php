@@ -10,6 +10,7 @@ use Simo\Services\Console\GenerateLlmsTxtCommand;
 use Simo\Services\Console\InstallServicesCommand;
 use Simo\Services\Console\SeedTestDataCommand;
 use Simo\Services\Core\LatinDigitsCore;
+use Simo\Services\Http\Controllers\LegacyPageRedirectController;
 use Simo\Services\Http\Controllers\MinimalOnepageController;
 use Simo\Services\Http\Controllers\RandomRelatedProductController;
 use Simo\Services\Http\Requests\MinimalCartAddressRequest;
@@ -19,6 +20,7 @@ use Webkul\Core\Core;
 use Webkul\Core\Http\Middleware\NoCacheMiddleware;
 use Webkul\Shop\Http\Controllers\API\OnepageController;
 use Webkul\Shop\Http\Controllers\API\ProductController;
+use Webkul\Shop\Http\Controllers\PageController;
 use Webkul\Shop\Http\Requests\CartAddressRequest;
 use Webkul\Shop\Http\Requests\Customer\AddressRequest;
 use Webkul\Theme\ViewRenderEventManager;
@@ -57,6 +59,14 @@ class ServicesServiceProvider extends ServiceProvider
          * overridden; listing and up-sell stay core.
          */
         $this->app->bind(ProductController::class, RandomRelatedProductController::class);
+
+        /*
+         * Legacy demo CMS page (Simo, 2026-12-16): /page/return-policy
+         * is a leftover from the Jemla copy and carries 4,211 historical
+         * external links. It permanently redirects (301) to the
+         * homepage; every other CMS page is served by core unchanged.
+         */
+        $this->app->bind(PageController::class, LegacyPageRedirectController::class);
 
         $this->mergeConfigFrom(
             __DIR__.'/../Config/menu.php',
