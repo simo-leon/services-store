@@ -66,5 +66,14 @@ Route::get('realisations', [PageController::class, 'realisations'])->name('simo.
 Route::get('avis', [PageController::class, 'reviews'])->name('simo.pages.reviews');
 Route::get('zones-intervention', [PageController::class, 'zones'])->name('simo.pages.zones');
 
+/*
+ * Legacy demo CMS page from the Jemla copy (Simo, 2026-12-16):
+ * permanent redirect to the homepage so its 4,211 historical
+ * external links pass their signal there. The matching controller
+ * binding (LegacyPageRedirectController) guarantees the redirect
+ * even when this literal route is matched after core `page/{slug}`.
+ */
+Route::redirect('page/return-policy', '/', 301)->name('simo.legacy.return-policy');
+
 Route::get('sitemap.xml', [SitemapController::class, 'sitemapIndex'])->name('simo.sitemap.index');
 Route::get('sitemap-services.xml', [SitemapController::class, 'index'])->name('simo.sitemap');

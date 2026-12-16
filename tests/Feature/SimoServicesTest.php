@@ -172,3 +172,9 @@ it('shows category pages without the filters sidebar but keeps sorting', functio
         ->assertSee('icon-sort-1', false)
         ->assertSee('simo-category-grid', false);
 })->with(['fr', 'ar', 'en']);
+
+it('permanently redirects the legacy return-policy demo page to the homepage', function (string $locale) {
+    $this->get("/page/return-policy?locale={$locale}")
+        ->assertStatus(301)
+        ->assertRedirect('/');
+})->with(['fr', 'ar', 'en']);
