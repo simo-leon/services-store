@@ -173,8 +173,19 @@ it('shows category pages without the filters sidebar but keeps sorting', functio
         ->assertSee('simo-category-grid', false);
 })->with(['fr', 'ar', 'en']);
 
-it('permanently redirects the legacy return-policy demo page to the homepage', function (string $locale) {
-    $this->get("/page/return-policy?locale={$locale}")
+it('permanently redirects legacy demo CMS pages to the homepage', function (string $slug, string $locale) {
+    $this->get("/page/{$slug}?locale={$locale}")
         ->assertStatus(301)
         ->assertRedirect('/');
-})->with(['fr', 'ar', 'en']);
+})->with([
+    'return-policy',
+    'about-us',
+    'refund-policy',
+    'terms-conditions',
+    'terms-of-use',
+    'customer-service',
+    'whats-new',
+    'payment-policy',
+    'shipping-policy',
+    'privacy-policy',
+])->with(['fr', 'ar', 'en']);
