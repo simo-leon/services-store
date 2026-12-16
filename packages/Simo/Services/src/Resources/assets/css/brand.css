@@ -1064,3 +1064,19 @@ div:has(> .simo-buy-now) {
         font-size: 0.875rem;
     }
 }
+
+/* --- Category product grid (no filters sidebar, 2026-12-16) ---
+   Full-width grid on category pages: 4 columns desktop, 2 below
+   1060px. A component class because the re-declared plain
+   .grid-cols-4 utility above would override the theme's
+   max-1060:grid-cols-2 variant and squeeze mobile cards. */
+.simo-category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1060px) {
+    .simo-category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
