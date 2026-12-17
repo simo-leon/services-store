@@ -16,6 +16,24 @@
     <link rel="alternate" hreflang="fr" href="{{ route('simo.guides.show', ['slug' => $slug]) }}?locale=fr" />
     <link rel="alternate" hreflang="ar" href="{{ route('simo.guides.show', ['slug' => $slug]) }}?locale=ar" />
     <link rel="alternate" hreflang="en" href="{{ route('simo.guides.show', ['slug' => $slug]) }}?locale=en" />
+
+    @php
+        $guideFaq = trans('simo-services::app.shop.guides.'.$slug.'.faq');
+    @endphp
+
+    @if (is_array($guideFaq))
+        <script type="application/ld+json">
+            {!! json_encode([
+                '@context' => 'https://schema.org',
+                '@type' => 'FAQPage',
+                'mainEntity' => collect($guideFaq)->map(fn ($item) => [
+                    '@type' => 'Question',
+                    'name' => $item['q'],
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => $item['a']],
+                ])->all(),
+            ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) !!}
+        </script>
+    @endif
 @endPush
 
 <x-shop::layouts :has-feature="false">
@@ -38,6 +56,42 @@
                 <p class="mt-2 text-base leading-relaxed text-gray-700 dark:text-gray-300">{{ $section['text'] }}</p>
             </section>
         @endforeach
+
+        @php
+            $priceTable = trans('simo-services::app.shop.guides.'.$slug.'.price-table');
+            $priceNote = trans('simo-services::app.shop.guides.'.$slug.'.price-note');
+        @endphp
+
+        @if (is_array($priceTable))
+            <section class="mt-10">
+                <h2 class="text-xl font-bold text-gray-900 dark:text-white">{{ $priceTable['title'] }}</h2>
+
+                <div class="mt-4 overflow-x-auto rounded-lg border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="border-b border-gray-200 text-left dark:border-gray-700">
+                                @foreach ($priceTable['headers'] as $header)
+                                    <th class="px-4 py-3 font-semibold text-gray-900 dark:text-white">{{ $header }}</th>
+                                @endforeach
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($priceTable['rows'] as $row)
+                                <tr class="border-b border-gray-100 last:border-0 dark:border-gray-700">
+                                    @foreach ($row as $cell)
+                                        <td class="px-4 py-3 {{ $loop->last ? 'whitespace-nowrap font-bold text-gray-900 dark:text-white' : 'text-gray-700 dark:text-gray-300' }}">{{ $cell }}</td>
+                                    @endforeach
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+
+                @if (is_string($priceNote) && ! str_contains($priceNote, 'simo-services::'))
+                    <p class="mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400">{{ $priceNote }}</p>
+                @endif
+            </section>
+        @endif
 
         @if ($tableServices->count())
             <section class="mt-10">
@@ -75,7 +129,13 @@
                 @lang('simo-services::app.shop.hub.cta')
             </a>
 
-            @include('simo-services::shop.partials.whatsapp-button')
+            @include('simo-services::shop.partials.whatsapp-button', [
+                'message' => is_string($whatsappMessage = trans('simo-services::app.shop.guides.'.$slug.'.whatsapp-message')) && ! str_contains($whatsappMessage, 'simo-services::') ? $whatsappMessage : null,
+            ])
+
+            <a href="{{ route('simo.estimator.index') }}" class="rounded-md border border-gray-300 px-5 py-3 text-sm font-semibold text-gray-900 hover:bg-gray-100 dark:border-gray-600 dark:text-white dark:hover:bg-gray-800">
+                @lang('simo-services::app.shop.nav.estimator')
+            </a>
         </div>
 
         <p class="mt-6 text-sm text-gray-500 dark:text-gray-400">
@@ -88,6 +148,40 @@
                     @lang('simo-services::app.shop.categories.'.$category)
                 </a>
             </p>
+        @endif
+
+        @php
+            $guideFaqItems = trans('simo-services::app.shop.guides.'.$slug.'.faq');
+            $citiesTitle = trans('simo-services::app.shop.guides.'.$slug.'.cities-title');
+            $citiesText = trans('simo-services::app.shop.guides.'.$slug.'.cities-text');
+        @endphp
+
+        @if (is_array($guideFaqItems))
+            <section class="mt-10">
+                <h2 class="text-xl font-bold text-gray-900 dark:text-white">@lang('simo-services::app.shop.services.faq.title')</h2>
+
+                <div class="mt-4 space-y-5">
+                    @foreach ($guideFaqItems as $item)
+                        <div>
+                            <p class="font-semibold text-gray-900 dark:text-white">{{ $item['q'] }}</p>
+                            <p class="mt-1 text-base leading-relaxed text-gray-700 dark:text-gray-300">{{ $item['a'] }}</p>
+                        </div>
+                    @endforeach
+                </div>
+            </section>
+        @endif
+
+        @if (is_string($citiesTitle) && ! str_contains($citiesTitle, 'simo-services::'))
+            <section class="mt-10">
+                <h2 class="text-xl font-bold text-gray-900 dark:text-white">{{ $citiesTitle }}</h2>
+                <p class="mt-2 text-base leading-relaxed text-gray-700 dark:text-gray-300">{{ $citiesText }}</p>
+
+                <div class="mt-4 flex flex-wrap gap-2">
+                    @foreach ($cities as $city)
+                        <a href="{{ route('simo.cities.show', ['slug' => $city->slug]) }}" class="rounded-full border border-gray-200 bg-white px-3 py-1 text-sm text-gray-700 underline dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300">{{ $city->nameFor() }}</a>
+                    @endforeach
+                </div>
+            </section>
         @endif
 
         <section class="mt-10">

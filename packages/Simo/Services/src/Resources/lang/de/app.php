@@ -548,6 +548,63 @@ return [
                     ],
                 ],
             ],
+            'prix-mdf-maroc' => [
+                'title' => 'MDF wood prices in Morocco',
+                'intro' => 'How much does an MDF board cost in Morocco? Indicative prices by type and thickness, what changes the price, and how the final price of a wardrobe, dressing or TV unit is worked out before any work starts.',
+                'price-note' => 'These are indicative prices, starting from the ranges in the table. The final price depends on measurements, finish and accessories, and is confirmed in a free written quote by phone or WhatsApp before any work starts — no surprises.',
+                'sections' => [
+                    [
+                        'title' => 'What is MDF and what is it used for?',
+                        'text' => 'MDF is a board made of compressed wood fibres with a smooth surface, used for made-to-measure furniture: wardrobes, dressings, TV units, wall cladding and desks. It is cut exactly to size, which is why the price is worked out on the project, not just on the board.',
+                    ],
+                    [
+                        'title' => 'What changes the board price?',
+                        'text' => 'Three things: the type (raw, melamine, wood decor, moisture-resistant HMR, lacquered), the thickness (18 mm is the most used for furniture, thin 6 mm for furniture backs) and the finish. Melamine is ready to use, raw needs painting, lacquered is smoother and pricier.',
+                    ],
+                    [
+                        'title' => 'From board to furniture: what else is added?',
+                        'text' => 'The board price is only the start. The full furniture price also includes cutting to size, ABS edge banding, hinges and accessories, labour, delivery and installation. In our quote every line is itemised, and the 50% deposit covers only the material and cutting, because MDF cut to measure cannot be returned.',
+                    ],
+                ],
+                'price-table' => [
+                    'title' => 'Indicative MDF price table (122×244 cm board)',
+                    'headers' => ['Type', 'Specification', 'Indicative price'],
+                    'rows' => [
+                        ['Raw MDF 18 mm', '122×244 cm board, ready to paint', '275 – 480 DH'],
+                        ['White melamine MDF 18 mm', '122×244 cm board, ready to use', '460 – 750 DH'],
+                        ['Wood-decor melamine MDF 18 mm', '122×244 cm board, oak or walnut look', '590 – 960 DH'],
+                        ['Moisture-resistant HMR MDF 18 mm', '122×244 cm board, kitchen and bathroom', '715 – 1,090 DH'],
+                        ['Lacquered MDF 18 mm', 'Smooth finish, depending on colour', 'On quote'],
+                        ['Thin MDF 6 mm', '122×244 cm board, furniture backs', '110 – 220 DH'],
+                        ['Cutting + ABS edge banding', 'Cut to size, per linear metre', '28 – 75 DH/m'],
+                    ],
+                ],
+                'faq' => [
+                    [
+                        'q' => 'How much is a 122×244 MDF board?',
+                        'a' => 'Depending on the type: raw 18 mm from about 275 to 480 DH, white melamine from 460 to 750 DH, wood decor from 590 to 960 DH, moisture-resistant HMR from 715 to 1,090 DH. Thin 6 mm board runs from 110 to 220 DH. These are indicative prices; the final price is confirmed in the written quote.',
+                    ],
+                    [
+                        'q' => 'Is MDF suitable for kitchens and bathrooms?',
+                        'a' => 'Ordinary MDF absorbs water and swells with humidity. For kitchens and bathrooms we work with moisture-resistant HMR, slightly pricier but durable. During the visit we tell you what suits each room before any payment.',
+                    ],
+                    [
+                        'q' => 'What is the difference between raw, melamine and lacquered?',
+                        'a' => 'Raw has no finish and needs painting. Melamine has a ready-to-use surface, is hard-wearing and cheaper — it is the most requested. Lacquered gives a smooth, more elegant finish, priced by colour and measurements. We show you samples before you decide.',
+                    ],
+                    [
+                        'q' => 'Does the board price include cutting and installation?',
+                        'a' => 'No. The board is separate; cutting and ABS edge banding are charged per linear metre (about 28 to 75 DH/m), plus hinges, labour, delivery and installation. Everything is itemised in the written quote, and the 50% deposit covers only material and cutting.',
+                    ],
+                    [
+                        'q' => 'How do I get the final price for my project?',
+                        'a' => 'Send us the measurements and photos on WhatsApp at 0664880065, or book a free visit: we measure at your home and give you a free written quote within 24 hours, covering material, cutting, accessories, installation and timing.',
+                    ],
+                ],
+                'cities-title' => 'Prices by city',
+                'cities-text' => 'The table prices are based on Casablanca. We also work in Rabat, Salé, Temara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kenitra and Khemisset — delivery and travel can change the total slightly depending on the city and project size, and that shows clearly in the quote before work starts.',
+                'whatsapp-message' => 'Hello, I would like the price of an MDF job (wardrobe / dressing / TV unit). Here are the measurements and photos:',
+            ],
         ],
         'pages' => [
             'how-it-works' => [
@@ -699,6 +756,10 @@ return [
                 'prix-puits-maroc' => [
                     'title' => 'Well repair prices in Morocco (2026)',
                     'description' => 'Well repair from 500 DH, pump installation from 800 DH in Casablanca. Book a visit, written quote within 24 hours.',
+                ],
+                'prix-mdf-maroc' => [
+                    'title' => 'MDF wood prices in Morocco (2026) | 18 mm board from 275 DH',
+                    'description' => 'Price of a 122×244 MDF board in Morocco: raw from 275 DH, white melamine from 460 DH, HMR from 715 DH. Indicative prices and a free written quote in Casablanca.',
                 ],
             ],
             'catalogues' => [
