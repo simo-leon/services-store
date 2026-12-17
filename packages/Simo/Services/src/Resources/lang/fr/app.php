@@ -612,6 +612,63 @@ return [
                     ],
                 ],
             ],
+            'prix-mdf-maroc' => [
+                'title' => 'Prix du bois MDF au Maroc',
+                'intro' => 'Combien coûte un panneau MDF au Maroc ? Les prix indicatifs selon le type et l’épaisseur, ce qui fait varier le prix, et comment le prix final d’un placard, d’un dressing ou d’un meuble TV est calculé avant de commencer.',
+                'price-note' => 'Ces prix sont indicatifs, à partir des fourchettes du tableau. Le prix final dépend des mesures, de la finition et des accessoires, et il est confirmé dans un devis écrit gratuit, par téléphone ou WhatsApp, avant tout début de travaux — sans surprise.',
+                'sections' => [
+                    [
+                        'title' => 'C’est quoi le MDF, et à quoi il sert ?',
+                        'text' => 'Le MDF est un panneau de fibres de bois compressées, à la surface lisse, utilisé pour le mobilier sur mesure : placards, dressings, meubles TV, habillages muraux et bureaux. Il se découpe exactement aux mesures, c’est pourquoi le prix se calcule sur le projet, pas seulement sur le panneau.',
+                    ],
+                    [
+                        'title' => 'Qu’est-ce qui fait varier le prix du panneau ?',
+                        'text' => 'Trois choses : le type (brut, mélaminé, décor bois, hydrofuge HMR, laqué), l’épaisseur (18 mm est la plus utilisée pour le mobilier, 6 mm pour les fonds de meubles) et la finition. Le mélaminé est prêt à l’emploi, le brut demande une peinture, le laqué est plus doux et plus cher.',
+                    ],
+                    [
+                        'title' => 'Du panneau au meuble : qu’est-ce qui s’ajoute ?',
+                        'text' => 'Le prix du panneau n’est que le début. Le prix complet du meuble comprend aussi la découpe sur mesure, les chants ABS, les charnières et accessoires, la main-d’œuvre, la livraison et la pose. Dans notre devis, chaque ligne est détaillée, et l’acompte de 50 % ne concerne que la matière et la découpe, car un MDF découpé sur mesure ne peut pas être repris.',
+                    ],
+                ],
+                'price-table' => [
+                    'title' => 'Tableau des prix indicatifs du MDF (panneau 122×244 cm)',
+                    'headers' => ['Type', 'Caractéristiques', 'Prix indicatif'],
+                    'rows' => [
+                        ['MDF brut 18 mm', 'Panneau 122×244 cm, prêt à peindre', '275 – 480 DH'],
+                        ['MDF mélaminé blanc 18 mm', 'Panneau 122×244 cm, prêt à l’emploi', '460 – 750 DH'],
+                        ['MDF mélaminé décor bois 18 mm', 'Panneau 122×244 cm, aspect chêne ou noyer', '590 – 960 DH'],
+                        ['MDF hydrofuge HMR 18 mm', 'Panneau 122×244 cm, cuisine et salle de bain', '715 – 1 090 DH'],
+                        ['MDF laqué 18 mm', 'Finition lisse, selon la couleur', 'Sur devis'],
+                        ['MDF fin 6 mm', 'Panneau 122×244 cm, fonds de meubles', '110 – 220 DH'],
+                        ['Découpe + chants ABS', 'Sur mesure, au mètre linéaire', '28 – 75 DH/m'],
+                    ],
+                ],
+                'faq' => [
+                    [
+                        'q' => 'Combien coûte un panneau MDF 122×244 ?',
+                        'a' => 'Selon le type : brut 18 mm de 275 à 480 DH environ, mélaminé blanc de 460 à 750 DH, décor bois de 590 à 960 DH, hydrofuge HMR de 715 à 1 090 DH. Le panneau fin 6 mm va de 110 à 220 DH. Ce sont des prix indicatifs, le prix final est confirmé dans le devis écrit.',
+                    ],
+                    [
+                        'q' => 'Le MDF convient-il à la cuisine et à la salle de bain ?',
+                        'a' => 'Le MDF ordinaire absorbe l’eau et gonfle avec l’humidité. Pour la cuisine et la salle de bain, nous travaillons en HMR hydrofuge, un peu plus cher mais durable. Lors de la visite, nous vous disons ce qui convient à chaque pièce avant tout paiement.',
+                    ],
+                    [
+                        'q' => 'Quelle différence entre brut, mélaminé et laqué ?',
+                        'a' => 'Le brut n’a pas de finition et demande une peinture. Le mélaminé a une couche prête à l’emploi, solide et moins chère : c’est le plus demandé. Le laqué offre une finition lisse et plus élégante, avec un prix selon la couleur et les mesures. Nous vous montrons les échantillons avant de décider.',
+                    ],
+                    [
+                        'q' => 'Le prix du panneau inclut-il la découpe et la pose ?',
+                        'a' => 'Non. Le panneau est à part, la découpe et les chants ABS se comptent au mètre linéaire (de 28 à 75 DH/m environ), auxquels s’ajoutent les charnières, la main-d’œuvre, la livraison et la pose. Tout est détaillé dans le devis écrit, et l’acompte de 50 % ne concerne que la matière et la découpe.',
+                    ],
+                    [
+                        'q' => 'Comment obtenir le prix final de mon projet ?',
+                        'a' => 'Envoyez-nous les mesures et les photos sur WhatsApp au 0664880065, ou réservez une visite gratuite : nous prenons les mesures chez vous et vous remettons un devis écrit gratuit sous 24 h, avec matière, découpe, accessoires, pose et délai.',
+                    ],
+                ],
+                'cities-title' => 'Les prix selon la ville',
+                'cities-text' => 'Les prix du tableau sont basés sur Casablanca. Nous intervenons aussi à Rabat, Salé, Témara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kénitra et Khémisset — la livraison et le déplacement peuvent faire varier légèrement le total selon la ville et la taille du projet, et cela apparaît clairement dans le devis avant le début des travaux.',
+                'whatsapp-message' => 'Bonjour, je veux connaître le prix d’un travail en MDF (placard / dressing / meuble TV). Voici les mesures et les photos :',
+            ],
         ],
         'pages' => [
             'how-it-works' => [
@@ -784,6 +841,10 @@ return [
                 'prix-puits-maroc' => [
                     'title' => 'Prix réparation puits au Maroc (2026)',
                     'description' => 'Réparation de puits à partir de 500 DH, installation de pompe à partir de 800 DH à Casablanca. Réservez une visite, devis écrit en 24 h.',
+                ],
+                'prix-mdf-maroc' => [
+                    'title' => 'Prix du bois MDF au Maroc (2026) | Panneau 18 mm dès 275 DH',
+                    'description' => 'Prix d’un panneau MDF 122×244 au Maroc : brut dès 275 DH, mélaminé blanc dès 460 DH, HMR dès 715 DH. Prix indicatifs et devis écrit gratuit à Casablanca.',
                 ],
             ],
             'catalogues' => [

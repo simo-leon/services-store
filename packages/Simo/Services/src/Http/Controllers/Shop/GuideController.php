@@ -2,13 +2,15 @@
 
 namespace Simo\Services\Http\Controllers\Shop;
 
+use Simo\Services\Repositories\CityPageRepository;
 use Simo\Services\Repositories\ServiceRepository;
 use Webkul\Shop\Http\Controllers\Controller;
 
 class GuideController extends Controller
 {
     public function __construct(
-        protected ServiceRepository $serviceRepository
+        protected ServiceRepository $serviceRepository,
+        protected CityPageRepository $cityPageRepository
     ) {}
 
     public function show(string $slug)
@@ -24,6 +26,7 @@ class GuideController extends Controller
             'prix-maintenance-maroc',
             'prix-piscine-maroc',
             'prix-puits-maroc',
+            'prix-mdf-maroc',
         ];
 
         if (! in_array($slug, $guides, true)) {
@@ -33,6 +36,7 @@ class GuideController extends Controller
         $category = match ($slug) {
             'prix-electricien-maroc' => 'electricite',
             'prix-placard-dressing-maroc' => 'mdf',
+            'prix-mdf-maroc' => 'mdf',
             'prix-salon-marocain-maroc' => 'salon',
             'prix-climatisation-maroc' => 'climatisation',
             'prix-design-maison-maroc' => 'design',
@@ -52,6 +56,7 @@ class GuideController extends Controller
             'tableServices' => $tableServices,
             'category' => $category,
             'allGuides' => $guides,
+            'cities' => $this->cityPageRepository->getAllActiveOrdered(),
         ]);
     }
 }
