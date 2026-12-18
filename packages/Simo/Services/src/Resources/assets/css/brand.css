@@ -401,7 +401,7 @@ img[src*="squidlux-logo"] {
 }
 
 .bg-gradient-to-t {
-    background-image: linear-gradient(to top, var(--tw-gradient-stops));
+    background-image: none;
 }
 
 .from-black\/80 {
@@ -1079,4 +1079,883 @@ div:has(> .simo-buy-now) {
     .simo-category-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+}
+
+/* ==========================================================================
+   Squidlux black + volt neon + big 3D (Simo, 2026-12-18)
+   Same concept, motion and lightness as next.casajemla.com:
+   bg #0a0a0a, panels #141414/#1c1c1c, borders #2a2a2a,
+   volt #ccff00 (CTA, prices, key headings, glow),
+   cyan #00e5ff small accents only, text #ffffff/#a3a3a3.
+   NO gradients anywhere. CSS 3D only, no libraries.
+   ========================================================================== */
+
+:root {
+    --squidlux-navy: #0a0a0a;
+    --squidlux-amber: #ccff00;
+    --squidlux-amber-dark: #ccff00;
+    --sql-bg: #0a0a0a;
+    --sql-panel: #141414;
+    --sql-panel-2: #1c1c1c;
+    --sql-border: #2a2a2a;
+    --sql-volt: #ccff00;
+    --sql-cyan: #00e5ff;
+    --sql-text: #ffffff;
+    --sql-muted: #a3a3a3;
+    --sql-glow: 0 0 24px rgba(204, 255, 0, .45);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--sql-bg) !important;
+    color: var(--sql-text);
+    font-size: 17px;
+    overflow-x: hidden;
+}
+
+::selection {
+    background-color: var(--sql-volt);
+    color: #0a0a0a;
+}
+
+[class*="bg-gradient"] {
+    background-image: none !important;
+}
+
+/* --- Core surface / text utility remap (light theme -> neon dark) --- */
+.bg-white,
+.dark\:bg-gray-800,
+.dark\:bg-gray-900 {
+    background-color: var(--sql-panel) !important;
+}
+
+.bg-gray-50,
+.bg-gray-100,
+.bg-amber-50,
+.bg-amber-100,
+.bg-green-50,
+.bg-blue-100 {
+    background-color: var(--sql-panel-2) !important;
+}
+
+.bg-gray-900 {
+    background-color: var(--sql-panel-2) !important;
+}
+
+.bg-lightOrange,
+.bg-\[\#F1EADF\] {
+    background-color: var(--sql-panel) !important;
+}
+
+.text-gray-900,
+.text-gray-800,
+.text-zinc-900,
+.dark\:text-white {
+    color: var(--sql-text) !important;
+}
+
+.text-gray-700,
+.text-gray-600,
+.text-gray-500,
+.text-zinc-600,
+.text-zinc-500,
+.dark\:text-gray-300,
+.dark\:text-gray-400 {
+    color: var(--sql-muted) !important;
+}
+
+.text-gray-100,
+.text-gray-200 {
+    color: var(--sql-text) !important;
+}
+
+.border-gray-100,
+.border-gray-200,
+.border-gray-300,
+.border-amber-200,
+.border-green-200,
+.dark\:border-gray-600,
+.dark\:border-gray-700,
+.ring-gray-300 {
+    border-color: var(--sql-border) !important;
+    --tw-ring-color: var(--sql-border);
+}
+
+.text-amber-600,
+.text-amber-400,
+.text-amber-700,
+.text-amber-800,
+.text-green-800,
+.text-blue-800 {
+    color: var(--sql-volt) !important;
+}
+
+.border-\[\#e9decc\] {
+    border-color: var(--sql-border) !important;
+}
+
+h1, h2, h3 {
+    line-height: 1.3;
+}
+
+a {
+    transition: color .2s ease;
+}
+
+a:hover {
+    color: var(--sql-volt);
+}
+
+/* --- Buttons: volt CTA, black text, glow (same feel as next front) --- */
+.bg-amber-500,
+.simo-header-book,
+.simo-buy-now,
+.primary-button {
+    background-color: var(--sql-volt) !important;
+    border-color: var(--sql-volt) !important;
+    color: #0a0a0a !important;
+    font-weight: 800;
+    box-shadow: var(--sql-glow);
+    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+
+.bg-amber-500:hover,
+.hover\:bg-amber-600:hover,
+.simo-header-book:hover,
+.simo-buy-now:hover,
+.primary-button:hover {
+    background-color: var(--sql-volt) !important;
+    color: #0a0a0a !important;
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+}
+
+.secondary-button {
+    background-color: var(--sql-panel-2) !important;
+    border: 1.5px solid var(--sql-border) !important;
+    color: var(--sql-text) !important;
+    font-weight: 800;
+}
+
+.secondary-button:hover {
+    border-color: var(--sql-volt) !important;
+    color: var(--sql-volt) !important;
+}
+
+.bg-green-600,
+.hover\:bg-green-700:hover {
+    background-color: var(--sql-volt) !important;
+    color: #0a0a0a !important;
+}
+
+.accent-amber-500 {
+    accent-color: var(--sql-volt);
+}
+
+/* --- Header / footer --- */
+header {
+    background-color: var(--sql-bg) !important;
+    border-bottom: 1px solid var(--sql-border);
+    color: var(--sql-text);
+}
+
+header a,
+header button,
+header span,
+header p {
+    color: var(--sql-text);
+}
+
+header a:hover {
+    color: var(--sql-volt);
+}
+
+header input[type="text"],
+header input[type="search"] {
+    background-color: var(--sql-panel-2) !important;
+    border: 1px solid var(--sql-border) !important;
+    color: var(--sql-text) !important;
+    border-radius: 999px;
+}
+
+header input::placeholder {
+    color: var(--sql-muted);
+}
+
+footer {
+    background-color: var(--sql-bg) !important;
+    border-top: 1px solid var(--sql-border);
+    color: var(--sql-muted);
+}
+
+footer a,
+footer p,
+footer li,
+footer span {
+    color: var(--sql-muted);
+}
+
+footer a:hover {
+    color: var(--sql-volt);
+}
+
+footer p[role="heading"],
+footer h2,
+footer h3,
+footer h4 {
+    color: var(--sql-text) !important;
+}
+
+/* --- Cards: panels, volt hover lift --- */
+.simo-catalogue-item > article,
+section a.rounded-xl,
+section div.rounded-xl,
+section a.rounded-lg,
+section div.rounded-lg {
+    background-color: var(--sql-panel);
+    border: 1px solid var(--sql-border);
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+section a.rounded-xl:hover,
+section a.rounded-lg:hover {
+    transform: translateY(-4px);
+    border-color: var(--sql-volt);
+    box-shadow: 0 0 26px rgba(204, 255, 0, .25);
+}
+
+.simo-carousel-btn {
+    background-color: var(--sql-panel-2);
+    border-color: var(--sql-border);
+    color: var(--sql-text);
+}
+
+.simo-carousel-btn:hover {
+    border-color: var(--sql-volt);
+    color: var(--sql-volt);
+}
+
+/* Prices big volt wherever the shop theme renders them */
+.text-navyBlue {
+    color: var(--sql-volt) !important;
+}
+
+.bg-navyBlue {
+    background-color: var(--sql-panel) !important;
+}
+
+/* --- Forms: big readable fields, big tap targets --- */
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+input[type="password"],
+select,
+textarea {
+    background-color: var(--sql-panel-2) !important;
+    border: 1.5px solid var(--sql-border) !important;
+    color: var(--sql-text) !important;
+    font-size: 16px !important;
+    min-height: 54px;
+    border-radius: 14px !important;
+    padding: .8rem 1rem !important;
+}
+
+textarea {
+    min-height: 110px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none !important;
+    border-color: var(--sql-volt) !important;
+    box-shadow: 0 0 0 3px rgba(204, 255, 0, .25) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--sql-muted);
+}
+
+label {
+    color: var(--sql-text) !important;
+    font-size: 1rem !important;
+}
+
+button[type="submit"] {
+    min-height: 56px;
+    font-size: 1.05rem !important;
+}
+
+.file\:bg-gray-900::file-selector-button {
+    background-color: var(--sql-volt);
+    color: #0a0a0a;
+    font-weight: 800;
+}
+
+/* --- WhatsApp float: volt --- */
+.simo-whatsapp-float-button {
+    background-color: var(--sql-volt);
+    box-shadow: var(--sql-glow);
+}
+
+.simo-whatsapp-float-button:hover {
+    background-color: var(--sql-volt);
+    transform: translateY(-2px) scale(1.03);
+}
+
+.simo-whatsapp-float-button svg path {
+    fill: #0a0a0a;
+}
+
+.simo-whatsapp-teaser {
+    background-color: var(--sql-panel);
+    border-color: var(--sql-border);
+}
+
+.simo-whatsapp-teaser-link {
+    color: var(--sql-text);
+    font-size: 14px;
+}
+
+.simo-whatsapp-teaser-link:hover {
+    color: var(--sql-volt);
+}
+
+.simo-whatsapp-teaser-close {
+    background-color: var(--sql-panel-2);
+    color: var(--sql-muted);
+}
+
+.simo-whatsapp-success {
+    background-color: var(--sql-volt);
+    color: #0a0a0a;
+    font-weight: 800;
+    box-shadow: var(--sql-glow);
+}
+
+.simo-whatsapp-success:hover {
+    background-color: var(--sql-volt);
+    color: #0a0a0a;
+}
+
+/* --- Offer marquee (same 30s as next front) --- */
+.simo-offerbar {
+    background-color: var(--sql-volt);
+    color: #0a0a0a;
+    overflow: hidden;
+    font-weight: 900;
+    font-size: .95rem;
+    border-radius: 999px;
+    margin-bottom: 1.2rem;
+}
+
+.simo-offerbar-track {
+    display: flex;
+    gap: 2.6rem;
+    width: max-content;
+    padding: .5rem 0;
+    animation: simo-marquee 30s linear infinite;
+}
+
+.simo-offerbar-track span {
+    white-space: nowrap;
+}
+
+@keyframes simo-marquee {
+    to { transform: translateX(50%); }
+}
+
+[dir="ltr"] .simo-offerbar-track {
+    animation-name: simo-marquee-ltr;
+}
+
+@keyframes simo-marquee-ltr {
+    to { transform: translateX(-50%); }
+}
+
+/* --- Scroll reveal (same .7s as next front) --- */
+.simo-reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity .7s ease, transform .7s cubic-bezier(.2, .8, .2, 1);
+}
+
+.simo-reveal.in {
+    opacity: 1;
+    transform: none;
+}
+
+.no-js .simo-reveal,
+.simo-reveal.no-anim {
+    opacity: 1;
+    transform: none;
+}
+
+/* ==========================================================================
+   HERO 3D hologram — exact motion of next.casajemla.com
+   stage 560/460px, perspective 1400px, radius 228/136px,
+   8 cards 128/88px, spinY 36s, tilt rotateY 14deg / rotateX 9deg,
+   rings + beam + base glow + particles + bobbing chips.
+   ========================================================================== */
+.simo-neon-hero {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--sql-bg);
+    border: 1px solid var(--sql-border);
+    border-radius: 32px;
+    padding: 2.2rem 1.4rem 2.6rem;
+}
+
+.simo-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+    align-items: center;
+}
+
+@media (min-width: 1024px) {
+    .simo-hero-grid {
+        grid-template-columns: 1.02fr 1fr;
+        min-height: 560px;
+    }
+}
+
+.simo-hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    background-color: var(--sql-panel);
+    color: var(--sql-cyan);
+    border: 1px solid rgba(0, 229, 255, .5);
+    padding: .4rem .95rem;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: .95rem;
+}
+
+.simo-hero-kicker .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--sql-cyan);
+    box-shadow: 0 0 12px var(--sql-cyan);
+    animation: simo-pulse 1.6s infinite;
+}
+
+@keyframes simo-pulse {
+    50% { opacity: .35; }
+}
+
+.simo-hero-title {
+    font-size: clamp(2.3rem, 5.6vw, 4.1rem);
+    font-weight: 900;
+    line-height: 1.25;
+    color: var(--sql-text);
+    margin: .8rem 0;
+}
+
+.simo-hero-title .hl {
+    color: var(--sql-volt);
+    text-shadow: 0 0 28px rgba(204, 255, 0, .55);
+}
+
+.simo-hero-lead {
+    color: var(--sql-muted);
+    font-size: 1.15rem;
+    line-height: 1.9;
+    max-width: 540px;
+}
+
+.simo-hero-cta {
+    display: flex;
+    gap: .8rem;
+    flex-wrap: wrap;
+    margin: 1.5rem 0 1.2rem;
+}
+
+.simo-btn-volt,
+.simo-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    font-weight: 900;
+    font-size: 1.05rem;
+    border-radius: 999px;
+    padding: .95rem 1.9rem;
+    min-height: 56px;
+    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+
+.simo-btn-volt {
+    background-color: var(--sql-volt);
+    color: #0a0a0a !important;
+    box-shadow: var(--sql-glow);
+}
+
+.simo-btn-volt:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+    color: #0a0a0a !important;
+}
+
+.simo-btn-ghost {
+    background-color: var(--sql-panel-2);
+    color: var(--sql-text) !important;
+    border: 1.5px solid var(--sql-border);
+}
+
+.simo-btn-ghost:hover {
+    border-color: var(--sql-volt);
+    color: var(--sql-volt) !important;
+    transform: translateY(-2px);
+}
+
+.simo-hero-note {
+    color: var(--sql-muted);
+    font-size: 1rem;
+}
+
+.simo-hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 1.6rem;
+    flex-wrap: wrap;
+}
+
+.simo-hero-stats b {
+    font-size: 1.6rem;
+    color: var(--sql-volt);
+    text-shadow: 0 0 18px rgba(204, 255, 0, .5);
+    display: block;
+}
+
+.simo-hero-stats small {
+    color: var(--sql-muted);
+    font-weight: 700;
+    font-size: .95rem;
+}
+
+/* hologram stage */
+.simo-holo {
+    position: relative;
+    height: 560px;
+    perspective: 1400px;
+    --radius: 228px;
+    background-color: var(--sql-panel);
+    border: 1px solid var(--sql-border);
+    border-radius: 32px;
+    box-shadow: inset 0 0 60px rgba(0, 0, 0, .6);
+    overflow: hidden;
+}
+
+.simo-holo-tilt {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transition: transform .35s ease-out;
+}
+
+.simo-holo-cylinder {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+    animation: simo-spin-y 36s linear infinite;
+}
+
+.simo-holo:hover .simo-holo-cylinder {
+    animation-play-state: paused;
+}
+
+@keyframes simo-spin-y {
+    from { transform: rotateY(0); }
+    to { transform: rotateY(360deg); }
+}
+
+.simo-holo-card {
+    position: absolute;
+    width: 128px;
+    margin: -92px 0 0 -64px;
+    padding: .55rem;
+    border-radius: 16px;
+    background-color: var(--sql-panel-2);
+    border: 1px solid var(--sql-volt);
+    box-shadow: 0 0 26px rgba(204, 255, 0, .35);
+    color: var(--sql-text);
+    text-align: center;
+    backface-visibility: hidden;
+    display: block;
+}
+
+.simo-holo-card:hover {
+    color: var(--sql-text);
+}
+
+.simo-holo-card img {
+    width: 100%;
+    height: 82px;
+    object-fit: cover;
+    border-radius: 11px;
+    display: block;
+}
+
+.simo-holo-card .hc-name {
+    font-size: .8rem;
+    font-weight: 800;
+    line-height: 1.4;
+    margin: .45rem 0 .15rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.2em;
+}
+
+.simo-holo-card .hc-count {
+    font-weight: 900;
+    color: var(--sql-volt);
+    font-size: .95rem;
+}
+
+.simo-holo-rings {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    transform-style: preserve-3d;
+    pointer-events: none;
+}
+
+.simo-ring {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border-radius: 50%;
+    border: 2px solid rgba(204, 255, 0, .7);
+    transform: translate(-50%, -50%) rotateX(76deg);
+    box-shadow: 0 0 30px rgba(204, 255, 0, .35), inset 0 0 30px rgba(204, 255, 0, .15);
+}
+
+.simo-ring.r1 { width: 390px; height: 390px; }
+.simo-ring.r2 {
+    width: 490px;
+    height: 490px;
+    border-color: rgba(0, 229, 255, .45);
+    animation: simo-ring-pulse 3.2s ease-in-out infinite;
+}
+.simo-ring.r3 {
+    width: 290px;
+    height: 290px;
+    border-style: dashed;
+    border-color: rgba(204, 255, 0, .55);
+}
+
+@keyframes simo-ring-pulse {
+    50% { box-shadow: 0 0 55px rgba(0, 229, 255, .45), inset 0 0 45px rgba(0, 229, 255, .2); }
+}
+
+.simo-holo-beam {
+    position: absolute;
+    left: 50%;
+    top: 8%;
+    width: 300px;
+    height: 78%;
+    transform: translateX(-50%);
+    background-color: rgba(204, 255, 0, .05);
+    clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
+    pointer-events: none;
+}
+
+.simo-holo-base {
+    position: absolute;
+    left: 50%;
+    bottom: 4%;
+    width: 440px;
+    height: 74px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background-color: rgba(204, 255, 0, .28);
+    filter: blur(18px);
+    pointer-events: none;
+}
+
+.simo-particle {
+    position: absolute;
+    border-radius: 50%;
+    background-color: var(--sql-cyan);
+    box-shadow: 0 0 10px var(--sql-cyan);
+    animation: simo-float-up linear infinite;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes simo-float-up {
+    0% { transform: translateY(30px); opacity: 0; }
+    18% { opacity: .95; }
+    100% { transform: translateY(-330px); opacity: 0; }
+}
+
+.simo-chip-float {
+    position: absolute;
+    z-index: 3;
+    background-color: rgba(20, 20, 20, .92);
+    border: 1px solid var(--sql-border);
+    color: var(--sql-text);
+    font-weight: 900;
+    font-size: .95rem;
+    padding: .55rem 1rem;
+    border-radius: 999px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .4);
+    animation: simo-bob 3.6s ease-in-out infinite;
+}
+
+.simo-chip-a { top: 9%; inset-inline-start: 2%; }
+.simo-chip-b { bottom: 13%; inset-inline-end: 1%; animation-delay: 1.2s; }
+.simo-chip-c { bottom: 30%; inset-inline-start: 1%; animation-delay: .6s; }
+
+@keyframes simo-bob {
+    50% { transform: translateY(-11px); }
+}
+
+@media (max-width: 767px) {
+    .simo-neon-hero {
+        padding: 1.6rem 1rem 2rem;
+        text-align: center;
+    }
+
+    .simo-hero-lead {
+        margin-inline: auto;
+    }
+
+    .simo-hero-cta,
+    .simo-hero-stats {
+        justify-content: center;
+    }
+
+    .simo-holo {
+        height: 460px;
+        --radius: 136px;
+    }
+
+    .simo-holo-card {
+        width: 88px;
+        margin: -68px 0 0 -44px;
+        padding: .45rem;
+    }
+
+    .simo-holo-card img { height: 58px; }
+    .simo-holo-card .hc-name { font-size: .72rem; }
+    .simo-holo-card .hc-count { font-size: .85rem; }
+    .simo-ring.r1 { width: 240px; height: 240px; }
+    .simo-ring.r3 { width: 175px; height: 175px; }
+    .simo-holo-base { width: 300px; }
+    .simo-chip-c { display: none; }
+}
+
+/* Price guides prominent strip */
+.simo-guides-strip {
+    margin-top: 2.2rem;
+    background-color: var(--sql-panel);
+    border: 1px solid var(--sql-volt);
+    border-radius: 24px;
+    padding: 1.4rem;
+    box-shadow: 0 0 26px rgba(204, 255, 0, .18);
+}
+
+.simo-guides-strip h2 {
+    color: var(--sql-volt);
+    font-size: 1.5rem;
+    font-weight: 900;
+}
+
+.simo-guides-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .7rem;
+    margin-top: 1rem;
+}
+
+.simo-guides-chips a {
+    background-color: var(--sql-panel-2);
+    border: 1px solid var(--sql-border);
+    color: var(--sql-text);
+    font-weight: 800;
+    font-size: 1rem;
+    padding: .7rem 1.1rem;
+    border-radius: 999px;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    transition: transform .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.simo-guides-chips a:hover {
+    border-color: var(--sql-volt);
+    color: var(--sql-volt);
+    transform: translateY(-2px);
+}
+
+/* Section headings volt accent bar */
+.simo-section-title {
+    position: relative;
+    padding-inline-start: 1rem;
+}
+
+.simo-section-title::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: .15em;
+    bottom: .15em;
+    width: 5px;
+    border-radius: 999px;
+    background-color: var(--sql-volt);
+    box-shadow: var(--sql-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .simo-holo-cylinder,
+    .simo-offerbar-track,
+    .simo-chip-float,
+    .simo-particle,
+    .simo-ring.r2,
+    .simo-hero-kicker .dot {
+        animation: none !important;
+    }
+
+    .simo-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .simo-holo-tilt {
+        transition: none;
+    }
+}
+
+.simo-price {
+    color: var(--sql-volt);
+    text-shadow: 0 0 18px rgba(204, 255, 0, .35);
+}
+
+.simo-holo-card,
+.simo-btn-volt,
+.simo-btn-ghost,
+.simo-guides-chips a,
+.simo-chip-float {
+    text-decoration: none !important;
 }
