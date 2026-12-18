@@ -2451,3 +2451,87 @@ header img[src*="squidlux-logo"] {
         min-width: 377px;
     }
 }
+
+/* --- Header search bigger (Simo, 2026-12-18: "kabr chwiya lcase dyal
+   recherche"): the fit-tiers above had squeezed the box to 110-210px,
+   truncating the placeholder and crowding the icon over the text.
+   Widen ~45-55% per tier (the 25% smaller logo freed room; nav gaps
+   trimmed a touch to compensate), taller input, explicit inline
+   padding so the icon never overlaps text in RTL or LTR. Hidden
+   <=1150px as before; mobile header search untouched/full-width. --- */
+header form.max-w-\[445px\] {
+    width: 445px;
+    max-width: 445px;
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+header form.max-w-\[445px\] input[type="text"] {
+    height: 50px;
+    padding-inline-start: 3rem !important;
+    padding-inline-end: 1.25rem !important;
+    font-size: 0.875rem;
+}
+
+header form.max-w-\[445px\] .icon-search {
+    inset-inline-start: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+@media (max-width: 2200px) {
+    header form.max-w-\[445px\] {
+        width: 300px;
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 1700px) {
+    header form.max-w-\[445px\] {
+        width: 215px;
+        max-width: 215px;
+    }
+
+    header .min-h-\[78px\] > div:first-child,
+    header .min-h-\[78px\] > div:last-child {
+        column-gap: 0.625rem;
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1500px) {
+    header form.max-w-\[445px\] {
+        width: 170px;
+        max-width: 170px;
+    }
+
+    header .uppercase {
+        padding-left: 0.3rem;
+        padding-right: 0.3rem;
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1350px) {
+    header form.max-w-\[445px\] {
+        width: 150px;
+        max-width: 150px;
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1150px) {
+    header form.max-w-\[445px\] {
+        display: none;
+    }
+}
+
+@media (max-width: 1023px) {
+    /* Mobile search is already full-width; just keep the icon clear. */
+    header form input[type="text"] {
+        height: 48px;
+        padding-inline-start: 3rem !important;
+        padding-inline-end: 1rem !important;
+    }
+
+    header form .icon-search {
+        inset-inline-start: 1rem;
+    }
+}
