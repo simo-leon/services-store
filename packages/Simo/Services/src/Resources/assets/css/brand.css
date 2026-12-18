@@ -2535,3 +2535,28 @@ header form.max-w-\[445px\] .icon-search {
         inset-inline-start: 1rem;
     }
 }
+
+/* --- Unified container width (Simo, 2026-12-18) -------------------------
+   Body sections were capped at max-w-7xl (1280px) while header/footer
+   stretched full-bleed with px-[60px], so at wide/zoomed-out screens the
+   page looked like a narrow column between stretched bars. One rule now:
+   every bar and section aligns to the same 1400px container with the same
+   fluid gutter; bar backgrounds/borders stay full-bleed, only their
+   content edge aligns with the body. */
+:root {
+    --sql-container: 1400px;
+    --sql-gutter: clamp(16px, 3vw, 60px);
+}
+
+main .max-w-7xl,
+main .container {
+    width: 100%;
+    max-width: var(--sql-container) !important;
+    margin-inline: auto;
+    padding-inline: var(--sql-gutter) !important;
+}
+
+body .px-\[60px\],
+footer > div:first-child {
+    padding-inline: max(var(--sql-gutter), calc((100% - var(--sql-container)) / 2 + var(--sql-gutter))) !important;
+}
