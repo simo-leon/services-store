@@ -22,3 +22,33 @@
         }
     })();
 </script>
+
+{{-- Global scroll-reveal: .simo-reveal cards exist on pillar/service
+     pages too, not only the home — without this they stayed
+     opacity:0 forever (black empty pages, 2026-12-18). --}}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var items = document.querySelectorAll('.simo-reveal:not(.in)');
+
+        if (! items.length) {
+            return;
+        }
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || ! ('IntersectionObserver' in window)) {
+            items.forEach(function (item) { item.classList.add('in'); });
+
+            return;
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08 });
+
+        items.forEach(function (item) { observer.observe(item); });
+    });
+</script>

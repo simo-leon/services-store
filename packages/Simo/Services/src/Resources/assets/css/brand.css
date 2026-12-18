@@ -1959,3 +1959,352 @@ button[type="submit"] {
 .simo-chip-float {
     text-decoration: none !important;
 }
+
+/* ==========================================================================
+   Text-visibility fix (Simo, 2026-12-18): "salah alwan lkhotout f les
+   page kamlin" — on /services/electricite the body looked black/empty.
+   Root causes: (1) .simo-reveal cards stayed opacity:0 on every page
+   except the home (the reveal observer only existed there) — fixed by
+   the global observer in brand-head + the CSS fallback below;
+   (2) the hero image overlay was a gradient, killed by the no-gradient
+   rule, leaving white text on a light photo — replaced with a solid
+   dark overlay; (3) core Bagisto light-theme utilities not remapped
+   above (text-black, text-zinc-500, text-gray-300/400, bg-zinc-100,
+   border-zinc-200, ...) rendered dark-on-dark. This section forces
+   readable colors on every page type. No gradients.
+   ========================================================================== */
+
+/* Reveal can never stay invisible, even if JS fails. */
+.simo-reveal {
+    animation: simo-reveal-fallback .7s ease 1.8s forwards;
+}
+
+.simo-reveal.in {
+    animation: none;
+}
+
+@keyframes simo-reveal-fallback {
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Base text: white headings/body, muted secondary. Element rules are
+   low specificity, so utility classes below still win where intended. */
+body {
+    color: var(--sql-text) !important;
+}
+
+h1, h2, h3, h4, h5, h6,
+p, li, td, th, dt, dd, figcaption, blockquote, summary, legend {
+    color: var(--sql-text);
+}
+
+small, .text-xs, .text-sm {
+    color: inherit;
+}
+
+main a:not(.simo-btn-volt):not(.simo-header-book):not(.simo-buy-now):not(.primary-button) {
+    color: var(--sql-text);
+}
+
+main a:hover {
+    color: var(--sql-volt);
+}
+
+/* --- Missing core text utilities -> readable --- */
+.text-black,
+.text-zinc-900, .text-zinc-800, .text-zinc-700,
+.text-slate-900, .text-slate-800, .text-slate-700,
+.text-neutral-900, .text-neutral-800, .text-neutral-700,
+.text-stone-900, .text-stone-800, .text-stone-700,
+.text-gray-950 {
+    color: var(--sql-text) !important;
+}
+
+.text-zinc-500, .text-zinc-600, .text-zinc-400,
+.text-slate-500, .text-slate-600, .text-slate-400,
+.text-neutral-500, .text-neutral-600, .text-neutral-400,
+.text-stone-500, .text-stone-600, .text-stone-400,
+.text-gray-300, .text-gray-400,
+.dark\:text-gray-500 {
+    color: var(--sql-muted) !important;
+}
+
+.text-amber-500, .text-amber-900, .text-yellow-500, .text-yellow-600 {
+    color: var(--sql-volt) !important;
+}
+
+.text-red-500, .text-red-600, .text-red-700, .text-red-800 {
+    color: #ff8a8a !important;
+}
+
+.text-green-500, .text-green-600, .text-green-700 {
+    color: var(--sql-volt) !important;
+}
+
+.text-blue-500, .text-blue-600, .text-blue-700 {
+    color: var(--sql-cyan) !important;
+}
+
+.placeholder-gray-400::placeholder,
+.placeholder-gray-500::placeholder,
+.placeholder-zinc-400::placeholder,
+.placeholder-zinc-500::placeholder {
+    color: var(--sql-muted) !important;
+    opacity: 1;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--sql-muted) !important;
+    opacity: 1;
+}
+
+/* --- Missing core surface utilities -> dark panels --- */
+.bg-black,
+.bg-zinc-50, .bg-zinc-100, .bg-zinc-200,
+.bg-slate-50, .bg-slate-100, .bg-slate-200,
+.bg-neutral-50, .bg-neutral-100, .bg-neutral-200,
+.bg-gray-200, .bg-gray-300,
+.bg-lightOrange {
+    background-color: var(--sql-panel) !important;
+}
+
+.bg-gray-600, .bg-gray-700, .bg-gray-800,
+.bg-zinc-700, .bg-zinc-800, .bg-zinc-900,
+.dark\:bg-gray-700 {
+    background-color: var(--sql-panel-2) !important;
+}
+
+.bg-amber-600, .bg-amber-700, .bg-yellow-500 {
+    background-color: var(--sql-volt) !important;
+    color: #0a0a0a !important;
+}
+
+.bg-red-50, .bg-red-100 {
+    background-color: #2a1414 !important;
+    color: #ffb4b4 !important;
+}
+
+.bg-green-100, .bg-green-900, .bg-green-700 {
+    background-color: var(--sql-panel-2) !important;
+    color: var(--sql-volt) !important;
+}
+
+.bg-blue-50, .bg-blue-400, .bg-blue-500 {
+    background-color: var(--sql-panel-2) !important;
+    color: var(--sql-cyan) !important;
+}
+
+.bg-amber-900, .bg-amber-950 {
+    background-color: var(--sql-panel-2) !important;
+}
+
+/* --- Borders: one readable tone everywhere --- */
+.border-black, .border-white,
+.border-zinc-100, .border-zinc-200, .border-zinc-300,
+.border-slate-200, .border-slate-300, .border-slate-500,
+.border-neutral-200, .border-neutral-300,
+.border-gray-400, .border-gray-500, .border-gray-600, .border-gray-700,
+.border-red-100, .border-red-500, .border-red-700,
+.border-green-700, .border-blue-500,
+.border-amber-300, .border-amber-400, .border-amber-700, .border-amber-800,
+.dark\:border-gray-800 {
+    border-color: var(--sql-border) !important;
+}
+
+.border-navyBlue {
+    border-color: var(--sql-volt) !important;
+}
+
+.divide-gray-200 > :not([hidden]) ~ :not([hidden]),
+.divide-zinc-200 > :not([hidden]) ~ :not([hidden]) {
+    border-color: var(--sql-border) !important;
+}
+
+hr {
+    border-color: var(--sql-border) !important;
+}
+
+/* --- Hero / image overlays: solid dark panel, readable white text --- */
+section.relative > div.absolute.inset-0[class*="bg-gradient"],
+div.relative > div.absolute.inset-0[class*="bg-gradient"],
+.bg-gradient-to-t.from-black\/80 {
+    background-color: rgba(10, 10, 10, .74) !important;
+    background-image: none !important;
+}
+
+section.relative h1,
+section.relative h2,
+section.relative p {
+    text-shadow: 0 2px 14px rgba(0, 0, 0, .85);
+}
+
+/* Cards and panels anywhere (categories, products, guides, cities) */
+article,
+.rounded-xl.border,
+.rounded-lg.border,
+.rounded-2xl.border {
+    border-color: var(--sql-border);
+}
+
+.shadow-sm, .shadow, .shadow-md, .shadow-lg {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .45) !important;
+}
+
+/* --- Tables (price guides, cart, account orders) --- */
+table {
+    color: var(--sql-text);
+}
+
+thead, thead th {
+    background-color: var(--sql-panel-2) !important;
+    color: var(--sql-volt) !important;
+}
+
+tbody td, tbody th {
+    color: var(--sql-text);
+    border-color: var(--sql-border) !important;
+}
+
+tbody tr {
+    border-color: var(--sql-border) !important;
+}
+
+/* --- Breadcrumbs, pagination, tabs --- */
+nav[aria-label="breadcrumb"] a,
+.breadcrumb a {
+    color: var(--sql-muted) !important;
+}
+
+nav[aria-label="breadcrumb"] a:hover,
+.breadcrumb a:hover {
+    color: var(--sql-volt) !important;
+}
+
+[aria-current="page"] {
+    color: var(--sql-volt) !important;
+}
+
+/* --- CMS / prose content (FAQ, guides, legal pages) --- */
+.prose, .prose p, .prose li, .prose td, .prose blockquote {
+    color: var(--sql-text) !important;
+}
+
+.prose h1, .prose h2, .prose h3, .prose h4, .prose strong {
+    color: var(--sql-text) !important;
+}
+
+.prose a {
+    color: var(--sql-volt) !important;
+    text-decoration: underline;
+}
+
+/* --- Forms: selects, options, checkboxes, disabled --- */
+select option {
+    background-color: var(--sql-panel-2);
+    color: var(--sql-text);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--sql-volt);
+    width: 20px;
+    height: 20px;
+}
+
+input:disabled, select:disabled, textarea:disabled, button:disabled {
+    color: var(--sql-muted) !important;
+    opacity: .65;
+}
+
+/* --- Header: logo readable on black, search, menus/drawers --- */
+img[src*="squidlux-logo"] {
+    filter: invert(1) hue-rotate(180deg) brightness(1.15);
+}
+
+header [class*="icon-"],
+header svg {
+    color: var(--sql-text);
+}
+
+header .bg-white,
+header div[class*="shadow"] {
+    background-color: var(--sql-panel) !important;
+    color: var(--sql-text);
+}
+
+header div[class*="shadow"] a,
+header div[class*="shadow"] p,
+header div[class*="shadow"] span {
+    color: var(--sql-text);
+}
+
+header div[class*="shadow"] a:hover {
+    color: var(--sql-volt);
+}
+
+/* Mobile drawer + modals + dropdowns (Vue teleports) */
+.fixed.inset-0 .bg-white,
+[role="dialog"] .bg-white,
+[role="menu"],
+[role="listbox"] {
+    background-color: var(--sql-panel) !important;
+    color: var(--sql-text);
+}
+
+[role="dialog"] p, [role="dialog"] li, [role="dialog"] span,
+[role="menu"] a, [role="menu"] span,
+[role="listbox"] li, [role="listbox"] span {
+    color: var(--sql-text);
+}
+
+[role="menu"] a:hover, [role="listbox"] li:hover {
+    color: var(--sql-volt);
+}
+
+/* Footer logo mark sits on its own light chip already; keep footer text */
+footer .simo-brand-footer p,
+footer .simo-brand-footer span,
+footer .simo-brand-footer li {
+    color: var(--sql-muted);
+}
+
+/* Badges / chips on cards */
+span.rounded-full.bg-amber-500,
+span.rounded-full.bg-amber-600 {
+    background-color: var(--sql-volt) !important;
+    color: #0a0a0a !important;
+    font-weight: 800;
+}
+
+/* Star ratings + prices stay volt */
+.text-amber-500 {
+    color: var(--sql-volt) !important;
+}
+
+/* Scrollbar to match */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--sql-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--sql-panel-2);
+    border: 1px solid var(--sql-border);
+    border-radius: 999px;
+}
+
+/* Links never fall back to browser blue on black. */
+a {
+    color: var(--sql-text);
+}
+
+a:hover {
+    color: var(--sql-volt);
+}
