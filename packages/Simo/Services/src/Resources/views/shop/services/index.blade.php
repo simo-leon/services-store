@@ -48,50 +48,111 @@
     </script>
 
     <div class="mx-auto max-w-7xl px-4 py-6 md:py-10">
-        <section class="relative overflow-hidden rounded-2xl">
-            <img src="{{ asset('vendor/simo-services/images/hero.jpg') }}" alt="@lang('simo-services::app.shop.seo.hub.title')" class="absolute inset-0 h-full w-full object-cover" />
+        <div class="simo-offerbar" aria-hidden="true">
+            <div class="simo-offerbar-track">
+                @for ($i = 0; $i < 2; $i++)
+                    <span>⚡ @lang('simo-services::app.shop.common.devis-24h')</span>
+                    <span>💵 @lang('simo-services::app.shop.common.no-payment')</span>
+                    <span>🛠️ @lang('simo-services::app.shop.categories.electricite')</span>
+                    <span>🪵 @lang('simo-services::app.shop.categories.mdf')</span>
+                    <span>🛋️ @lang('simo-services::app.shop.categories.salon')</span>
+                    <span>❄️ @lang('simo-services::app.shop.categories.climatisation')</span>
+                    <span>📍 {{ $cities->count() }} @lang('simo-services::app.shop.hub.trust-cities')</span>
+                @endfor
+            </div>
+        </div>
 
-            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/20"></div>
+        <section class="simo-neon-hero">
+            <div class="simo-hero-grid">
+                <div>
+                    <span class="simo-hero-kicker">
+                        <span class="dot"></span>
+                        Squidlux · {{ $business['address'] }}
+                    </span>
 
-            <div class="relative px-6 py-16 md:px-12 md:py-24">
-                <h1 class="max-w-2xl text-3xl font-bold leading-tight text-white md:text-5xl">
-                    @lang('simo-services::app.shop.hub.title')
-                </h1>
+                    <h1 class="simo-hero-title">
+                        @lang('simo-services::app.shop.hub.title')
+                    </h1>
 
-                <p class="mt-4 max-w-xl text-base text-gray-100 md:text-lg">
-                    @lang('simo-services::app.shop.hub.subtitle')
-                </p>
+                    <p class="simo-hero-lead">
+                        @lang('simo-services::app.shop.hub.subtitle')
+                    </p>
 
-                <div class="mt-6 flex flex-wrap gap-3">
-                    <a
-                        href="{{ route('simo.reservations.create') }}"
-                        class="rounded-lg bg-amber-500 px-5 py-3 text-sm font-semibold text-white hover:bg-amber-600"
-                    >
-                        @lang('simo-services::app.shop.hub.cta')
-                    </a>
+                    <div class="simo-hero-cta">
+                        <a href="{{ route('simo.reservations.create') }}" class="simo-btn-volt">
+                            @lang('simo-services::app.shop.hub.cta')
+                        </a>
 
-                    <a
-                        href="{{ route('simo.estimator.index') }}"
-                        class="rounded-lg border border-white/50 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/20"
-                    >
-                        @lang('simo-services::app.shop.nav.estimator')
-                    </a>
+                        <a href="{{ route('simo.estimator.index') }}" class="simo-btn-ghost">
+                            @lang('simo-services::app.shop.nav.estimator')
+                        </a>
 
-                    @include('simo-services::shop.partials.whatsapp-button')
+                        @include('simo-services::shop.partials.whatsapp-button')
+                    </div>
+
+                    <p class="simo-hero-note">
+                        @lang('simo-services::app.shop.common.devis-24h') · @lang('simo-services::app.shop.common.no-payment')
+                    </p>
+
+                    <div class="simo-hero-stats">
+                        <div>
+                            <b>{{ $pillars->flatten()->count() }}</b>
+                            <small>@lang('simo-services::app.shop.hub.trust-services')</small>
+                        </div>
+
+                        <div>
+                            <b>{{ $cities->count() }}</b>
+                            <small>@lang('simo-services::app.shop.hub.trust-cities')</small>
+                        </div>
+
+                        <div>
+                            <b>{{ collect($shopCategories)->sum('count') }}</b>
+                            <small>@lang('simo-services::app.shop.hub.trust-products')</small>
+                        </div>
+                    </div>
                 </div>
 
-                <p class="mt-6 text-sm text-gray-200">
-                    @lang('simo-services::app.shop.common.devis-24h') · @lang('simo-services::app.shop.common.no-payment')
-                </p>
+                <div class="simo-holo" data-simo-holo>
+                    <div class="simo-holo-beam"></div>
+                    <div class="simo-holo-base"></div>
 
-                <p class="mt-4">
-                    <span class="inline-block rounded-full bg-amber-500 px-3 py-1 text-xs font-bold text-white">
-                        @lang('simo-services::app.shop.brand.quality-title')
-                    </span>
-                    <span class="ms-2 text-sm text-gray-100">
-                        @lang('simo-services::app.shop.brand.quality-text')
-                    </span>
-                </p>
+                    <span class="simo-chip-float simo-chip-a">⚡ @lang('simo-services::app.shop.categories.electricite')</span>
+                    <span class="simo-chip-float simo-chip-b">🪵 @lang('simo-services::app.shop.categories.mdf')</span>
+                    <span class="simo-chip-float simo-chip-c">🛋️ @lang('simo-services::app.shop.categories.salon')</span>
+
+                    @foreach ([[12, 5, 7, 0], [30, 4, 9, 2], [55, 6, 8, 1], [72, 4, 10, 3], [86, 5, 7.5, 1.5], [42, 3, 11, 4]] as $particle)
+                        <span
+                            class="simo-particle"
+                            style="inset-inline-start: {{ $particle[0] }}%; bottom: 12%; width: {{ $particle[1] }}px; height: {{ $particle[1] }}px; animation-duration: {{ $particle[2] }}s; animation-delay: {{ $particle[3] }}s;"
+                        ></span>
+                    @endforeach
+
+                    <div class="simo-holo-tilt" data-simo-holo-tilt>
+                        <div class="simo-holo-rings">
+                            <span class="simo-ring r1"></span>
+                            <span class="simo-ring r2"></span>
+                            <span class="simo-ring r3"></span>
+                        </div>
+
+                        <div class="simo-holo-cylinder">
+                            @foreach (['electricite', 'mdf', 'salon', 'climatisation', 'design', 'industrie', 'maintenance', 'piscines'] as $index => $category)
+                                <a
+                                    href="{{ route('simo.services.pillar.'.$category) }}"
+                                    class="simo-holo-card"
+                                    style="transform: rotateY({{ $index * 45 }}deg) translateZ(var(--radius));"
+                                >
+                                    <img
+                                        src="{{ asset('vendor/simo-services/images/'.$category.'.jpg') }}"
+                                        alt="@lang('simo-services::app.shop.categories.'.$category)"
+                                        loading="{{ $index < 3 ? 'eager' : 'lazy' }}"
+                                    />
+                                    <span class="hc-name">@lang('simo-services::app.shop.categories.'.$category)</span>
+                                    <span class="hc-count">{{ $pillars[$category]->count() }} @lang('simo-services::app.shop.nav.services')</span>
+                                </a>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -111,6 +172,18 @@
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">@lang('simo-services::app.shop.hub.trust-products')</p>
             </div>
         </div>
+
+        <section class="simo-guides-strip simo-reveal">
+            <h2>@lang('simo-services::app.shop.hub.guides-title')</h2>
+
+            <div class="simo-guides-chips">
+                @foreach ($guides as $guide)
+                    <a href="{{ route('simo.guides.show', ['slug' => $guide]) }}">
+                        @lang('simo-services::app.shop.guides.'.$guide.'.title')
+                    </a>
+                @endforeach
+            </div>
+        </section>
 
         <section class="mt-10 md:mt-14" id="catalogues">
             <div class="flex flex-wrap items-end justify-between gap-3">
@@ -439,4 +512,45 @@
             });
         </script>
     @endPushOnce
+
+    <script>
+        (function () {
+            var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var holo = document.querySelector('[data-simo-holo]');
+            var tilt = document.querySelector('[data-simo-holo-tilt]');
+
+            if (holo && tilt && ! reduced) {
+                holo.addEventListener('pointermove', function (event) {
+                    var rect = holo.getBoundingClientRect();
+                    var x = (event.clientX - rect.left) / rect.width - 0.5;
+                    var y = (event.clientY - rect.top) / rect.height - 0.5;
+
+                    tilt.style.transform = 'rotateY(' + (x * 14) + 'deg) rotateX(' + (-y * 9) + 'deg)';
+                });
+
+                holo.addEventListener('pointerleave', function () {
+                    tilt.style.transform = '';
+                });
+            }
+
+            var revealItems = document.querySelectorAll('.simo-reveal');
+
+            if (reduced || ! ('IntersectionObserver' in window)) {
+                revealItems.forEach(function (item) { item.classList.add('in'); });
+
+                return;
+            }
+
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealItems.forEach(function (item) { observer.observe(item); });
+        })();
+    </script>
 </x-shop::layouts>
