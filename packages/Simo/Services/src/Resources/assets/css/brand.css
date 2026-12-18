@@ -2388,3 +2388,66 @@ img[src*="squidlux-logo"] {
     filter: invert(1) hue-rotate(180deg) brightness(1.15) !important;
     opacity: 1 !important;
 }
+
+/* Logo smaller (Simo, 2026-12-18: "logo saghro chwiya"): header logo
+   scaled to 75% of the enlarged sizes above — desktop 175x49 -> 131x37,
+   mobile 160x45 -> 120x34, intermediate tiers scaled the same way.
+   The artwork window trick is unchanged; footer mark (40px) already
+   proportionate, left as is. */
+header a:has(> img[src*="squidlux-logo"]) {
+    width: 120px;
+    height: 34px;
+}
+
+header img[src*="squidlux-logo"] {
+    width: 446px;
+    min-width: 446px;
+}
+
+@media (min-width: 1024px) {
+    header a:has(> img[src*="squidlux-logo"]) {
+        width: 131px;
+        height: 37px;
+    }
+
+    header img[src*="squidlux-logo"] {
+        width: 488px;
+        min-width: 488px;
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1500px) {
+    header a:has(> img[src*="squidlux-logo"]) {
+        width: 124px;
+        height: 35px;
+    }
+
+    header img[src*="squidlux-logo"] {
+        width: 461px;
+        min-width: 461px;
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1350px) {
+    header a:has(> img[src*="squidlux-logo"]) {
+        width: 113px;
+        height: 32px;
+    }
+
+    header img[src*="squidlux-logo"] {
+        width: 419px;
+        min-width: 419px;
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1150px) {
+    header a:has(> img[src*="squidlux-logo"]) {
+        width: 101px;
+        height: 29px;
+    }
+
+    header img[src*="squidlux-logo"] {
+        width: 377px;
+        min-width: 377px;
+    }
+}
