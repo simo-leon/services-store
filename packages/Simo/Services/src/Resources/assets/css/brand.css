@@ -2308,3 +2308,83 @@ a {
 a:hover {
     color: var(--sql-volt);
 }
+
+/* ==========================================================================
+   Arabic hero + contrast pass (Simo screenshots, 2026-12-18): ar home
+   hero invisible while fr was readable, footer/body grey too dim,
+   logo dark in ar / white in fr. Force hero colors, brighten the
+   secondary tone everywhere, unify the logo in every locale.
+   ========================================================================== */
+
+:root {
+    --sql-muted: #c8c8c8;
+}
+
+body, p, li, td, span {
+    color: inherit;
+}
+
+.simo-hero-title,
+.simo-neon-hero h1 {
+    color: #ffffff !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.simo-hero-title .hl {
+    color: var(--sql-volt) !important;
+}
+
+.simo-hero-lead,
+.simo-neon-hero .simo-hero-note,
+.simo-hero-stats small {
+    color: #e5e5e5 !important;
+    opacity: 1 !important;
+}
+
+.simo-hero-kicker {
+    color: var(--sql-cyan) !important;
+}
+
+.simo-hero-stats b {
+    color: var(--sql-volt) !important;
+}
+
+.simo-holo-card .hc-name {
+    color: #ffffff !important;
+}
+
+.simo-chip-float {
+    color: #ffffff !important;
+}
+
+/* Secondary text: at least #c8c8c8 on black, footer included */
+.text-gray-500, .text-gray-600, .text-gray-700,
+.text-zinc-500, .text-zinc-600,
+.text-slate-500, .text-neutral-500,
+.dark\:text-gray-300, .dark\:text-gray-400,
+footer, footer a, footer p, footer li, footer span,
+footer .simo-brand-footer p, footer .simo-brand-footer span,
+footer .simo-brand-footer li {
+    color: #c8c8c8 !important;
+}
+
+footer a:hover {
+    color: var(--sql-volt) !important;
+}
+
+footer p[role="heading"], footer h2, footer h3, footer h4 {
+    color: #ffffff !important;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #c8c8c8 !important;
+}
+
+/* Logo: white in ar/fr/en, header and footer, no exceptions */
+header img[src*="squidlux-logo"],
+footer img[src*="squidlux-logo"],
+img[src*="squidlux-logo"] {
+    filter: invert(1) hue-rotate(180deg) brightness(1.15) !important;
+    opacity: 1 !important;
+}
