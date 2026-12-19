@@ -2560,3 +2560,253 @@ body .px-\[60px\],
 footer > div:first-child {
     padding-inline: max(var(--sql-gutter), calc((100% - var(--sql-container)) / 2 + var(--sql-gutter))) !important;
 }
+
+/* ==========================================================================
+   Colors redo + softer neon (Simo, 2026-12-19):
+   "3awd squid lux f alwan" + "neon mjhd bezaf n9as mno chwiya".
+   Full-tour audit of every page type (home/services/pillar/service/
+   guides/cities/reservation/estimator/catalogues/avis/realisations/
+   how-it-works/zones/category/product/cart/login/suivi, ar/fr/en)
+   found color utilities the earlier passes never remapped:
+   hover:bg-gray-100, dark:bg-white, dark:text-gray-900, bg-white/80,
+   bg-gray-500, bg-zinc-500, bg-red-500/600, emerald surfaces/text/
+   borders, accent-amber-500, file:/dark:file: buttons, text-blue,
+   max-md:/max-sm: variants, hover:text-zinc-700, shadow-gray.
+   All forced onto the strict palette below. Neon softened ~50%:
+   glow shadows halved, thinner rings/borders, volt kept only on key
+   CTA/prices/key headings, marquee + badges calmed to dark chips.
+   Palette unchanged, readability unchanged. Zero gradients.
+   ========================================================================== */
+
+:root {
+    --sql-glow: 0 0 12px rgba(204, 255, 0, .22);
+    --sql-muted: #c8c8c8;
+}
+
+/* --- Leftover surfaces -> dark panels --- */
+.hover\:bg-gray-100:hover,
+.hover\:bg-gray-700:hover,
+.max-md\:\!bg-gray-100,
+.dark\:bg-white,
+.bg-white\/80,
+.bg-gray-500,
+.bg-zinc-500,
+.bg-emerald-50,
+.dark\:bg-emerald-950 {
+    background-color: var(--sql-panel-2) !important;
+    color: var(--sql-text) !important;
+}
+
+.bg-red-500,
+.bg-red-600 {
+    background-color: var(--sql-panel-2) !important;
+    color: #ffb4b4 !important;
+    border: 1px solid var(--sql-border) !important;
+}
+
+/* --- Leftover text -> white / muted / volt / cyan --- */
+.dark\:text-gray-900,
+.text-blue {
+    color: var(--sql-text) !important;
+}
+
+.hover\:text-zinc-700:hover,
+.max-md\:text-zinc-500 {
+    color: var(--sql-muted) !important;
+}
+
+.text-emerald-700,
+.dark\:text-emerald-300,
+.dark\:text-amber-100,
+.dark\:text-amber-200 {
+    color: var(--sql-volt) !important;
+}
+
+.hover\:text-red-500:hover {
+    color: #ffb4b4 !important;
+}
+
+/* --- Leftover borders / accents / file buttons --- */
+.border-emerald-200,
+.dark\:border-emerald-800,
+.dark\:border-amber-700,
+.max-md\:border-zinc-200,
+.max-sm\:border-zinc-300,
+.hover\:border-gray-400:hover,
+.focus\:border-gray-400:focus,
+.dark\:ring-gray-600 {
+    border-color: var(--sql-border) !important;
+    --tw-ring-color: var(--sql-border);
+}
+
+.accent-amber-500 {
+    accent-color: var(--sql-volt) !important;
+}
+
+.file\:bg-gray-900::file-selector-button,
+.dark\:file\:bg-white::file-selector-button {
+    background-color: var(--sql-panel-2) !important;
+    color: var(--sql-text) !important;
+    border: 1px solid var(--sql-border) !important;
+}
+
+.dark\:file\:text-gray-900::file-selector-button {
+    color: var(--sql-text) !important;
+}
+
+.shadow-gray {
+    --tw-shadow-color: rgba(0, 0, 0, .45) !important;
+}
+
+/* Any gradient utility, any direction: flat, never a gradient. */
+[class*="bg-gradient"],
+[class*="from-"],
+[class*="via-"],
+[class*="to-"] {
+    background-image: none !important;
+}
+
+/* Reveal: animation only, content can never stay hidden. */
+.simo-reveal {
+    opacity: 1 !important;
+    transform: none;
+    transition: transform .7s cubic-bezier(.2, .8, .2, 1);
+}
+
+.simo-reveal:not(.in) {
+    transform: translateY(14px);
+}
+
+/* --- Softer neon: glow halved everywhere --- */
+.bg-amber-500,
+.simo-header-book,
+.simo-buy-now,
+.primary-button,
+.simo-btn-volt,
+.simo-whatsapp-float-button,
+.simo-whatsapp-success {
+    box-shadow: var(--sql-glow) !important;
+}
+
+.simo-hero-title .hl {
+    text-shadow: 0 0 14px rgba(204, 255, 0, .28) !important;
+}
+
+.simo-hero-stats b,
+.simo-price {
+    text-shadow: 0 0 9px rgba(204, 255, 0, .22) !important;
+}
+
+section a.rounded-xl:hover,
+section a.rounded-lg:hover {
+    border-color: rgba(204, 255, 0, .55) !important;
+    box-shadow: 0 0 14px rgba(204, 255, 0, .12) !important;
+    transform: translateY(-3px);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    box-shadow: 0 0 0 2px rgba(204, 255, 0, .16) !important;
+}
+
+/* Holo cards + rings: thinner, dimmer, still alive */
+.simo-holo-card {
+    border: 1px solid rgba(204, 255, 0, .45) !important;
+    box-shadow: 0 0 13px rgba(204, 255, 0, .16) !important;
+}
+
+.simo-ring {
+    border-width: 1px !important;
+    border-color: rgba(204, 255, 0, .38) !important;
+    box-shadow: 0 0 15px rgba(204, 255, 0, .16), inset 0 0 15px rgba(204, 255, 0, .07) !important;
+}
+
+.simo-ring.r2 {
+    border-color: rgba(0, 229, 255, .26) !important;
+}
+
+.simo-ring.r3 {
+    border-color: rgba(204, 255, 0, .3) !important;
+}
+
+@keyframes simo-ring-pulse {
+    50% { box-shadow: 0 0 26px rgba(0, 229, 255, .2), inset 0 0 22px rgba(0, 229, 255, .09); }
+}
+
+.simo-holo-beam {
+    background-color: rgba(204, 255, 0, .025) !important;
+}
+
+.simo-holo-base {
+    background-color: rgba(204, 255, 0, .14) !important;
+}
+
+.simo-particle {
+    box-shadow: 0 0 5px rgba(0, 229, 255, .55) !important;
+    opacity: 0;
+}
+
+.simo-hero-kicker {
+    border-color: rgba(0, 229, 255, .3) !important;
+}
+
+.simo-hero-kicker .dot {
+    box-shadow: 0 0 6px rgba(0, 229, 255, .6) !important;
+}
+
+/* Guides strip + section accent: quiet border, no halo */
+.simo-guides-strip {
+    border-color: var(--sql-border) !important;
+    box-shadow: none !important;
+}
+
+.simo-guides-strip h2 {
+    color: var(--sql-text) !important;
+}
+
+.simo-section-title::before {
+    width: 3px !important;
+    box-shadow: none !important;
+}
+
+/* Marquee calmed: dark strip, volt text, slower, lighter weight */
+.simo-offerbar {
+    background-color: var(--sql-panel) !important;
+    color: var(--sql-volt) !important;
+    border: 1px solid var(--sql-border) !important;
+    font-weight: 700 !important;
+    font-size: .9rem !important;
+}
+
+.simo-offerbar-track {
+    animation-duration: 45s !important;
+}
+
+/* Badges calmed: dark chip, volt text, thin border (not volt blocks) */
+span.rounded-full.bg-amber-500,
+span.rounded-full.bg-amber-600,
+.bg-amber-600,
+.bg-amber-700,
+.bg-yellow-500 {
+    background-color: var(--sql-panel-2) !important;
+    color: var(--sql-volt) !important;
+    border: 1px solid rgba(204, 255, 0, .4) !important;
+    box-shadow: none !important;
+    font-weight: 700 !important;
+}
+
+/* Volt stays for key CTA/prices/headings only:
+   ordinary links and hovers go white/muted, not volt everywhere. */
+main a:hover,
+header a:hover,
+footer a:hover {
+    color: #ffffff !important;
+}
+
+.simo-btn-ghost:hover,
+.simo-carousel-btn:hover,
+.simo-guides-chips a:hover {
+    border-color: rgba(204, 255, 0, .55) !important;
+    color: #ffffff !important;
+}
