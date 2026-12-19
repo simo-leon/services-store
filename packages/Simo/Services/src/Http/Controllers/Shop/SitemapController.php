@@ -85,8 +85,12 @@ class SitemapController extends Controller
             ['route' => 'simo.reservations.create'],
         ];
 
-        foreach (['prix-electricien-maroc', 'prix-placard-dressing-maroc', 'prix-salon-marocain-maroc', 'comment-lire-un-devis', 'prix-climatisation-maroc', 'prix-design-maison-maroc', 'prix-electricite-industrielle-maroc', 'prix-maintenance-maroc', 'prix-piscine-maroc', 'prix-puits-maroc', 'prix-mdf-maroc'] as $guide) {
+        foreach (['prix-electricien-maroc', 'prix-placard-dressing-maroc', 'prix-salon-marocain-maroc', 'comment-lire-un-devis', 'prix-climatisation-maroc', 'prix-design-maison-maroc', 'prix-electricite-industrielle-maroc', 'prix-maintenance-maroc', 'prix-piscine-maroc', 'prix-puits-maroc', 'prix-mdf-maroc', 'prix-cable-electrique-maroc', 'prix-spot-led-lustre-maroc', 'prix-tableau-electrique-maroc', 'prix-tissu-mousse-salon-maroc'] as $guide) {
             $pages[] = ['route' => 'simo.guides.show', 'params' => ['slug' => $guide]];
+        }
+
+        foreach (array_keys((array) trans('simo-services::app.shop.quartiers.list')) as $quartier) {
+            $pages[] = ['route' => 'simo.quartiers.show', 'params' => ['slug' => $quartier]];
         }
 
         $urls = [];

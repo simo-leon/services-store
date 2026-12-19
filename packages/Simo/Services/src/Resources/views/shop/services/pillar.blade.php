@@ -173,8 +173,8 @@
                 <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">@lang('simo-services::app.shop.quartiers.note')</p>
 
                 <div class="mt-4 flex flex-wrap gap-2">
-                    @foreach (trans('simo-services::app.shop.quartiers.list') as $quartier)
-                        <span class="rounded-full border border-gray-200 bg-white px-3 py-1 text-sm text-gray-700 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300">{{ $quartier }}</span>
+                    @foreach (trans('simo-services::app.shop.quartiers.list') as $quartierSlug => $quartier)
+                        <a href="{{ route('simo.quartiers.show', ['slug' => $quartierSlug]) }}" class="rounded-full border border-gray-200 bg-white px-3 py-1 text-sm text-gray-700 underline dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300">{{ $quartier }}</a>
                     @endforeach
                 </div>
             </section>

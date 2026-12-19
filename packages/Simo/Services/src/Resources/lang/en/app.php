@@ -416,19 +416,55 @@ return [
             'title' => 'Neighbourhoods served in Casablanca',
             'note' => 'We work across all of Casablanca and in 10 nearby cities.',
             'list' => [
-                'Maârif',
-                'Gauthier',
-                'Anfa',
-                'Racine',
-                'Ain Diab',
-                'Bourgogne',
-                'Californie',
-                'Palmier',
-                'Sbata',
-                'Hay Hassani',
-                'Sidi Maârouf',
-                'Oasis',
-                '2 Mars',
+                'maarif' => 'Maârif',
+                'gauthier' => 'Gauthier',
+                'anfa' => 'Anfa',
+                'racine' => 'Racine',
+                'ain-diab' => 'Ain Diab',
+                'bourgogne' => 'Bourgogne',
+                'californie' => 'Californie',
+                'palmier' => 'Palmier',
+                'sbata' => 'Sbata',
+                'hay-hassani' => 'Hay Hassani',
+                'sidi-maarouf' => 'Sidi Maârouf',
+                'oasis' => 'Oasis',
+                '2-mars' => '2 Mars',
+                'hay-mohammadi' => 'Hay Mohammadi',
+                'ain-sebaa' => 'Ain Sebaâ',
+                'sidi-bernoussi' => 'Sidi Bernoussi',
+                'ben-msick' => 'Ben M’Sick',
+                'derb-sultan' => 'Derb Sultan',
+                'belvedere' => 'Belvédère',
+                'mers-sultan' => 'Mers Sultan',
+                'roches-noires' => 'Roches Noires',
+                'beausejour' => 'Beauséjour',
+                'lissasfa' => 'Lissasfa',
+                'hay-essalam' => 'Hay Essalam',
+            ],
+            'page' => [
+                'title' => 'Electrician and MDF carpenter in :quartier — Casablanca',
+                'intro' => 'Squidlux works in :quartier, Casablanca: electrical work, made-to-measure MDF carpentry, salon furnishing and air conditioning. Book a free visit, written quote within 24 h, payment on delivery — no online payment.',
+                'services-title' => 'Our services in :quartier',
+                'services-text' => 'Electrical fault repair, new points and sockets, LED spots and electrical panels, made-to-measure MDF wardrobes, dressings and TV units, complete Moroccan salons, and air-conditioning installation and servicing. Every service shows a clear starting price on its page, and the final price is in the written quote before starting.',
+                'prices-title' => 'Price guides',
+                'other-title' => 'Other Casablanca neighbourhoods',
+                'whatsapp-message' => 'Hello, I am in :quartier and I want a quote. Here are the details and photos:',
+                'seo-title' => 'Electrician and MDF carpenter in :quartier, Casablanca | Squidlux',
+                'seo-description' => 'Electrical work, MDF carpentry, salons and air conditioning in :quartier, Casablanca. Free visit, written quote within 24 h, WhatsApp 0664880065.',
+                'faq' => [
+                    [
+                        'q' => 'Do you work in :quartier?',
+                        'a' => 'Yes, :quartier is one of the Casablanca neighbourhoods we cover, along with 10 nearby cities. Book a visit or message us on WhatsApp on 0664880065.',
+                    ],
+                    [
+                        'q' => 'How much is travel to :quartier?',
+                        'a' => 'Travel within Casablanca is 0 to 50 DH depending on the neighbourhood and job size, and it shows clearly in the written quote before any work starts.',
+                    ],
+                    [
+                        'q' => 'How do I get a quote?',
+                        'a' => 'Book a free visit or send photos and measurements on WhatsApp on 0664880065: free written quote within 24 h, payment on delivery.',
+                    ],
+                ],
             ],
         ],
         'guides' => [
@@ -669,6 +705,198 @@ return [
                 'cities-text' => 'The table prices are based on Casablanca. We also work in Rabat, Salé, Temara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kenitra and Khemisset — delivery and travel can change the total slightly depending on the city and project size, and that shows clearly in the quote before work starts.',
                 'whatsapp-message' => 'Hello, I would like the price of an MDF job (wardrobe / dressing / TV unit). Here are the measurements and photos:',
             ],
+            'prix-cable-electrique-maroc' => [
+                'title' => 'Electrical cable prices in Morocco',
+                'intro' => 'How much does a roll of electrical cable cost in Morocco? Indicative prices by section (1.5 and 2.5 mm²) and cable type, and what changes the price before your electrical work.',
+                'price-note' => 'These are indicative prices, starting from the ranges in the table, and they vary with the market, brand and quantity. The final price is confirmed in a free written quote by phone or WhatsApp on 0664880065 before any work starts — no surprises.',
+                'sections' => [
+                    [
+                        'title' => 'Which section do you need?',
+                        'text' => '1.5 mm² for lighting and light circuits, 2.5 mm² for sockets and appliances. The wrong section overheats and becomes a hazard, so we size it circuit by circuit before buying.',
+                    ],
+                    [
+                        'title' => 'What changes the roll price?',
+                        'text' => 'The section, the number of conductors (1, 2 or 3 wires), the type (U500V for fixed installation, R2V tougher for outdoors) and the brand. Copper prices also move the market.',
+                    ],
+                    [
+                        'title' => 'From cable to finished work',
+                        'text' => 'Cable is only part of the budget: add conduits, boxes, sockets and switches, and labour. In our quote, materials and labour are itemised line by line.',
+                    ],
+                ],
+                'price-table' => [
+                    'title' => 'Indicative cable price table (100 m roll)',
+                    'headers' => ['Type', 'Use', 'Indicative price'],
+                    'rows' => [
+                        ['1.5 mm² single wire', 'Lighting and light circuits', '240 – 530 DH'],
+                        ['2.5 mm² single wire', 'Sockets and appliances', '460 – 700 DH'],
+                        ['2×1.5 mm² cable', 'Simple extensions', '730 – 850 DH'],
+                        ['2×2.5 mm² cable', 'Sockets and powerful appliances', '1,200 – 1,400 DH'],
+                        ['R2V 3G2.5 mm² cable', 'Outdoors and heavy installations', '1,930 – 2,200 DH'],
+                        ['6 mm² single wire', 'Main circuits', 'On quote'],
+                    ],
+                ],
+                'faq' => [
+                    [
+                        'q' => 'How much is a 100 m roll of 1.5 mm² cable?',
+                        'a' => 'About 240 to 530 DH depending on brand and type. The 2.5 mm² runs 460 to 700 DH. These are indicative prices; the final price is confirmed in the written quote.',
+                    ],
+                    [
+                        'q' => 'Should I buy the cable myself or leave it to you?',
+                        'a' => 'Either works: you supply the material, or we bring it and it is added to the quote at its exact price before starting. What matters is the right section for each circuit.',
+                    ],
+                    [
+                        'q' => 'How do I get the final price?',
+                        'a' => 'Send us your project on WhatsApp on 0664880065, or book a free visit: free written quote within 24 h with materials, labour and deadline.',
+                    ],
+                ],
+                'cities-title' => 'Prices by city',
+                'cities-text' => 'The table prices are based on Casablanca. We also work in Rabat, Salé, Témara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kénitra and Khémisset — travel can change the total slightly by city, and it shows clearly in the quote.',
+                'whatsapp-message' => 'Hello, I want the price for electrical work and the cable I need. Here are the details and photos:',
+            ],
+            'prix-spot-led-lustre-maroc' => [
+                'title' => 'LED spot and chandelier prices in Morocco',
+                'intro' => 'How much does a recessed LED spot or a chandelier cost in Morocco? Indicative prices by type and wattage, what changes the price, and how much installation adds.',
+                'price-note' => 'These are indicative prices, starting from the ranges in the table, and they vary with the market, brand and quantity. The final price is confirmed in a free written quote by phone or WhatsApp on 0664880065 before any work starts — no surprises.',
+                'sections' => [
+                    [
+                        'title' => 'Spot, panel or chandelier?',
+                        'text' => 'Recessed spots give clean, spread light in a false ceiling, LED panels are stronger for large areas, and the chandelier is the salon’s decor piece. We often combine them: chandelier in the centre, spots around it.',
+                    ],
+                    [
+                        'title' => 'What changes the price?',
+                        'text' => 'Wattage, build quality (aluminium or plastic), light colour (warm 3000K for the salon, white 6500K for the kitchen) and design. Crystal chandeliers vary a lot with size and lamp count.',
+                    ],
+                    [
+                        'title' => 'Installation',
+                        'text' => 'Spot installation with us starts at 60 DH per point, chandeliers by size and height. In the quote, materials and installation are itemised separately.',
+                    ],
+                ],
+                'price-table' => [
+                    'title' => 'Indicative lighting price table',
+                    'headers' => ['Type', 'Details', 'Indicative price'],
+                    'rows' => [
+                        ['Recessed LED spot 3–7 W', 'False ceiling, per unit', '35 – 90 DH'],
+                        ['Round LED panel 12 W', 'Strong spread light', '45 – 90 DH'],
+                        ['LED panel 18 W', 'Large areas', '85 – 140 DH'],
+                        ['Crystal spot 3 W', 'Salon and hallway decor', '55 – 90 DH'],
+                        ['LED wall light', 'Bedrooms and entrance', '90 – 250 DH'],
+                        ['Crystal chandelier', 'By size and lamp count', '1,500 – 2,500 DH'],
+                    ],
+                ],
+                'faq' => [
+                    [
+                        'q' => 'How much is one LED spot?',
+                        'a' => 'A standard recessed spot runs about 35 to 90 DH per unit, crystal 55 to 90 DH. Installation with us starts at 60 DH per point.',
+                    ],
+                    [
+                        'q' => 'How many spots does a salon need?',
+                        'a' => 'It depends on area, ceiling height and furniture layout. On the free visit we work out the count and layout so the light is neither weak nor excessive.',
+                    ],
+                    [
+                        'q' => 'How do I get the final price?',
+                        'a' => 'Send salon photos and measurements on WhatsApp on 0664880065 for a free written quote within 24 h, materials and installation included.',
+                    ],
+                ],
+                'cities-title' => 'Prices by city',
+                'cities-text' => 'The table prices are based on Casablanca. We also work in Rabat, Salé, Témara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kénitra and Khémisset — travel can change the total slightly by city, and it shows clearly in the quote.',
+                'whatsapp-message' => 'Hello, I want the price for LED spots / a chandelier for my salon. Here are the photos and measurements:',
+            ],
+            'prix-tableau-electrique-maroc' => [
+                'title' => 'Electrical panel and breaker prices in Morocco',
+                'intro' => 'How much do an electrical panel and its breakers cost in Morocco? Indicative component prices, and why 30 mA differential protection matters for your home’s safety.',
+                'price-note' => 'These are indicative prices, starting from the ranges in the table, and they vary with the market, brand and quantity. The final price is confirmed in a free written quote by phone or WhatsApp on 0664880065 before any work starts — no surprises.',
+                'sections' => [
+                    [
+                        'title' => 'What is inside the panel?',
+                        'text' => 'The enclosure, one breaker per circuit (lighting, sockets, kitchen, air conditioning), differential protection that guards people against current leakage, and internal wiring. Every circuit needs its own correctly sized breaker.',
+                    ],
+                    [
+                        'title' => 'Why 30 mA differential protection?',
+                        'text' => 'A standard breaker protects appliances; the 30 mA differential protects people, cutting power instantly on leakage. It is the most important safety part in the home, especially for kitchen and bathroom.',
+                    ],
+                    [
+                        'title' => 'Installation and replacement',
+                        'text' => 'Panel installation or replacement with us starts at 400 DH labour depending on circuit count, materials added at their exact price in the quote. Diagnosis is 100 DH, waived if the work goes ahead.',
+                    ],
+                ],
+                'price-table' => [
+                    'title' => 'Indicative panel component price table',
+                    'headers' => ['Component', 'Details', 'Indicative price'],
+                    'rows' => [
+                        ['30 mA differential breaker', 'People protection, 40 A', '245 – 520 DH'],
+                        ['13-module panel enclosure', 'With terminal bars and earth', '940 – 1,270 DH'],
+                        ['Circuit breaker', '10 A lighting / 16 A sockets', 'By brand'],
+                        ['Complete apartment panel (materials + labour)', 'By circuit count, market prices', '2,500 – 6,000 DH'],
+                        ['Replacing an old differential', 'Materials + fitting', 'On quote'],
+                        ['Earth rod + connection', 'By soil type', '660 – 990 DH'],
+                    ],
+                ],
+                'faq' => [
+                    [
+                        'q' => 'How much is a 30 mA differential breaker?',
+                        'a' => 'About 245 to 520 DH depending on brand and type. It is the part that protects your family from current leakage — do not skimp on it.',
+                    ],
+                    [
+                        'q' => 'Does an old panel need replacing?',
+                        'a' => 'If breakers trip often, there is no 30 mA differential, or wires run hot, get a diagnosis. Ours is 100 DH, waived if the work goes ahead.',
+                    ],
+                    [
+                        'q' => 'How do I get the final price?',
+                        'a' => 'Send a photo of your current panel on WhatsApp on 0664880065 for a free written quote within 24 h.',
+                    ],
+                ],
+                'cities-title' => 'Prices by city',
+                'cities-text' => 'The table prices are based on Casablanca. We also work in Rabat, Salé, Témara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kénitra and Khémisset — travel can change the total slightly by city, and it shows clearly in the quote.',
+                'whatsapp-message' => 'Hello, I want the price to replace / install an electrical panel. Here is a photo of the current panel:',
+            ],
+            'prix-tissu-mousse-salon-maroc' => [
+                'title' => 'Moroccan salon fabric and foam prices',
+                'intro' => 'How much do salon fabric and foam (ponge) cost in Morocco? Indicative prices per metre, the difference between foam types, and how a complete salon price is worked out.',
+                'price-note' => 'These are indicative prices, starting from the ranges in the table, and they vary with the market, brand and quantity. The final price is confirmed in a free written quote by phone or WhatsApp on 0664880065 before any work starts — no surprises.',
+                'sections' => [
+                    [
+                        'title' => 'Foam: density is everything',
+                        'text' => 'Foam sells by the linear metre of banquette, and density (33, 35, HR) decides comfort and lifespan. Cheap foam sags quickly; high-density foam keeps its shape for years.',
+                    ],
+                    [
+                        'title' => 'Fabric by the metre',
+                        'text' => 'Standard fabric is cheapest, imported velvet pricier and more luxurious. One banquette needs roughly 1.6 to 2.2 m of fabric per linear metre depending on back height, a bit more for patterned fabric.',
+                    ],
+                    [
+                        'title' => 'From materials to a complete salon',
+                        'text' => 'Foam and fabric are only part of it: add wood, cushions, sewing and labour. Our salon packs start at 7,900 DH, and the quote shows every line separately.',
+                    ],
+                ],
+                'price-table' => [
+                    'title' => 'Indicative salon fabric and foam price table',
+                    'headers' => ['Material', 'Details', 'Indicative price'],
+                    'rows' => [
+                        ['Banquette foam 70×28 cm', 'Per linear metre, by density', '475 – 655 DH/m'],
+                        ['Banquette foam 60×28 cm', 'Per linear metre, cheapest', '440 – 560 DH/m'],
+                        ['Standard salon fabric', 'Per metre, 140 cm width', '90 – 200 DH/m'],
+                        ['Imported velvet', 'Per metre, luxury finish', '275 – 660 DH/m'],
+                        ['Salon reupholstery (foam + fabric)', 'Per linear metre, market prices', '385 – 1,320 DH/m'],
+                        ['Fabric change only', 'Foam kept, per linear metre', '200 – 355 DH/m'],
+                    ],
+                ],
+                'faq' => [
+                    [
+                        'q' => 'How much is a metre of salon foam?',
+                        'a' => 'The 70×28 cm banquette runs about 475 to 655 DH per metre by density, the smaller 60×28 from 440 to 560 DH. Wood, fabric and cushions are not included.',
+                    ],
+                    [
+                        'q' => 'How many metres of fabric does a salon need?',
+                        'a' => 'Roughly 1.6 to 2.2 m of fabric per metre of banquette depending on back height. We calculate it exactly on the free visit, before you buy.',
+                    ],
+                    [
+                        'q' => 'How do I get the final price?',
+                        'a' => 'Send wall measurements and salon photos on WhatsApp on 0664880065 for a free written quote within 24 h.',
+                    ],
+                ],
+                'cities-title' => 'Prices by city',
+                'cities-text' => 'The table prices are based on Casablanca. We also work in Rabat, Salé, Témara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kénitra and Khémisset — travel can change the total slightly by city, and it shows clearly in the quote.',
+                'whatsapp-message' => 'Hello, I want the price for a Moroccan salon (foam and fabric). Here are the measurements and photos:',
+            ],
         ],
         'pages' => [
             'how-it-works' => [
@@ -845,6 +1073,22 @@ return [
                 'prix-mdf-maroc' => [
                     'title' => 'MDF wood prices in Morocco (2026) | 18 mm board from 275 DH',
                     'description' => 'Price of a 122×244 MDF board in Morocco: raw from 275 DH, white melamine from 460 DH, HMR from 715 DH. Indicative prices and a free written quote in Casablanca.',
+                ],
+                'prix-cable-electrique-maroc' => [
+                    'title' => 'Electrical cable prices in Morocco (2026) | 100 m roll from 240 DH',
+                    'description' => 'Price of a 100 m cable roll in Morocco: 1.5 mm² from 240 DH, 2.5 mm² from 460 DH. Indicative prices and a free written quote in Casablanca.',
+                ],
+                'prix-spot-led-lustre-maroc' => [
+                    'title' => 'LED spot and chandelier prices in Morocco (2026) | spot from 35 DH',
+                    'description' => 'Recessed LED spot from 35 DH, panel from 45 DH, crystal chandelier from 1,500 DH. Indicative prices and installation in Casablanca.',
+                ],
+                'prix-tableau-electrique-maroc' => [
+                    'title' => 'Electrical panel prices in Morocco (2026) | 30 mA differential from 245 DH',
+                    'description' => 'Electrical panel component prices in Morocco: 30 mA differential from 245 DH, 13-module enclosure from 940 DH. Indicative prices and free quote.',
+                ],
+                'prix-tissu-mousse-salon-maroc' => [
+                    'title' => 'Moroccan salon fabric and foam prices (2026) | foam from 440 DH/m',
+                    'description' => 'Salon foam from 440 DH per metre, fabric from 90 DH/m, imported velvet from 275 DH/m. Indicative prices and a free quote in Casablanca.',
                 ],
             ],
             'catalogues' => [

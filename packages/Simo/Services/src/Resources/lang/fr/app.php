@@ -416,19 +416,55 @@ return [
             'title' => 'Quartiers desservis à Casablanca',
             'note' => 'Nous intervenons dans tout Casablanca et dans 10 villes autour.',
             'list' => [
-                'Maârif',
-                'Gauthier',
-                'Anfa',
-                'Racine',
-                'Ain Diab',
-                'Bourgogne',
-                'Californie',
-                'Palmier',
-                'Sbata',
-                'Hay Hassani',
-                'Sidi Maârouf',
-                'Oasis',
-                '2 Mars',
+                'maarif' => 'Maârif',
+                'gauthier' => 'Gauthier',
+                'anfa' => 'Anfa',
+                'racine' => 'Racine',
+                'ain-diab' => 'Ain Diab',
+                'bourgogne' => 'Bourgogne',
+                'californie' => 'Californie',
+                'palmier' => 'Palmier',
+                'sbata' => 'Sbata',
+                'hay-hassani' => 'Hay Hassani',
+                'sidi-maarouf' => 'Sidi Maârouf',
+                'oasis' => 'Oasis',
+                '2-mars' => '2 Mars',
+                'hay-mohammadi' => 'Hay Mohammadi',
+                'ain-sebaa' => 'Ain Sebaâ',
+                'sidi-bernoussi' => 'Sidi Bernoussi',
+                'ben-msick' => 'Ben M’Sick',
+                'derb-sultan' => 'Derb Sultan',
+                'belvedere' => 'Belvédère',
+                'mers-sultan' => 'Mers Sultan',
+                'roches-noires' => 'Roches Noires',
+                'beausejour' => 'Beauséjour',
+                'lissasfa' => 'Lissasfa',
+                'hay-essalam' => 'Hay Essalam',
+            ],
+            'page' => [
+                'title' => 'Électricien et menuisier MDF à :quartier — Casablanca',
+                'intro' => 'Squidlux intervient à :quartier, Casablanca : électricité, menuiserie MDF sur mesure, aménagement de salon et climatisation. Réservez une visite gratuite, devis écrit sous 24 h, paiement à la livraison — aucun paiement en ligne.',
+                'services-title' => 'Nos services à :quartier',
+                'services-text' => 'Dépannage électrique, nouveaux points et prises, spots LED et tableaux électriques, placards, dressings et meubles TV en MDF sur mesure, salon marocain complet, pose et entretien de climatisation. Chaque service a un prix de départ clair sur sa page, et le prix final figure dans le devis écrit avant de commencer.',
+                'prices-title' => 'Guides des prix',
+                'other-title' => 'Autres quartiers de Casablanca',
+                'whatsapp-message' => 'Bonjour, je suis à :quartier et je veux un devis. Voici les détails et les photos :',
+                'seo-title' => 'Électricien et menuisier MDF à :quartier, Casablanca | Squidlux',
+                'seo-description' => 'Électricité, menuiserie MDF, salons et climatisation à :quartier, Casablanca. Visite gratuite, devis écrit sous 24 h, WhatsApp 0664880065.',
+                'faq' => [
+                    [
+                        'q' => 'Intervenez-vous à :quartier ?',
+                        'a' => 'Oui, :quartier fait partie des quartiers que nous couvrons à Casablanca, avec 10 villes autour. Réservez une visite ou écrivez-nous sur WhatsApp au 0664880065.',
+                    ],
+                    [
+                        'q' => 'Combien coûte le déplacement jusqu’à :quartier ?',
+                        'a' => 'Le déplacement dans Casablanca va de 0 à 50 DH selon le quartier et la taille des travaux, et il apparaît clairement dans le devis écrit avant tout début.',
+                    ],
+                    [
+                        'q' => 'Comment obtenir un devis ?',
+                        'a' => 'Réservez une visite gratuite ou envoyez photos et mesures sur WhatsApp au 0664880065 : devis écrit gratuit sous 24 h, paiement à la livraison.',
+                    ],
+                ],
             ],
         ],
         'guides' => [
@@ -669,6 +705,198 @@ return [
                 'cities-text' => 'Les prix du tableau sont basés sur Casablanca. Nous intervenons aussi à Rabat, Salé, Témara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kénitra et Khémisset — la livraison et le déplacement peuvent faire varier légèrement le total selon la ville et la taille du projet, et cela apparaît clairement dans le devis avant le début des travaux.',
                 'whatsapp-message' => 'Bonjour, je veux connaître le prix d’un travail en MDF (placard / dressing / meuble TV). Voici les mesures et les photos :',
             ],
+            'prix-cable-electrique-maroc' => [
+                'title' => 'Prix du câble électrique au Maroc',
+                'intro' => 'Combien coûte un rouleau de câble électrique au Maroc ? Les prix indicatifs selon la section (1,5 et 2,5 mm²) et le type de câble, et ce qui fait varier le prix avant vos travaux d’électricité.',
+                'price-note' => 'Ces prix sont indicatifs, à partir des fourchettes du tableau, et varient selon le marché, la marque et la quantité. Le prix final est confirmé dans un devis écrit gratuit, par téléphone ou WhatsApp au 0664880065, avant tout début de travaux — sans surprise.',
+                'sections' => [
+                    [
+                        'title' => 'Quelle section vous faut-il ?',
+                        'text' => '1,5 mm² pour l’éclairage et les circuits légers, 2,5 mm² pour les prises et l’électroménager. Une mauvaise section fait chauffer le câble et devient un danger : nous la déterminons circuit par circuit avant l’achat.',
+                    ],
+                    [
+                        'title' => 'Qu’est-ce qui fait varier le prix du rouleau ?',
+                        'text' => 'La section, le nombre de conducteurs (1, 2 ou 3 fils), le type (U500V pour l’installation fixe, R2V plus robuste pour l’extérieur) et la marque. Le cours du cuivre fait aussi bouger les prix.',
+                    ],
+                    [
+                        'title' => 'Du câble aux travaux',
+                        'text' => 'Le câble n’est qu’une partie du budget : ajoutez les gaines, les boîtes, les prises et interrupteurs, et la main-d’œuvre. Dans notre devis, matière et main-d’œuvre sont détaillées ligne par ligne.',
+                    ],
+                ],
+                'price-table' => [
+                    'title' => 'Tableau des prix indicatifs du câble (rouleau 100 m)',
+                    'headers' => ['Type', 'Usage', 'Prix indicatif'],
+                    'rows' => [
+                        ['Câble 1,5 mm² monofil', 'Éclairage et circuits légers', '240 – 530 DH'],
+                        ['Câble 2,5 mm² monofil', 'Prises et électroménager', '460 – 700 DH'],
+                        ['Câble 2×1,5 mm²', 'Extensions simples', '730 – 850 DH'],
+                        ['Câble 2×2,5 mm²', 'Prises et appareils puissants', '1 200 – 1 400 DH'],
+                        ['Câble R2V 3G2,5 mm²', 'Extérieur et installations robustes', '1 930 – 2 200 DH'],
+                        ['Câble 6 mm² monofil', 'Circuits principaux', 'Sur devis'],
+                    ],
+                ],
+                'faq' => [
+                    [
+                        'q' => 'Combien coûte un rouleau de câble 1,5 mm² de 100 m ?',
+                        'a' => 'De 240 à 530 DH environ selon la marque et le type. Le 2,5 mm² va de 460 à 700 DH. Ce sont des prix indicatifs, le prix final est confirmé dans le devis écrit.',
+                    ],
+                    [
+                        'q' => 'Dois-je acheter le câble moi-même ou vous le laisser ?',
+                        'a' => 'Les deux sont possibles : vous fournissez la matière, ou nous l’apportons et elle s’ajoute au devis à son prix exact, avant de commencer. L’essentiel est la bonne section pour chaque circuit.',
+                    ],
+                    [
+                        'q' => 'Comment obtenir le prix final ?',
+                        'a' => 'Envoyez-nous votre projet sur WhatsApp au 0664880065, ou réservez une visite gratuite : devis écrit gratuit sous 24 h avec matière, main-d’œuvre et délai.',
+                    ],
+                ],
+                'cities-title' => 'Les prix selon la ville',
+                'cities-text' => 'Les prix du tableau sont basés sur Casablanca. Nous intervenons aussi à Rabat, Salé, Témara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kénitra et Khémisset — le déplacement peut faire varier légèrement le total selon la ville, et cela apparaît clairement dans le devis.',
+                'whatsapp-message' => 'Bonjour, je veux connaître le prix de travaux d’électricité et le câble qu’il me faut. Voici les détails et les photos :',
+            ],
+            'prix-spot-led-lustre-maroc' => [
+                'title' => 'Prix des spots LED et lustres au Maroc',
+                'intro' => 'Combien coûte un spot LED encastrable ou un lustre au Maroc ? Les prix indicatifs selon le type et la puissance, ce qui fait varier le prix, et combien ajoute la pose.',
+                'price-note' => 'Ces prix sont indicatifs, à partir des fourchettes du tableau, et varient selon le marché, la marque et la quantité. Le prix final est confirmé dans un devis écrit gratuit, par téléphone ou WhatsApp au 0664880065, avant tout début de travaux — sans surprise.',
+                'sections' => [
+                    [
+                        'title' => 'Spot, panneau ou lustre ?',
+                        'text' => 'Le spot encastrable donne une lumière répartie et propre dans un faux plafond, le panneau LED est plus puissant pour les grandes surfaces, et le lustre est la pièce déco du salon. On combine souvent les deux : lustre au centre, spots sur les côtés.',
+                    ],
+                    [
+                        'title' => 'Qu’est-ce qui fait varier le prix ?',
+                        'text' => 'La puissance en watts, la qualité (aluminium ou plastique), la couleur de lumière (chaud 3000K pour le salon, blanc 6500K pour la cuisine) et le design. Les lustres en cristal varient beaucoup selon la taille et le nombre de lampes.',
+                    ],
+                    [
+                        'title' => 'La pose',
+                        'text' => 'La pose d’un spot chez nous commence à 60 DH le point, et le lustre selon la taille et la hauteur. Dans le devis, matière et pose sont détaillées séparément.',
+                    ],
+                ],
+                'price-table' => [
+                    'title' => 'Tableau des prix indicatifs de l’éclairage',
+                    'headers' => ['Type', 'Caractéristiques', 'Prix indicatif'],
+                    'rows' => [
+                        ['Spot LED encastrable 3–7 W', 'Faux plafond, à l’unité', '35 – 90 DH'],
+                        ['Panneau LED rond 12 W', 'Lumière forte et répartie', '45 – 90 DH'],
+                        ['Panneau LED 18 W', 'Grandes surfaces', '85 – 140 DH'],
+                        ['Spot cristal 3 W', 'Déco salon et couloirs', '55 – 90 DH'],
+                        ['Applique murale LED', 'Chambres et entrée', '90 – 250 DH'],
+                        ['Lustre cristal', 'Selon taille et nombre de lampes', '1 500 – 2 500 DH'],
+                    ],
+                ],
+                'faq' => [
+                    [
+                        'q' => 'Combien coûte un spot LED ?',
+                        'a' => 'Le spot encastrable classique va de 35 à 90 DH environ l’unité, le cristal de 55 à 90 DH. La pose chez nous commence à 60 DH le point.',
+                    ],
+                    [
+                        'q' => 'Combien de spots faut-il pour un salon ?',
+                        'a' => 'Cela dépend de la surface, de la hauteur sous plafond et de la disposition des meubles. Lors de la visite gratuite, nous calculons le nombre et la répartition pour une lumière ni faible ni excessive.',
+                    ],
+                    [
+                        'q' => 'Comment obtenir le prix final ?',
+                        'a' => 'Envoyez-nous les photos du salon et les mesures sur WhatsApp au 0664880065 : devis écrit gratuit sous 24 h avec matière et pose.',
+                    ],
+                ],
+                'cities-title' => 'Les prix selon la ville',
+                'cities-text' => 'Les prix du tableau sont basés sur Casablanca. Nous intervenons aussi à Rabat, Salé, Témara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kénitra et Khémisset — le déplacement peut faire varier légèrement le total selon la ville, et cela apparaît clairement dans le devis.',
+                'whatsapp-message' => 'Bonjour, je veux connaître le prix de spots LED / d’un lustre pour mon salon. Voici les photos et les mesures :',
+            ],
+            'prix-tableau-electrique-maroc' => [
+                'title' => 'Prix du tableau électrique et des disjoncteurs au Maroc',
+                'intro' => 'Combien coûtent un tableau électrique et ses disjoncteurs au Maroc ? Les prix indicatifs des composants, et pourquoi la protection différentielle 30 mA est essentielle à la sécurité de la maison.',
+                'price-note' => 'Ces prix sont indicatifs, à partir des fourchettes du tableau, et varient selon le marché, la marque et la quantité. Le prix final est confirmé dans un devis écrit gratuit, par téléphone ou WhatsApp au 0664880065, avant tout début de travaux — sans surprise.',
+                'sections' => [
+                    [
+                        'title' => 'Que contient le tableau ?',
+                        'text' => 'Le coffret, un disjoncteur par circuit (éclairage, prises, cuisine, climatisation), la protection différentielle qui protège les personnes des fuites de courant, et le câblage interne. Chaque circuit doit avoir son disjoncteur adapté.',
+                    ],
+                    [
+                        'title' => 'Pourquoi le différentiel 30 mA ?',
+                        'text' => 'Le disjoncteur classique protège les appareils, le différentiel 30 mA protège les personnes : en cas de fuite de courant, il coupe immédiatement. C’est la pièce de sécurité la plus importante de la maison, surtout pour la cuisine et la salle de bain.',
+                    ],
+                    [
+                        'title' => 'Pose et remplacement',
+                        'text' => 'La pose ou le remplacement du tableau chez nous commence à 400 DH de main-d’œuvre selon le nombre de circuits, la matière s’ajoute à son prix exact dans le devis. Le diagnostic est à 100 DH, déduit si les travaux sont réalisés.',
+                    ],
+                ],
+                'price-table' => [
+                    'title' => 'Tableau des prix indicatifs des composants',
+                    'headers' => ['Composant', 'Caractéristiques', 'Prix indicatif'],
+                    'rows' => [
+                        ['Disjoncteur différentiel 30 mA', 'Protection des personnes, 40 A', '245 – 520 DH'],
+                        ['Coffret tableau 13 modules', 'Avec borniers et terre', '940 – 1 270 DH'],
+                        ['Disjoncteur divisionnaire', '10 A éclairage / 16 A prises', 'Selon la marque'],
+                        ['Tableau complet appartement (matière + pose)', 'Selon circuits, prix du marché', '2 500 – 6 000 DH'],
+                        ['Remplacement d’un différentiel ancien', 'Matière + pose', 'Sur devis'],
+                        ['Piquet de terre + raccordement', 'Selon la nature du sol', '660 – 990 DH'],
+                    ],
+                ],
+                'faq' => [
+                    [
+                        'q' => 'Combien coûte un différentiel 30 mA ?',
+                        'a' => 'De 245 à 520 DH environ selon la marque et le type. C’est la pièce qui protège votre famille des fuites de courant : ne lésinez pas dessus.',
+                    ],
+                    [
+                        'q' => 'Faut-il remplacer un ancien tableau ?',
+                        'a' => 'Si les disjoncteurs sautent souvent, s’il n’y a pas de différentiel 30 mA, ou si les fils chauffent, un diagnostic s’impose. Le nôtre est à 100 DH, déduit si les travaux sont réalisés.',
+                    ],
+                    [
+                        'q' => 'Comment obtenir le prix final ?',
+                        'a' => 'Envoyez-nous une photo du tableau actuel sur WhatsApp au 0664880065 : devis écrit gratuit sous 24 h.',
+                    ],
+                ],
+                'cities-title' => 'Les prix selon la ville',
+                'cities-text' => 'Les prix du tableau sont basés sur Casablanca. Nous intervenons aussi à Rabat, Salé, Témara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kénitra et Khémisset — le déplacement peut faire varier légèrement le total selon la ville, et cela apparaît clairement dans le devis.',
+                'whatsapp-message' => 'Bonjour, je veux connaître le prix du remplacement / de la pose d’un tableau électrique. Voici la photo du tableau actuel :',
+            ],
+            'prix-tissu-mousse-salon-maroc' => [
+                'title' => 'Prix du tissu et de la mousse de salon marocain',
+                'intro' => 'Combien coûtent le tissu de salon et la mousse (ponge) au Maroc ? Les prix indicatifs au mètre, la différence entre les mousses, et comment se calcule le prix d’un salon complet.',
+                'price-note' => 'Ces prix sont indicatifs, à partir des fourchettes du tableau, et varient selon le marché, la marque et la quantité. Le prix final est confirmé dans un devis écrit gratuit, par téléphone ou WhatsApp au 0664880065, avant tout début de travaux — sans surprise.',
+                'sections' => [
+                    [
+                        'title' => 'La mousse : la densité fait tout',
+                        'text' => 'La mousse se vend au mètre linéaire de banquette, et la densité (33, 35, HR) détermine le confort et la durée de vie. Une mousse bas de gamme s’affaisse vite, une haute densité garde sa forme des années.',
+                    ],
+                    [
+                        'title' => 'Le tissu au mètre',
+                        'text' => 'Le tissu courant est le moins cher, le velours importé plus cher et plus luxueux. Une banquette demande environ 1,6 à 2,2 m de tissu par mètre linéaire selon la hauteur du dossier, un peu plus pour un tissu à motif.',
+                    ],
+                    [
+                        'title' => 'De la matière au salon complet',
+                        'text' => 'Mousse et tissu ne sont qu’une partie : ajoutez le bois, les coussins, la couture et la main-d’œuvre. Nos packs salon commencent à 7 900 DH, et le devis vous montre chaque ligne séparément.',
+                    ],
+                ],
+                'price-table' => [
+                    'title' => 'Tableau des prix indicatifs tissu et mousse',
+                    'headers' => ['Matière', 'Caractéristiques', 'Prix indicatif'],
+                    'rows' => [
+                        ['Mousse banquette 70×28 cm', 'Au mètre linéaire, selon densité', '475 – 655 DH/m'],
+                        ['Mousse banquette 60×28 cm', 'Au mètre linéaire, la moins chère', '440 – 560 DH/m'],
+                        ['Tissu de salon courant', 'Au mètre, laize 140 cm', '90 – 200 DH/m'],
+                        ['Velours importé', 'Au mètre, finition luxueuse', '275 – 660 DH/m'],
+                        ['Réfection salon (mousse + tissu)', 'Au mètre linéaire, prix du marché', '385 – 1 320 DH/m'],
+                        ['Changement de tissu seul', 'Mousse conservée, au mètre linéaire', '200 – 355 DH/m'],
+                    ],
+                ],
+                'faq' => [
+                    [
+                        'q' => 'Combien coûte le mètre de mousse de salon ?',
+                        'a' => 'La banquette 70×28 cm va de 475 à 655 DH environ le mètre selon la densité, la 60×28 de 440 à 560 DH. Bois, tissu et coussins ne sont pas inclus dans ce prix.',
+                    ],
+                    [
+                        'q' => 'Combien de mètres de tissu pour un salon ?',
+                        'a' => 'Environ 1,6 à 2,2 m de tissu par mètre de banquette selon la hauteur du dossier. Nous le calculons exactement lors de la visite gratuite, avant tout achat.',
+                    ],
+                    [
+                        'q' => 'Comment obtenir le prix final ?',
+                        'a' => 'Envoyez-nous les mesures des murs et les photos du salon sur WhatsApp au 0664880065 : devis écrit gratuit sous 24 h.',
+                    ],
+                ],
+                'cities-title' => 'Les prix selon la ville',
+                'cities-text' => 'Les prix du tableau sont basés sur Casablanca. Nous intervenons aussi à Rabat, Salé, Témara, Skhirat, Mohammedia, Bouznika, El Jadida, Settat, Kénitra et Khémisset — le déplacement peut faire varier légèrement le total selon la ville, et cela apparaît clairement dans le devis.',
+                'whatsapp-message' => 'Bonjour, je veux connaître le prix d’un salon marocain (mousse et tissu). Voici les mesures et les photos :',
+            ],
         ],
         'pages' => [
             'how-it-works' => [
@@ -845,6 +1073,22 @@ return [
                 'prix-mdf-maroc' => [
                     'title' => 'Prix du bois MDF au Maroc (2026) | Panneau 18 mm dès 275 DH',
                     'description' => 'Prix d’un panneau MDF 122×244 au Maroc : brut dès 275 DH, mélaminé blanc dès 460 DH, HMR dès 715 DH. Prix indicatifs et devis écrit gratuit à Casablanca.',
+                ],
+                'prix-cable-electrique-maroc' => [
+                    'title' => 'Prix du câble électrique au Maroc (2026) | rouleau 100 m dès 240 DH',
+                    'description' => 'Prix du rouleau de câble 100 m au Maroc : 1,5 mm² dès 240 DH, 2,5 mm² dès 460 DH. Prix indicatifs et devis écrit gratuit à Casablanca.',
+                ],
+                'prix-spot-led-lustre-maroc' => [
+                    'title' => 'Prix spots LED et lustres au Maroc (2026) | spot dès 35 DH',
+                    'description' => 'Spot LED encastrable dès 35 DH, panneau dès 45 DH, lustre cristal dès 1 500 DH. Prix indicatifs et pose à Casablanca.',
+                ],
+                'prix-tableau-electrique-maroc' => [
+                    'title' => 'Prix du tableau électrique au Maroc (2026) | différentiel 30 mA dès 245 DH',
+                    'description' => 'Prix des composants du tableau électrique au Maroc : différentiel 30 mA dès 245 DH, coffret 13 modules dès 940 DH. Prix indicatifs et devis gratuit.',
+                ],
+                'prix-tissu-mousse-salon-maroc' => [
+                    'title' => 'Prix tissu et mousse salon marocain (2026) | mousse dès 440 DH/m',
+                    'description' => 'Mousse de salon dès 440 DH le mètre, tissu dès 90 DH/m, velours importé dès 275 DH/m. Prix indicatifs et devis gratuit à Casablanca.',
                 ],
             ],
             'catalogues' => [

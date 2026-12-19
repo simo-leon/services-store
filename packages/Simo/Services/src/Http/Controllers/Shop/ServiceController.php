@@ -55,6 +55,11 @@ class ServiceController extends Controller
                 'prix-maintenance-maroc',
                 'prix-piscine-maroc',
                 'prix-puits-maroc',
+                'prix-mdf-maroc',
+                'prix-cable-electrique-maroc',
+                'prix-spot-led-lustre-maroc',
+                'prix-tableau-electrique-maroc',
+                'prix-tissu-mousse-salon-maroc',
             ],
         ]);
     }

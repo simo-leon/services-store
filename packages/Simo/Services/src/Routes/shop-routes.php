@@ -7,6 +7,7 @@ use Simo\Services\Http\Controllers\Shop\EstimatorController;
 use Simo\Services\Http\Controllers\Shop\GuideController;
 use Simo\Services\Http\Controllers\Shop\InquiryController;
 use Simo\Services\Http\Controllers\Shop\PageController;
+use Simo\Services\Http\Controllers\Shop\QuartierController;
 use Simo\Services\Http\Controllers\Shop\ReservationController;
 use Simo\Services\Http\Controllers\Shop\ServiceController;
 use Simo\Services\Http\Controllers\Shop\SitemapController;
@@ -60,6 +61,7 @@ Route::post('inquiries', [InquiryController::class, 'store'])->middleware('throt
 
 Route::get('villes/{slug}', [CityController::class, 'show'])->name('simo.cities.show');
 Route::get('guides/{slug}', [GuideController::class, 'show'])->name('simo.guides.show');
+Route::get('quartiers/{slug}', [QuartierController::class, 'show'])->name('simo.quartiers.show');
 
 Route::get('comment-ca-marche', [PageController::class, 'howItWorks'])->name('simo.pages.how-it-works');
 Route::get('realisations', [PageController::class, 'realisations'])->name('simo.pages.realisations');

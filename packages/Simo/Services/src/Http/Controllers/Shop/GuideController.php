@@ -27,6 +27,10 @@ class GuideController extends Controller
             'prix-piscine-maroc',
             'prix-puits-maroc',
             'prix-mdf-maroc',
+            'prix-cable-electrique-maroc',
+            'prix-spot-led-lustre-maroc',
+            'prix-tableau-electrique-maroc',
+            'prix-tissu-mousse-salon-maroc',
         ];
 
         if (! in_array($slug, $guides, true)) {
@@ -37,6 +41,10 @@ class GuideController extends Controller
             'prix-electricien-maroc' => 'electricite',
             'prix-placard-dressing-maroc' => 'mdf',
             'prix-mdf-maroc' => 'mdf',
+            'prix-cable-electrique-maroc' => 'electricite',
+            'prix-spot-led-lustre-maroc' => 'electricite',
+            'prix-tableau-electrique-maroc' => 'electricite',
+            'prix-tissu-mousse-salon-maroc' => 'salon',
             'prix-salon-marocain-maroc' => 'salon',
             'prix-climatisation-maroc' => 'climatisation',
             'prix-design-maison-maroc' => 'design',
