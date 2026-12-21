@@ -58,21 +58,22 @@ class Service extends Model
 
     /**
      * Photo per service code (package asset path). Salon/MDF/design use
-     * real Saad work photos; other pillars use varied product photos so
-     * no pillar page repeats one image on hero + every card.
+     * real Saad work photos; other pillars use semantic action photos (industrial
+     * panel/cables, maintenance diagnostic, pool, well) so every
+     * image matches its label and no page repeats one image.
      */
     public const IMAGE_MAP = [
         'ELEC-DIAG' => 'products/tool-2.jpg',
-        'ELEC-PANNE' => 'products/tool-1.jpg',
+        'ELEC-PANNE' => 'products/tool-4.jpg',
         'ELEC-PRISE' => 'products/switch-1.jpg',
         'ELEC-POINT' => 'products/switch-2.jpg',
-        'ELEC-SPOT' => 'products/lighting-1.jpg',
+        'ELEC-SPOT' => 'products/accessory-3.jpg',
         'ELEC-LUSTRE' => 'products/chandelier-1.jpg',
         'ELEC-RUBAN' => 'products/lighting-2.jpg',
-        'ELEC-TABLEAU-ORG' => 'products/tool-3.jpg',
-        'ELEC-TABLEAU-NEUF' => 'products/tool-4.jpg',
-        'ELEC-DIFF' => 'products/switch-3.jpg',
-        'ELEC-DOMOT' => 'products/switch-4.jpg',
+        'ELEC-TABLEAU-ORG' => 'semantic/maintenance-panel.jpg',
+        'ELEC-TABLEAU-NEUF' => 'semantic/industrie-panel.jpg',
+        'ELEC-DIFF' => 'semantic/maintenance-diagnostic.jpg',
+        'ELEC-DOMOT' => 'products/switch-3.jpg',
         'MDF-TV' => 'saad/mdf-tv.jpg',
         'MDF-HAB' => 'saad/mdf-habillage.jpg',
         'MDF-PLACARD' => 'saad/mdf-placard.jpg',
@@ -85,47 +86,47 @@ class Service extends Model
         'PACK-ESSENTIEL' => 'saad/salon-essentiel.jpg',
         'PACK-CONFORT' => 'saad/salon-confort.jpg',
         'PACK-PREMIUM' => 'saad/salon-premium.jpg',
-        'CLIM-INSTALL' => 'products/ac-1.jpg',
+        'CLIM-INSTALL' => 'semantic/clim-install.jpg',
         'CLIM-ENTRET' => 'products/ac-2.jpg',
         'CLIM-DEPANN' => 'products/ac-3.jpg',
-        'IND-INSTALL' => 'products/tool-1.jpg',
-        'IND-TABLEAU' => 'products/tool-3.jpg',
-        'IND-CABLAGE' => 'products/tool-2.jpg',
-        'MAINT-CONTRAT' => 'products/tool-4.jpg',
-        'MAINT-PREVENT' => 'products/tool-2.jpg',
-        'MAINT-URGENT' => 'products/tool-1.jpg',
-        'PISC-CONSTR' => 'products/pump-4.jpg',
+        'IND-INSTALL' => 'semantic/industrie-worker.jpg',
+        'IND-TABLEAU' => 'semantic/industrie-panel.jpg',
+        'IND-CABLAGE' => 'semantic/industrie-cables.jpg',
+        'MAINT-CONTRAT' => 'semantic/maintenance-checklist.jpg',
+        'MAINT-PREVENT' => 'semantic/maintenance-diagnostic.jpg',
+        'MAINT-URGENT' => 'semantic/maintenance-panel.jpg',
+        'PISC-CONSTR' => 'semantic/piscine-pool.jpg',
         'PISC-NETTOY' => 'products/pump-2.jpg',
-        'PISC-POMPE' => 'products/pump-1.jpg',
-        'PUITS-REPAR' => 'products/pump-3.jpg',
-        'PUITS-POMPE' => 'products/pump-4.jpg',
+        'PISC-POMPE' => 'products/pump-3.jpg',
+        'PUITS-REPAR' => 'semantic/puits-well.jpg',
+        'PUITS-POMPE' => 'semantic/puits-pump.jpg',
         'DESIGN-MAISON' => 'saad/mdf-lit.jpg',
     ];
 
 
     /** Homepage hologram photo per pillar (distinct from pillar/catalogue cards). */
     public const HOLOGRAM_IMAGES = [
-        'electricite' => 'products/lighting-1.jpg',
+        'electricite' => 'semantic/electricite-install.jpg',
         'mdf' => 'saad/mdf-tv.jpg',
         'salon' => 'saad/salon-premium.jpg',
-        'climatisation' => 'products/ac-1.jpg',
+        'climatisation' => 'semantic/clim-install.jpg',
         'design' => 'saad/mdf-lit.jpg',
-        'industrie' => 'products/tool-3.jpg',
-        'maintenance' => 'products/tool-4.jpg',
-        'piscines' => 'products/pump-1.jpg',
+        'industrie' => 'semantic/industrie-cables.jpg',
+        'maintenance' => 'semantic/maintenance-diagnostic.jpg',
+        'piscines' => 'semantic/piscine-pool.jpg',
     ];
 
     /** Catalogue card photo per pillar (distinct from pillar/hologram cards). */
     public const CATALOGUE_IMAGES = [
-        'electricite' => 'products/switch-1.jpg',
+        'electricite' => 'electricite.jpg',
         'mdf' => 'saad/salon-table.jpg',
         'salon' => 'saad/salon-essentiel.jpg',
-        'climatisation' => 'products/ac-2.jpg',
+        'climatisation' => 'climatisation.jpg',
         'design' => 'saad/mdf-bureau.jpg',
-        'industrie' => 'products/tool-1.jpg',
-        'maintenance' => 'products/tool-2.jpg',
-        'piscines' => 'products/pump-2.jpg',
-        'puits' => 'products/pump-3.jpg',
+        'industrie' => 'industrie.jpg',
+        'maintenance' => 'maintenance.jpg',
+        'piscines' => 'piscines.jpg',
+        'puits' => 'puits.jpg',
     ];
 
     /**
