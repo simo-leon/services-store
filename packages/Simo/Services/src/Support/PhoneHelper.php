@@ -5,7 +5,7 @@ namespace Simo\Services\Support;
 class PhoneHelper
 {
     /**
-     * Normalize a Moroccan phone number into WhatsApp wa.me format (e.g. 212664880065).
+     * Normalize a Moroccan phone number into WhatsApp wa.me format (e.g. 212645174924).
      */
     public static function normalizeWhatsApp(?string $phone): string
     {

@@ -31,7 +31,7 @@ class GenerateLlmsTxtCommand extends Command
         $lines[] = '';
         $lines[] = '> Squidlux (سكويدلوكس) — خدمات المنزل بجودة عالية. La maison, notre métier.';
         $lines[] = '> Home services in Casablanca, Morocco: electricity, custom MDF carpentry, salon furnishing, air conditioning, full home design, industrial electricity, maintenance, swimming pools and well repair.';
-        $lines[] = '> Address: Hay El Fellah, Casablanca. Phone / WhatsApp: 0664880065 (+212664880065).';
+        $lines[] = '> Address: Hay El Fellah, Casablanca. Phone / WhatsApp: 0645174924 (+212645174924).';
         $lines[] = '> No online payment — pay on delivery (cash). Free consultation, written quote within 24 hours, 50% advance only for custom MDF.';
         $lines[] = '';
         $lines[] = '## Services';
@@ -67,7 +67,7 @@ class GenerateLlmsTxtCommand extends Command
         $lines[] = '';
         $lines[] = '## How to order / reserve';
         $lines[] = '';
-        $lines[] = '1. Book a visit on the site (/reservation) or ask a free question via WhatsApp (+212664880065).';
+        $lines[] = '1. Book a visit on the site (/reservation) or ask a free question via WhatsApp (+212645174924).';
         $lines[] = '2. We visit, take measurements and give a written quote within 24 hours.';
         $lines[] = '3. Custom MDF needs a 50% advance before cutting. Electricity is paid after the work.';
         $lines[] = '4. We do the work, the client checks it, and pays on delivery. No online payment, ever.';

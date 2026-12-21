@@ -450,11 +450,11 @@ return [
                 'other-title' => 'Autres quartiers de Casablanca',
                 'whatsapp-message' => 'Bonjour, je suis à :quartier et je veux un devis. Voici les détails et les photos :',
                 'seo-title' => 'Électricien et menuisier MDF à :quartier, Casablanca | Squidlux',
-                'seo-description' => 'Électricité, menuiserie MDF, salons et climatisation à :quartier, Casablanca. Visite gratuite, devis écrit sous 24 h, WhatsApp 0664880065.',
+                'seo-description' => 'Électricité, menuiserie MDF, salons et climatisation à :quartier, Casablanca. Visite gratuite, devis écrit sous 24 h, WhatsApp 0645174924.',
                 'faq' => [
                     [
                         'q' => 'Intervenez-vous à :quartier ?',
-                        'a' => 'Oui, :quartier fait partie des quartiers que nous couvrons à Casablanca, avec 10 villes autour. Réservez une visite ou écrivez-nous sur WhatsApp au 0664880065.',
+                        'a' => 'Oui, :quartier fait partie des quartiers que nous couvrons à Casablanca, avec 10 villes autour. Réservez une visite ou écrivez-nous sur WhatsApp au 0645174924.',
                     ],
                     [
                         'q' => 'Combien coûte le déplacement jusqu’à :quartier ?',
@@ -462,7 +462,7 @@ return [
                     ],
                     [
                         'q' => 'Comment obtenir un devis ?',
-                        'a' => 'Réservez une visite gratuite ou envoyez photos et mesures sur WhatsApp au 0664880065 : devis écrit gratuit sous 24 h, paiement à la livraison.',
+                        'a' => 'Réservez une visite gratuite ou envoyez photos et mesures sur WhatsApp au 0645174924 : devis écrit gratuit sous 24 h, paiement à la livraison.',
                     ],
                 ],
             ],
@@ -698,7 +698,7 @@ return [
                     ],
                     [
                         'q' => 'Comment obtenir le prix final de mon projet ?',
-                        'a' => 'Envoyez-nous les mesures et les photos sur WhatsApp au 0664880065, ou réservez une visite gratuite : nous prenons les mesures chez vous et vous remettons un devis écrit gratuit sous 24 h, avec matière, découpe, accessoires, pose et délai.',
+                        'a' => 'Envoyez-nous les mesures et les photos sur WhatsApp au 0645174924, ou réservez une visite gratuite : nous prenons les mesures chez vous et vous remettons un devis écrit gratuit sous 24 h, avec matière, découpe, accessoires, pose et délai.',
                     ],
                 ],
                 'cities-title' => 'Les prix selon la ville',
@@ -708,7 +708,7 @@ return [
             'prix-cable-electrique-maroc' => [
                 'title' => 'Prix du câble électrique au Maroc',
                 'intro' => 'Combien coûte un rouleau de câble électrique au Maroc ? Les prix indicatifs selon la section (1,5 et 2,5 mm²) et le type de câble, et ce qui fait varier le prix avant vos travaux d’électricité.',
-                'price-note' => 'Ces prix sont indicatifs, à partir des fourchettes du tableau, et varient selon le marché, la marque et la quantité. Le prix final est confirmé dans un devis écrit gratuit, par téléphone ou WhatsApp au 0664880065, avant tout début de travaux — sans surprise.',
+                'price-note' => 'Ces prix sont indicatifs, à partir des fourchettes du tableau, et varient selon le marché, la marque et la quantité. Le prix final est confirmé dans un devis écrit gratuit, par téléphone ou WhatsApp au 0645174924, avant tout début de travaux — sans surprise.',
                 'sections' => [
                     [
                         'title' => 'Quelle section vous faut-il ?',
@@ -746,7 +746,7 @@ return [
                     ],
                     [
                         'q' => 'Comment obtenir le prix final ?',
-                        'a' => 'Envoyez-nous votre projet sur WhatsApp au 0664880065, ou réservez une visite gratuite : devis écrit gratuit sous 24 h avec matière, main-d’œuvre et délai.',
+                        'a' => 'Envoyez-nous votre projet sur WhatsApp au 0645174924, ou réservez une visite gratuite : devis écrit gratuit sous 24 h avec matière, main-d’œuvre et délai.',
                     ],
                 ],
                 'cities-title' => 'Les prix selon la ville',
@@ -756,7 +756,7 @@ return [
             'prix-spot-led-lustre-maroc' => [
                 'title' => 'Prix des spots LED et lustres au Maroc',
                 'intro' => 'Combien coûte un spot LED encastrable ou un lustre au Maroc ? Les prix indicatifs selon le type et la puissance, ce qui fait varier le prix, et combien ajoute la pose.',
-                'price-note' => 'Ces prix sont indicatifs, à partir des fourchettes du tableau, et varient selon le marché, la marque et la quantité. Le prix final est confirmé dans un devis écrit gratuit, par téléphone ou WhatsApp au 0664880065, avant tout début de travaux — sans surprise.',
+                'price-note' => 'Ces prix sont indicatifs, à partir des fourchettes du tableau, et varient selon le marché, la marque et la quantité. Le prix final est confirmé dans un devis écrit gratuit, par téléphone ou WhatsApp au 0645174924, avant tout début de travaux — sans surprise.',
                 'sections' => [
                     [
                         'title' => 'Spot, panneau ou lustre ?',
@@ -794,7 +794,7 @@ return [
                     ],
                     [
                         'q' => 'Comment obtenir le prix final ?',
-                        'a' => 'Envoyez-nous les photos du salon et les mesures sur WhatsApp au 0664880065 : devis écrit gratuit sous 24 h avec matière et pose.',
+                        'a' => 'Envoyez-nous les photos du salon et les mesures sur WhatsApp au 0645174924 : devis écrit gratuit sous 24 h avec matière et pose.',
                     ],
                 ],
                 'cities-title' => 'Les prix selon la ville',
@@ -804,7 +804,7 @@ return [
             'prix-tableau-electrique-maroc' => [
                 'title' => 'Prix du tableau électrique et des disjoncteurs au Maroc',
                 'intro' => 'Combien coûtent un tableau électrique et ses disjoncteurs au Maroc ? Les prix indicatifs des composants, et pourquoi la protection différentielle 30 mA est essentielle à la sécurité de la maison.',
-                'price-note' => 'Ces prix sont indicatifs, à partir des fourchettes du tableau, et varient selon le marché, la marque et la quantité. Le prix final est confirmé dans un devis écrit gratuit, par téléphone ou WhatsApp au 0664880065, avant tout début de travaux — sans surprise.',
+                'price-note' => 'Ces prix sont indicatifs, à partir des fourchettes du tableau, et varient selon le marché, la marque et la quantité. Le prix final est confirmé dans un devis écrit gratuit, par téléphone ou WhatsApp au 0645174924, avant tout début de travaux — sans surprise.',
                 'sections' => [
                     [
                         'title' => 'Que contient le tableau ?',
@@ -842,7 +842,7 @@ return [
                     ],
                     [
                         'q' => 'Comment obtenir le prix final ?',
-                        'a' => 'Envoyez-nous une photo du tableau actuel sur WhatsApp au 0664880065 : devis écrit gratuit sous 24 h.',
+                        'a' => 'Envoyez-nous une photo du tableau actuel sur WhatsApp au 0645174924 : devis écrit gratuit sous 24 h.',
                     ],
                 ],
                 'cities-title' => 'Les prix selon la ville',
@@ -852,7 +852,7 @@ return [
             'prix-tissu-mousse-salon-maroc' => [
                 'title' => 'Prix du tissu et de la mousse de salon marocain',
                 'intro' => 'Combien coûtent le tissu de salon et la mousse (ponge) au Maroc ? Les prix indicatifs au mètre, la différence entre les mousses, et comment se calcule le prix d’un salon complet.',
-                'price-note' => 'Ces prix sont indicatifs, à partir des fourchettes du tableau, et varient selon le marché, la marque et la quantité. Le prix final est confirmé dans un devis écrit gratuit, par téléphone ou WhatsApp au 0664880065, avant tout début de travaux — sans surprise.',
+                'price-note' => 'Ces prix sont indicatifs, à partir des fourchettes du tableau, et varient selon le marché, la marque et la quantité. Le prix final est confirmé dans un devis écrit gratuit, par téléphone ou WhatsApp au 0645174924, avant tout début de travaux — sans surprise.',
                 'sections' => [
                     [
                         'title' => 'La mousse : la densité fait tout',
@@ -890,7 +890,7 @@ return [
                     ],
                     [
                         'q' => 'Comment obtenir le prix final ?',
-                        'a' => 'Envoyez-nous les mesures des murs et les photos du salon sur WhatsApp au 0664880065 : devis écrit gratuit sous 24 h.',
+                        'a' => 'Envoyez-nous les mesures des murs et les photos du salon sur WhatsApp au 0645174924 : devis écrit gratuit sous 24 h.',
                     ],
                 ],
                 'cities-title' => 'Les prix selon la ville',
@@ -933,7 +933,7 @@ return [
             'from-price' => 'À partir de :price DH',
             'address' => 'Hay El Fellah, Casablanca',
             'address-label' => 'Adresse',
-            'phone' => '0664880065',
+            'phone' => '0645174924',
             'phone-label' => 'Téléphone',
             'free-consultation' => 'Consultation gratuite',
         ],
@@ -1126,7 +1126,7 @@ return [
             'meta-description' => 'Téléchargez le catalogue :name en PDF : tous les modèles et designs, avec installation et livraison. Squidlux — Casablanca. Paiement à la livraison.',
             'contact-title' => 'Contactez-nous',
             'contact-site' => 'Site : squidlux.com',
-            'contact-whatsapp' => 'WhatsApp / téléphone : 0664880065 — Hay El Fellah, Casablanca',
+            'contact-whatsapp' => 'WhatsApp / téléphone : 0645174924 — Hay El Fellah, Casablanca',
         ],
         'estimator' => [
             'seo-title' => 'Estimateur de devis en ligne | Squidlux — Casablanca',

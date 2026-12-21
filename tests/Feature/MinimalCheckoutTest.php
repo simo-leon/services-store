@@ -64,7 +64,7 @@ beforeEach(function () {
         'address' => ['12 Rue Test'],
         'city' => 'Casablanca',
         'country' => 'MA',
-        'phone' => '0664880065',
+        'phone' => '0645174924',
         'use_for_shipping' => 1,
     ];
 });
@@ -221,7 +221,7 @@ it('shows WhatsApp order details on the success page and no email wording', func
     $this->get(route('shop.checkout.onepage.success').'?locale=ar')
         ->assertOk()
         ->assertSee('سنرسل لك تفاصيل طلبك ومعلومات التتبع على واتساب')
-        ->assertSee('https://wa.me/212664880065')
+        ->assertSee('https://wa.me/212645174924')
         ->assertSee((string) $order->increment_id)
         ->assertDontSee('سنقوم بإرسال تفاصيل طلبك')
         ->assertDontSee('إلى بريدك الإلكتروني')

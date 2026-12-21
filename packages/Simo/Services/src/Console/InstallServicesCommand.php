@@ -57,7 +57,7 @@ class InstallServicesCommand extends Command
     }
 
     /**
-     * Real business details given by Simo: Squidlux, WhatsApp/phone 0664880065,
+     * Real business details given by Simo: Squidlux, WhatsApp/phone 0645174924,
      * address Hay El Fellah, Casablanca.
      *
      * The address is locale-based (see system.php): one row per locale,
@@ -69,8 +69,8 @@ class InstallServicesCommand extends Command
     {
         $business = [
             'general.services.business.business_name' => 'Squidlux',
-            'general.services.business.whatsapp_number' => '212664880065',
-            'general.services.business.phone' => '0664880065',
+            'general.services.business.whatsapp_number' => '212645174924',
+            'general.services.business.phone' => '0645174924',
         ];
 
         foreach ($business as $code => $value) {

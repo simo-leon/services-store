@@ -9,10 +9,10 @@ use Tests\TestCase;
 uses(TestCase::class);
 
 it('normalizes Moroccan phone numbers into WhatsApp format', function () {
-    expect(PhoneHelper::normalizeWhatsApp('0664880065'))->toBe('212664880065')
-        ->and(PhoneHelper::normalizeWhatsApp('+212 664-880065'))->toBe('212664880065')
-        ->and(PhoneHelper::normalizeWhatsApp('00212664880065'))->toBe('212664880065')
-        ->and(PhoneHelper::normalizeWhatsApp('2120664880065'))->toBe('212664880065');
+    expect(PhoneHelper::normalizeWhatsApp('0645174924'))->toBe('212645174924')
+        ->and(PhoneHelper::normalizeWhatsApp('+212 645-174924'))->toBe('212645174924')
+        ->and(PhoneHelper::normalizeWhatsApp('00212645174924'))->toBe('212645174924')
+        ->and(PhoneHelper::normalizeWhatsApp('2120645174924'))->toBe('212645174924');
 });
 
 it('renders the Squidlux home page, estimator, tracker and catalogues in fr, ar and en', function (string $locale) {
@@ -42,7 +42,7 @@ it('pre-fills reservation form and lets clients track bookings by normalized pho
         'time_slot' => Reservation::TIME_SLOTS[0],
         'city' => 'casablanca',
         'customer_name' => 'Karim Test',
-        'phone' => '0664880065',
+        'phone' => '0645174924',
         'notes' => 'Test booking',
     ]);
 

@@ -7,7 +7,7 @@
         'provider' => [
             '@type' => 'LocalBusiness',
             'name' => 'Squidlux',
-            'telephone' => '+212664880065',
+            'telephone' => '+212645174924',
             'address' => [
                 '@type' => 'PostalAddress',
                 'streetAddress' => trans('simo-services::app.shop.common.address'),

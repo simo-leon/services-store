@@ -386,11 +386,11 @@ return [
                 'other-title' => 'Other Casablanca neighbourhoods',
                 'whatsapp-message' => 'Hello, I am in :quartier and I want a quote. Here are the details and photos:',
                 'seo-title' => 'Electrician and MDF carpenter in :quartier, Casablanca | Squidlux',
-                'seo-description' => 'Electrical work, MDF carpentry, salons and air conditioning in :quartier, Casablanca. Free visit, written quote within 24 h, WhatsApp 0664880065.',
+                'seo-description' => 'Electrical work, MDF carpentry, salons and air conditioning in :quartier, Casablanca. Free visit, written quote within 24 h, WhatsApp 0645174924.',
                 'faq' => [
                     [
                         'q' => 'Do you work in :quartier?',
-                        'a' => 'Yes, :quartier is one of the Casablanca neighbourhoods we cover, along with 10 nearby cities. Book a visit or message us on WhatsApp on 0664880065.',
+                        'a' => 'Yes, :quartier is one of the Casablanca neighbourhoods we cover, along with 10 nearby cities. Book a visit or message us on WhatsApp on 0645174924.',
                     ],
                     [
                         'q' => 'How much is travel to :quartier?',
@@ -398,7 +398,7 @@ return [
                     ],
                     [
                         'q' => 'How do I get a quote?',
-                        'a' => 'Book a free visit or send photos and measurements on WhatsApp on 0664880065: free written quote within 24 h, payment on delivery.',
+                        'a' => 'Book a free visit or send photos and measurements on WhatsApp on 0645174924: free written quote within 24 h, payment on delivery.',
                     ],
                 ],
             ],
@@ -634,7 +634,7 @@ return [
                     ],
                     [
                         'q' => 'How do I get the final price for my project?',
-                        'a' => 'Send us the measurements and photos on WhatsApp at 0664880065, or book a free visit: we measure at your home and give you a free written quote within 24 hours, covering material, cutting, accessories, installation and timing.',
+                        'a' => 'Send us the measurements and photos on WhatsApp at 0645174924, or book a free visit: we measure at your home and give you a free written quote within 24 hours, covering material, cutting, accessories, installation and timing.',
                     ],
                 ],
                 'cities-title' => 'Prices by city',
@@ -644,7 +644,7 @@ return [
             'prix-cable-electrique-maroc' => [
                 'title' => 'Electrical cable prices in Morocco',
                 'intro' => 'How much does a roll of electrical cable cost in Morocco? Indicative prices by section (1.5 and 2.5 mm²) and cable type, and what changes the price before your electrical work.',
-                'price-note' => 'These are indicative prices, starting from the ranges in the table, and they vary with the market, brand and quantity. The final price is confirmed in a free written quote by phone or WhatsApp on 0664880065 before any work starts — no surprises.',
+                'price-note' => 'These are indicative prices, starting from the ranges in the table, and they vary with the market, brand and quantity. The final price is confirmed in a free written quote by phone or WhatsApp on 0645174924 before any work starts — no surprises.',
                 'sections' => [
                     [
                         'title' => 'Which section do you need?',
@@ -682,7 +682,7 @@ return [
                     ],
                     [
                         'q' => 'How do I get the final price?',
-                        'a' => 'Send us your project on WhatsApp on 0664880065, or book a free visit: free written quote within 24 h with materials, labour and deadline.',
+                        'a' => 'Send us your project on WhatsApp on 0645174924, or book a free visit: free written quote within 24 h with materials, labour and deadline.',
                     ],
                 ],
                 'cities-title' => 'Prices by city',
@@ -692,7 +692,7 @@ return [
             'prix-spot-led-lustre-maroc' => [
                 'title' => 'LED spot and chandelier prices in Morocco',
                 'intro' => 'How much does a recessed LED spot or a chandelier cost in Morocco? Indicative prices by type and wattage, what changes the price, and how much installation adds.',
-                'price-note' => 'These are indicative prices, starting from the ranges in the table, and they vary with the market, brand and quantity. The final price is confirmed in a free written quote by phone or WhatsApp on 0664880065 before any work starts — no surprises.',
+                'price-note' => 'These are indicative prices, starting from the ranges in the table, and they vary with the market, brand and quantity. The final price is confirmed in a free written quote by phone or WhatsApp on 0645174924 before any work starts — no surprises.',
                 'sections' => [
                     [
                         'title' => 'Spot, panel or chandelier?',
@@ -730,7 +730,7 @@ return [
                     ],
                     [
                         'q' => 'How do I get the final price?',
-                        'a' => 'Send salon photos and measurements on WhatsApp on 0664880065 for a free written quote within 24 h, materials and installation included.',
+                        'a' => 'Send salon photos and measurements on WhatsApp on 0645174924 for a free written quote within 24 h, materials and installation included.',
                     ],
                 ],
                 'cities-title' => 'Prices by city',
@@ -740,7 +740,7 @@ return [
             'prix-tableau-electrique-maroc' => [
                 'title' => 'Electrical panel and breaker prices in Morocco',
                 'intro' => 'How much do an electrical panel and its breakers cost in Morocco? Indicative component prices, and why 30 mA differential protection matters for your home’s safety.',
-                'price-note' => 'These are indicative prices, starting from the ranges in the table, and they vary with the market, brand and quantity. The final price is confirmed in a free written quote by phone or WhatsApp on 0664880065 before any work starts — no surprises.',
+                'price-note' => 'These are indicative prices, starting from the ranges in the table, and they vary with the market, brand and quantity. The final price is confirmed in a free written quote by phone or WhatsApp on 0645174924 before any work starts — no surprises.',
                 'sections' => [
                     [
                         'title' => 'What is inside the panel?',
@@ -778,7 +778,7 @@ return [
                     ],
                     [
                         'q' => 'How do I get the final price?',
-                        'a' => 'Send a photo of your current panel on WhatsApp on 0664880065 for a free written quote within 24 h.',
+                        'a' => 'Send a photo of your current panel on WhatsApp on 0645174924 for a free written quote within 24 h.',
                     ],
                 ],
                 'cities-title' => 'Prices by city',
@@ -788,7 +788,7 @@ return [
             'prix-tissu-mousse-salon-maroc' => [
                 'title' => 'Moroccan salon fabric and foam prices',
                 'intro' => 'How much do salon fabric and foam (ponge) cost in Morocco? Indicative prices per metre, the difference between foam types, and how a complete salon price is worked out.',
-                'price-note' => 'These are indicative prices, starting from the ranges in the table, and they vary with the market, brand and quantity. The final price is confirmed in a free written quote by phone or WhatsApp on 0664880065 before any work starts — no surprises.',
+                'price-note' => 'These are indicative prices, starting from the ranges in the table, and they vary with the market, brand and quantity. The final price is confirmed in a free written quote by phone or WhatsApp on 0645174924 before any work starts — no surprises.',
                 'sections' => [
                     [
                         'title' => 'Foam: density is everything',
@@ -826,7 +826,7 @@ return [
                     ],
                     [
                         'q' => 'How do I get the final price?',
-                        'a' => 'Send wall measurements and salon photos on WhatsApp on 0664880065 for a free written quote within 24 h.',
+                        'a' => 'Send wall measurements and salon photos on WhatsApp on 0645174924 for a free written quote within 24 h.',
                     ],
                 ],
                 'cities-title' => 'Prices by city',
@@ -869,7 +869,7 @@ return [
             'from-price' => 'From :price DH',
             'address' => 'Hay El Fellah, Casablanca',
             'address-label' => 'Address',
-            'phone' => '0664880065',
+            'phone' => '0645174924',
             'phone-label' => 'Phone',
             'free-consultation' => 'Free consultation',
         ],
@@ -1041,7 +1041,7 @@ return [
             'meta-description' => 'Download the :name catalogue as PDF: all models and designs, with installation and delivery. Squidlux — Casablanca. Cash on delivery.',
             'contact-title' => 'Contact us',
             'contact-site' => 'Website: squidlux.com',
-            'contact-whatsapp' => 'WhatsApp / phone: 0664880065 — Hay El Fellah, Casablanca',
+            'contact-whatsapp' => 'WhatsApp / phone: 0645174924 — Hay El Fellah, Casablanca',
         ],
     ],
 ];
