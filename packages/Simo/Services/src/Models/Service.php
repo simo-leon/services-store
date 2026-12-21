@@ -118,15 +118,15 @@ class Service extends Model
 
     /** Catalogue card photo per pillar (distinct from pillar/hologram cards). */
     public const CATALOGUE_IMAGES = [
-        'electricite' => 'electricite.jpg',
+        'electricite' => 'semantic/electricite-room.jpg',
         'mdf' => 'saad/salon-table.jpg',
         'salon' => 'saad/salon-essentiel.jpg',
-        'climatisation' => 'climatisation.jpg',
+        'climatisation' => 'semantic/clim-room.jpg',
         'design' => 'saad/mdf-bureau.jpg',
-        'industrie' => 'industrie.jpg',
-        'maintenance' => 'maintenance.jpg',
-        'piscines' => 'piscines.jpg',
-        'puits' => 'puits.jpg',
+        'industrie' => 'semantic/industrie-worker.jpg',
+        'maintenance' => 'semantic/maintenance-checklist.jpg',
+        'piscines' => 'semantic/piscine-terrace.jpg',
+        'puits' => 'semantic/puits-pump.jpg',
     ];
 
     /**
