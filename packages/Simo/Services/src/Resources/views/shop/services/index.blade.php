@@ -142,7 +142,7 @@
                                     style="transform: rotateY({{ $index * 45 }}deg) translateZ(var(--radius));"
                                 >
                                     <img
-                                        src="{{ asset('vendor/simo-services/images/'.$category.'.jpg') }}"
+                                        src="{{ asset('vendor/simo-services/images/'.\Simo\Services\Models\Service::HOLOGRAM_IMAGES[$category]) }}"
                                         alt="@lang('simo-services::app.shop.categories.'.$category)"
                                         loading="{{ $index < 3 ? 'eager' : 'lazy' }}"
                                     />

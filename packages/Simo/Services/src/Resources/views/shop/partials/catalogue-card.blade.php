@@ -1,5 +1,5 @@
 <article class="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800">
-    <img src="{{ asset('vendor/simo-services/images/'.$catalogue['pillar'].'.jpg') }}" alt="{{ $catalogue['name'] }}" class="simo-catalogue-img w-full object-cover" loading="lazy" />
+    <img src="{{ asset('vendor/simo-services/images/'.(\Simo\Services\Models\Service::CATALOGUE_IMAGES[$catalogue['pillar']] ?? $catalogue['pillar'].'.jpg')) }}" alt="{{ $catalogue['name'] }}" class="simo-catalogue-img w-full object-cover" loading="lazy" />
 
     <div class="flex grow flex-col p-5">
         <h3 class="text-lg font-bold text-gray-900 dark:text-white">{{ $catalogue['name'] }}</h3>

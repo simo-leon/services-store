@@ -102,6 +102,32 @@ class Service extends Model
         'DESIGN-MAISON' => 'saad/mdf-lit.jpg',
     ];
 
+
+    /** Homepage hologram photo per pillar (distinct from pillar/catalogue cards). */
+    public const HOLOGRAM_IMAGES = [
+        'electricite' => 'products/lighting-1.jpg',
+        'mdf' => 'saad/mdf-tv.jpg',
+        'salon' => 'saad/salon-premium.jpg',
+        'climatisation' => 'products/ac-1.jpg',
+        'design' => 'saad/mdf-lit.jpg',
+        'industrie' => 'products/tool-3.jpg',
+        'maintenance' => 'products/tool-4.jpg',
+        'piscines' => 'products/pump-1.jpg',
+    ];
+
+    /** Catalogue card photo per pillar (distinct from pillar/hologram cards). */
+    public const CATALOGUE_IMAGES = [
+        'electricite' => 'products/switch-1.jpg',
+        'mdf' => 'saad/salon-table.jpg',
+        'salon' => 'saad/salon-essentiel.jpg',
+        'climatisation' => 'products/ac-2.jpg',
+        'design' => 'saad/mdf-bureau.jpg',
+        'industrie' => 'products/tool-1.jpg',
+        'maintenance' => 'products/tool-2.jpg',
+        'piscines' => 'products/pump-2.jpg',
+        'puits' => 'products/pump-3.jpg',
+    ];
+
     /**
      * Translated text with fallback: requested locale → fr → en → first value.
      */
