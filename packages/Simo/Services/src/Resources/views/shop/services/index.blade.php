@@ -251,7 +251,7 @@
 
         <section class="mt-10 overflow-hidden rounded-2xl border border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/40 md:mt-14">
             <div class="grid md:grid-cols-2">
-                <img src="{{ asset('vendor/simo-services/images/design.jpg') }}" alt="@lang('simo-services::app.shop.hub.design')" class="simo-hero-img w-full object-cover" />
+                <img src="{{ asset('vendor/simo-services/images/saad/mdf-cuisine.jpg') }}" alt="@lang('simo-services::app.shop.hub.design')" class="simo-hero-img w-full object-cover" />
 
                 <div class="p-6 md:p-10">
                     <p class="text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">

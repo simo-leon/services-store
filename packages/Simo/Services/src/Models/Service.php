@@ -55,6 +55,53 @@ class Service extends Model
         'puits' => 'puits',
     ];
 
+
+    /**
+     * Photo per service code (package asset path). Salon/MDF/design use
+     * real Saad work photos; other pillars use varied product photos so
+     * no pillar page repeats one image on hero + every card.
+     */
+    public const IMAGE_MAP = [
+        'ELEC-DIAG' => 'products/tool-2.jpg',
+        'ELEC-PANNE' => 'products/tool-1.jpg',
+        'ELEC-PRISE' => 'products/switch-1.jpg',
+        'ELEC-POINT' => 'products/switch-2.jpg',
+        'ELEC-SPOT' => 'products/lighting-1.jpg',
+        'ELEC-LUSTRE' => 'products/chandelier-1.jpg',
+        'ELEC-RUBAN' => 'products/lighting-2.jpg',
+        'ELEC-TABLEAU-ORG' => 'products/tool-3.jpg',
+        'ELEC-TABLEAU-NEUF' => 'products/tool-4.jpg',
+        'ELEC-DIFF' => 'products/switch-3.jpg',
+        'ELEC-DOMOT' => 'products/switch-4.jpg',
+        'MDF-TV' => 'saad/mdf-tv.jpg',
+        'MDF-HAB' => 'saad/mdf-habillage.jpg',
+        'MDF-PLACARD' => 'saad/mdf-placard.jpg',
+        'MDF-DRESSING' => 'saad/mdf-dressing.jpg',
+        'MDF-BIBLIO' => 'saad/mdf-biblio.jpg',
+        'MDF-ENTREE' => 'saad/mdf-entree.jpg',
+        'MDF-BUREAU' => 'saad/mdf-bureau.jpg',
+        'MDF-TABLE' => 'saad/salon-table.jpg',
+        'MDF-REPAR' => 'saad/mdf-reparation.jpg',
+        'PACK-ESSENTIEL' => 'saad/salon-essentiel.jpg',
+        'PACK-CONFORT' => 'saad/salon-confort.jpg',
+        'PACK-PREMIUM' => 'saad/salon-premium.jpg',
+        'CLIM-INSTALL' => 'products/ac-1.jpg',
+        'CLIM-ENTRET' => 'products/ac-2.jpg',
+        'CLIM-DEPANN' => 'products/ac-3.jpg',
+        'IND-INSTALL' => 'products/tool-1.jpg',
+        'IND-TABLEAU' => 'products/tool-3.jpg',
+        'IND-CABLAGE' => 'products/tool-2.jpg',
+        'MAINT-CONTRAT' => 'products/tool-4.jpg',
+        'MAINT-PREVENT' => 'products/tool-2.jpg',
+        'MAINT-URGENT' => 'products/tool-1.jpg',
+        'PISC-CONSTR' => 'products/pump-4.jpg',
+        'PISC-NETTOY' => 'products/pump-2.jpg',
+        'PISC-POMPE' => 'products/pump-1.jpg',
+        'PUITS-REPAR' => 'products/pump-3.jpg',
+        'PUITS-POMPE' => 'products/pump-4.jpg',
+        'DESIGN-MAISON' => 'saad/mdf-lit.jpg',
+    ];
+
     /**
      * Translated text with fallback: requested locale → fr → en → first value.
      */
@@ -132,6 +179,10 @@ class Service extends Model
     {
         if ($this->image) {
             return asset('vendor/simo-services/images/'.$this->image);
+        }
+
+        if (isset(self::IMAGE_MAP[$this->code])) {
+            return asset('vendor/simo-services/images/'.self::IMAGE_MAP[$this->code]);
         }
 
         return asset('vendor/simo-services/images/'.$this->category.'.jpg');

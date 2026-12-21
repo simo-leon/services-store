@@ -14,50 +14,6 @@ class GenerateCataloguesCommand extends Command
 
     protected $description = 'Generate one PDF catalogue per service pillar (Arabic, A4) with full PDF metadata, from the real service data. Each service is shown as a MODEL (photo + design description), with no prices — price is on request only.';
 
-    /**
-     * Model photo per service code, from the existing package image assets.
-     * A service with its own image uses it; otherwise this map applies;
-     * anything unmapped falls back to the pillar image.
-     */
-    protected const MODEL_IMAGES = [
-        'ELEC-DIAG' => 'products/tool-2.jpg',
-        'ELEC-PANNE' => 'products/tool-1.jpg',
-        'ELEC-PRISE' => 'products/switch-1.jpg',
-        'ELEC-POINT' => 'products/switch-2.jpg',
-        'ELEC-SPOT' => 'products/lighting-1.jpg',
-        'ELEC-LUSTRE' => 'products/chandelier-1.jpg',
-        'ELEC-RUBAN' => 'products/lighting-2.jpg',
-        'ELEC-TABLEAU-ORG' => 'products/tool-3.jpg',
-        'ELEC-TABLEAU-NEUF' => 'products/tool-4.jpg',
-        'ELEC-DIFF' => 'products/switch-3.jpg',
-        'ELEC-DOMOT' => 'products/switch-4.jpg',
-        'MDF-TV' => 'saad/mdf-tv.jpg',
-        'MDF-HAB' => 'saad/mdf-habillage.jpg',
-        'MDF-PLACARD' => 'saad/mdf-placard.jpg',
-        'MDF-DRESSING' => 'saad/mdf-dressing.jpg',
-        'MDF-BIBLIO' => 'saad/mdf-biblio.jpg',
-        'MDF-ENTREE' => 'saad/mdf-entree.jpg',
-        'MDF-BUREAU' => 'saad/mdf-bureau.jpg',
-        'MDF-TABLE' => 'saad/salon-table.jpg',
-        'MDF-REPAR' => 'saad/mdf-reparation.jpg',
-        'PACK-ESSENTIEL' => 'saad/salon-essentiel.jpg',
-        'PACK-CONFORT' => 'saad/salon-confort.jpg',
-        'PACK-PREMIUM' => 'saad/salon-premium.jpg',
-        'CLIM-INSTALL' => 'products/ac-1.jpg',
-        'CLIM-ENTRET' => 'products/ac-2.jpg',
-        'CLIM-DEPANN' => 'products/ac-3.jpg',
-        'IND-INSTALL' => 'products/tool-1.jpg',
-        'IND-TABLEAU' => 'products/tool-3.jpg',
-        'IND-CABLAGE' => 'products/tool-2.jpg',
-        'MAINT-CONTRAT' => 'products/tool-4.jpg',
-        'MAINT-PREVENT' => 'products/tool-2.jpg',
-        'MAINT-URGENT' => 'products/tool-1.jpg',
-        'PISC-CONSTR' => 'piscines.jpg',
-        'PISC-NETTOY' => 'products/pump-2.jpg',
-        'PISC-POMPE' => 'products/pump-1.jpg',
-        'PUITS-REPAR' => 'products/pump-3.jpg',
-        'PUITS-POMPE' => 'products/pump-4.jpg',
-    ];
 
     public function __construct(
         protected ServiceRepository $serviceRepository
@@ -146,8 +102,8 @@ class GenerateCataloguesCommand extends Command
             return $base.$service->image;
         }
 
-        if (isset(self::MODEL_IMAGES[$service->code])) {
-            return $base.self::MODEL_IMAGES[$service->code];
+        if (isset(Service::IMAGE_MAP[$service->code])) {
+            return $base.Service::IMAGE_MAP[$service->code];
         }
 
         return $base.$service->category.'.jpg';
