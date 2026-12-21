@@ -80,9 +80,9 @@ class Service extends Model
         'MDF-DRESSING' => 'saad/mdf-dressing.jpg',
         'MDF-BIBLIO' => 'saad/mdf-biblio.jpg',
         'MDF-ENTREE' => 'saad/mdf-entree.jpg',
-        'MDF-BUREAU' => 'saad/mdf-bureau.jpg',
-        'MDF-TABLE' => 'saad/salon-table.jpg',
-        'MDF-REPAR' => 'saad/mdf-reparation.jpg',
+        'MDF-BUREAU' => 'saad/mdf-bureau-new.jpg',
+        'MDF-TABLE' => 'saad/mdf-table-new.jpg',
+        'MDF-REPAR' => 'saad/mdf-reparation-new.jpg',
         'PACK-ESSENTIEL' => 'saad/salon-essentiel.jpg',
         'PACK-CONFORT' => 'saad/salon-confort.jpg',
         'PACK-PREMIUM' => 'saad/salon-premium.jpg',
@@ -100,7 +100,7 @@ class Service extends Model
         'PISC-POMPE' => 'products/pump-3.jpg',
         'PUITS-REPAR' => 'semantic/puits-well.jpg',
         'PUITS-POMPE' => 'semantic/puits-pump.jpg',
-        'DESIGN-MAISON' => 'saad/mdf-lit.jpg',
+        'DESIGN-MAISON' => 'saad/design-maison-new.jpg',
     ];
 
 
@@ -108,7 +108,7 @@ class Service extends Model
     public const HOLOGRAM_IMAGES = [
         'electricite' => 'semantic/electricite-install.jpg',
         'mdf' => 'saad/mdf-tv.jpg',
-        'salon' => 'saad/salon-table.jpg',
+        'salon' => 'saad/hologram-salon-new.jpg',
         'climatisation' => 'semantic/clim-install.jpg',
         'design' => 'hero.jpg',
         'industrie' => 'semantic/industrie-cables.jpg',
