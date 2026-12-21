@@ -108,9 +108,9 @@ class Service extends Model
     public const HOLOGRAM_IMAGES = [
         'electricite' => 'semantic/electricite-install.jpg',
         'mdf' => 'saad/mdf-tv.jpg',
-        'salon' => 'saad/salon-premium.jpg',
+        'salon' => 'saad/salon-table.jpg',
         'climatisation' => 'semantic/clim-install.jpg',
-        'design' => 'saad/mdf-lit.jpg',
+        'design' => 'hero.jpg',
         'industrie' => 'semantic/industrie-cables.jpg',
         'maintenance' => 'semantic/maintenance-diagnostic.jpg',
         'piscines' => 'semantic/piscine-pool.jpg',
