@@ -69,7 +69,7 @@ class Service extends Model
         'ELEC-POINT' => 'products/switch-2.jpg',
         'ELEC-SPOT' => 'products/accessory-3.jpg',
         'ELEC-LUSTRE' => 'products/chandelier-1.jpg',
-        'ELEC-RUBAN' => 'products/lighting-2.jpg',
+        'ELEC-RUBAN' => 'products/lighting-1.jpg',
         'ELEC-TABLEAU-ORG' => 'semantic/maintenance-panel.jpg',
         'ELEC-TABLEAU-NEUF' => 'semantic/industrie-panel.jpg',
         'ELEC-DIFF' => 'semantic/maintenance-diagnostic.jpg',
@@ -96,7 +96,7 @@ class Service extends Model
         'MAINT-PREVENT' => 'semantic/maintenance-diagnostic.jpg',
         'MAINT-URGENT' => 'semantic/maintenance-panel.jpg',
         'PISC-CONSTR' => 'semantic/piscine-pool.jpg',
-        'PISC-NETTOY' => 'products/pump-2.jpg',
+        'PISC-NETTOY' => 'semantic/piscine-terrace.jpg',
         'PISC-POMPE' => 'products/pump-3.jpg',
         'PUITS-REPAR' => 'semantic/puits-well.jpg',
         'PUITS-POMPE' => 'semantic/puits-pump.jpg',
@@ -118,10 +118,10 @@ class Service extends Model
 
     /** Catalogue card photo per pillar (distinct from pillar/hologram cards). */
     public const CATALOGUE_IMAGES = [
-        'electricite' => 'semantic/electricite-room.jpg',
+        'electricite' => 'products/accessory-4.jpg',
         'mdf' => 'saad/salon-table.jpg',
         'salon' => 'saad/salon-essentiel.jpg',
-        'climatisation' => 'semantic/clim-room.jpg',
+        'climatisation' => 'products/ac-1.jpg',
         'design' => 'saad/mdf-bureau.jpg',
         'industrie' => 'semantic/industrie-worker.jpg',
         'maintenance' => 'semantic/maintenance-checklist.jpg',
