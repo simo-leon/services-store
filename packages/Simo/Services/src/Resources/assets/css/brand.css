@@ -1554,7 +1554,7 @@ button[type="submit"] {
 }
 
 .simo-hero-title {
-    font-size: clamp(2.3rem, 5.6vw, 4.1rem);
+    font-size: clamp(1.85rem, 3.4vw, 2.9rem);
     font-weight: 900;
     line-height: 1.25;
     color: var(--sql-text);
@@ -3194,4 +3194,17 @@ main form.rounded-lg, .simo-mdf-est { box-shadow: 0 24px 48px rgba(0,0,0,.55), 0
 @media (max-width: 767px) {
     .simo-holo-card { box-shadow: 0 0 14px rgba(204, 255, 0, .22); }
     .simo-particle { display: none; }
+}
+
+/* Hero balance (2026-12-23): title strong but not screen-filling;
+   hologram front = MDF/salon/design/lighting only. */
+.simo-hero-title { line-height: 1.18; max-width: 16ch; }
+.simo-holo-4 { --radius: 168px; }
+.simo-holo-4 .simo-holo-card { width: 150px; margin: -104px 0 0 -75px; }
+.simo-holo-4 .simo-holo-card img { height: 96px; }
+@media (max-width: 767px) {
+    .simo-hero-title { font-size: clamp(1.7rem, 7.5vw, 2.15rem); max-width: none; }
+    .simo-holo-4 { --radius: 118px; }
+    .simo-holo-4 .simo-holo-card { width: 118px; margin: -86px 0 0 -59px; }
+    .simo-holo-4 .simo-holo-card img { height: 76px; }
 }

@@ -8,11 +8,11 @@
     <meta property="og:description" content="@lang('simo-services::app.shop.seo.reviews.description')" />
     <meta property="og:url" content="{{ url()->full() }}" />
     <meta property="og:locale" content="{{ app()->getLocale() === 'ar' ? 'ar_MA' : (app()->getLocale() === 'fr' ? 'fr_FR' : 'en_US') }}" />
-    <meta property="og:image" content="{{ asset('vendor/simo-services/images/hero.jpg') }}" />
+    <meta property="og:image" content="{{ asset('vendor/simo-services/images/hero.jpg'?v=20261223b') }}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="@lang('simo-services::app.shop.seo.reviews.title')" />
     <meta name="twitter:description" content="@lang('simo-services::app.shop.seo.reviews.description')" />
-    <meta name="twitter:image" content="{{ asset('vendor/simo-services/images/hero.jpg') }}" />
+    <meta name="twitter:image" content="{{ asset('vendor/simo-services/images/hero.jpg'?v=20261223b') }}" />
     <link rel="alternate" hreflang="fr" href="{{ route('simo.pages.reviews') }}?locale=fr" />
     <link rel="alternate" hreflang="ar" href="{{ route('simo.pages.reviews') }}?locale=ar" />
     <link rel="alternate" hreflang="en" href="{{ route('simo.pages.reviews') }}?locale=en" />

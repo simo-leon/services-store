@@ -12,11 +12,11 @@
     <meta property="og:description" content="@lang('simo-services::app.shop.seo.hub.description')" />
     <meta property="og:url" content="{{ url()->full() }}" />
     <meta property="og:locale" content="{{ app()->getLocale() === 'ar' ? 'ar_MA' : (app()->getLocale() === 'fr' ? 'fr_FR' : 'en_US') }}" />
-    <meta property="og:image" content="{{ asset('vendor/simo-services/images/hero.jpg') }}" />
+    <meta property="og:image" content="{{ asset('vendor/simo-services/images/hero.jpg'?v=20261223b') }}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="@lang('simo-services::app.shop.seo.hub.title')" />
     <meta name="twitter:description" content="@lang('simo-services::app.shop.seo.hub.description')" />
-    <meta name="twitter:image" content="{{ asset('vendor/simo-services/images/hero.jpg') }}" />
+    <meta name="twitter:image" content="{{ asset('vendor/simo-services/images/hero.jpg'?v=20261223b') }}" />
     <link rel="alternate" hreflang="fr" href="{{ route('shop.home.index') }}?locale=fr" />
     <link rel="alternate" hreflang="ar" href="{{ route('shop.home.index') }}?locale=ar" />
     <link rel="alternate" hreflang="en" href="{{ route('shop.home.index') }}?locale=en" />
@@ -113,7 +113,7 @@
                     </div>
                 </div>
 
-                <div class="simo-holo" data-simo-holo>
+                <div class="simo-holo simo-holo-4" data-simo-holo>
                     <div class="simo-holo-beam"></div>
                     <div class="simo-holo-base"></div>
 
@@ -136,16 +136,16 @@
                         </div>
 
                         <div class="simo-holo-cylinder">
-                            @foreach (['mdf', 'salon', 'design', 'electricite', 'climatisation', 'industrie', 'maintenance', 'piscines'] as $index => $category)
+                            @foreach (['mdf', 'salon', 'design', 'electricite'] as $index => $category)
                                 <a
                                     href="{{ route('simo.services.pillar.'.$category) }}"
                                     class="simo-holo-card {{ $index < 3 ? 'simo-holo-priority' : 'simo-holo-secondary' }}"
-                                    style="transform: rotateY({{ $index * 45 }}deg) translateZ(var(--radius));"
+                                    style="transform: rotateY({{ $index * 90 }}deg) translateZ(var(--radius));"
                                 >
                                     <img
-                                        src="{{ asset('vendor/simo-services/images/'.\Simo\Services\Models\Service::HOLOGRAM_IMAGES[$category]) }}"
+                                        src="{{ asset('vendor/simo-services/images/'.\Simo\Services\Models\Service::HOLOGRAM_IMAGES[$category]).'?v=20261223b' }}"
                                         alt="@lang('simo-services::app.shop.categories.'.$category)"
-                                        loading="{{ $index < 3 ? 'eager' : 'lazy' }}" decoding="async" @if ($index === 0) fetchpriority="high" @endif
+                                        loading="eager" decoding="async" @if ($index === 0) fetchpriority="high" @endif
                                     />
                                     <span class="hc-name">@lang('simo-services::app.shop.categories.'.$category)</span>
                                     <span class="hc-count">{{ $pillars[$category]->count() }} @lang('simo-services::app.shop.nav.services')</span>
@@ -199,7 +199,7 @@
                     ['saad/salon-confort.jpg', 'realisation-salon-confort', 'simo.services.pillar.salon'],
                 ] as $realisation)
                     <a href="{{ route($realisation[2]) }}" class="simo-real-card">
-                        <img src="{{ asset('vendor/simo-services/images/'.$realisation[0]) }}" alt="@lang('simo-services::app.shop.hub.'.$realisation[1])" loading="lazy" decoding="async" />
+                        <img src="{{ asset('vendor/simo-services/images/'.$realisation[0]).'?v=20261223b' }}" alt="@lang('simo-services::app.shop.hub.'.$realisation[1])" loading="lazy" decoding="async" />
                         <div class="simo-real-body">
                             <h3>@lang('simo-services::app.shop.hub.'.$realisation[1])</h3>
                             <p>@lang('simo-services::app.shop.hub.'.$realisation[1].'-text')</p>
@@ -213,7 +213,7 @@
 
         <section class="simo-flagship mt-10 overflow-hidden rounded-2xl border border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/40 md:mt-14">
             <div class="grid md:grid-cols-2">
-                <img src="{{ asset('vendor/simo-services/images/saad/design-home.jpg') }}" alt="@lang('simo-services::app.shop.hub.design')" class="simo-hero-img w-full object-cover" loading="lazy" decoding="async" />
+                <img src="{{ asset('vendor/simo-services/images/saad/design-home.jpg'?v=20261223b') }}" alt="@lang('simo-services::app.shop.hub.design')" class="simo-hero-img w-full object-cover" loading="lazy" decoding="async" />
 
                 <div class="p-6 md:p-10">
                     <p class="text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">

@@ -205,14 +205,14 @@ class Service extends Model
     public function imageUrl(): string
     {
         if ($this->image) {
-            return asset('vendor/simo-services/images/'.$this->image);
+            return asset('vendor/simo-services/images/'.$this->image).'?v=20261223b';
         }
 
         if (isset(self::IMAGE_MAP[$this->code])) {
-            return asset('vendor/simo-services/images/'.self::IMAGE_MAP[$this->code]);
+            return asset('vendor/simo-services/images/'.self::IMAGE_MAP[$this->code]).'?v=20261223b';
         }
 
-        return asset('vendor/simo-services/images/'.$this->category.'.jpg');
+        return asset('vendor/simo-services/images/'.$this->category.'.jpg?v=20261223b');
     }
 
     public function scopeActive($query)

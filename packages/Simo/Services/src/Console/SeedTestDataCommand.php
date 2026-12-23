@@ -110,12 +110,12 @@ class SeedTestDataCommand extends Command
         $channelId = DB::table('channels')->where('code', 'default')->value('id');
         $imagesDir = __DIR__.'/../Resources/assets/images';
 
-        Storage::put('channel/squidlux-logo.png', file_get_contents($imagesDir.'/logo.png'));
-        Storage::put('channel/squidlux-logo-mark.png', file_get_contents($imagesDir.'/logo-mark.png'));
+        Storage::put('channel/squidlux-logo-v2.png', file_get_contents($imagesDir.'/logo.png'));
+        Storage::put('channel/squidlux-logo-mark-v2.png', file_get_contents($imagesDir.'/logo-mark.png'));
 
         DB::table('channels')->where('id', $channelId)->update([
-            'logo' => 'channel/squidlux-logo.png',
-            'favicon' => 'channel/squidlux-logo-mark.png',
+            'logo' => 'channel/squidlux-logo-v2.png',
+            'favicon' => 'channel/squidlux-logo-mark-v2.png',
         ]);
 
         foreach (['fr', 'ar', 'en'] as $locale) {

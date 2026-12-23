@@ -8,11 +8,11 @@
     <meta property="og:description" content="@lang('simo-services::app.shop.seo.pillar.'.$category.'.description')" />
     <meta property="og:url" content="{{ url()->full() }}" />
     <meta property="og:locale" content="{{ app()->getLocale() === 'ar' ? 'ar_MA' : (app()->getLocale() === 'fr' ? 'fr_FR' : 'en_US') }}" />
-    <meta property="og:image" content="{{ asset('vendor/simo-services/images/'.$category.'.jpg') }}" />
+    <meta property="og:image" content="{{ asset('vendor/simo-services/images/'.$category.'.jpg?v=20261223b') }}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="@lang('simo-services::app.shop.seo.pillar.'.$category.'.title')" />
     <meta name="twitter:description" content="@lang('simo-services::app.shop.seo.pillar.'.$category.'.description')" />
-    <meta name="twitter:image" content="{{ asset('vendor/simo-services/images/'.$category.'.jpg') }}" />
+    <meta name="twitter:image" content="{{ asset('vendor/simo-services/images/'.$category.'.jpg?v=20261223b') }}" />
     <link rel="alternate" hreflang="fr" href="{{ route('simo.services.pillar.'.$category) }}?locale=fr" />
     <link rel="alternate" hreflang="ar" href="{{ route('simo.services.pillar.'.$category) }}?locale=ar" />
     <link rel="alternate" hreflang="en" href="{{ route('simo.services.pillar.'.$category) }}?locale=en" />
@@ -64,7 +64,7 @@
 
     <div class="mx-auto max-w-7xl px-4 py-6 md:py-10">
         <section class="relative overflow-hidden rounded-2xl">
-            <img src="{{ asset('vendor/simo-services/images/'.$category.'.jpg') }}" alt="@lang('simo-services::app.shop.categories.'.$category)" class="absolute inset-0 h-full w-full object-cover" fetchpriority="high" decoding="async" />
+            <img src="{{ asset('vendor/simo-services/images/'.$category.'.jpg?v=20261223b') }}" alt="@lang('simo-services::app.shop.categories.'.$category)" class="absolute inset-0 h-full w-full object-cover" fetchpriority="high" decoding="async" />
 
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/20"></div>
 

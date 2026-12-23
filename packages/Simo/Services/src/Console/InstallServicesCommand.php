@@ -112,7 +112,7 @@ class InstallServicesCommand extends Command
             'channel_code' => null,
             'locale_code' => null,
         ], [
-            'value' => 'channel/squidlux-logo.png',
+            'value' => 'channel/squidlux-logo-v2.png',
         ]);
 
         $this->coreConfigRepository->updateOrCreate([
@@ -120,7 +120,7 @@ class InstallServicesCommand extends Command
             'channel_code' => null,
             'locale_code' => null,
         ], [
-            'value' => 'channel/squidlux-logo-mark.png',
+            'value' => 'channel/squidlux-logo-mark-v2.png',
         ]);
 
         /*
@@ -187,12 +187,12 @@ class InstallServicesCommand extends Command
         $sourceDir = __DIR__.'/../Resources/assets/images';
 
         Storage::disk('public')->put(
-            'channel/squidlux-logo.png',
+            'channel/squidlux-logo-v2.png',
             file_get_contents($sourceDir.'/logo.png')
         );
 
         Storage::disk('public')->put(
-            'channel/squidlux-logo-mark.png',
+            'channel/squidlux-logo-mark-v2.png',
             file_get_contents($sourceDir.'/logo-mark.png')
         );
 
@@ -204,8 +204,8 @@ class InstallServicesCommand extends Command
             return;
         }
 
-        $channel->logo = 'channel/squidlux-logo.png';
-        $channel->favicon = 'channel/squidlux-logo-mark.png';
+        $channel->logo = 'channel/squidlux-logo-v2.png';
+        $channel->favicon = 'channel/squidlux-logo-mark-v2.png';
         $channel->save();
 
         foreach (['ar', 'fr', 'en'] as $locale) {
