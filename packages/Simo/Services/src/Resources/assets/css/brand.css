@@ -3185,3 +3185,13 @@ main form.rounded-lg, .simo-mdf-est { box-shadow: 0 24px 48px rgba(0,0,0,.55), 0
     .simo-reveal, .simo-catalogue-item > article, main details, main table tbody tr,
     .simo-btn-volt, .simo-price, .simo-reveal img { transform: none !important; transition: none !important; }
 }
+
+/* Performance (2026-12-23): pause infinite animations off-screen/hidden. */
+.simo-anim-paused *, .simo-anim-paused *::before, .simo-anim-paused *::after,
+.simo-hero-offscreen .simo-holo-cylinder, .simo-hero-offscreen .simo-offerbar-track,
+.simo-hero-offscreen .simo-particle, .simo-hero-offscreen .simo-ring,
+.simo-hero-offscreen .simo-chip-float { animation-play-state: paused !important; }
+@media (max-width: 767px) {
+    .simo-holo-card { box-shadow: 0 0 14px rgba(204, 255, 0, .22); }
+    .simo-particle { display: none; }
+}

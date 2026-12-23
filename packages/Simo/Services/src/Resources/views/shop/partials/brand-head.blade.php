@@ -1,3 +1,5 @@
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="icon" type="image/svg+xml" href="{{ asset('vendor/simo-services/images/logo-mark.svg') }}" />
 <link rel="icon" type="image/png" href="{{ asset('vendor/simo-services/images/logo-mark.png') }}" />
 <link rel="stylesheet" href="{{ asset('vendor/simo-services/css/brand.css') }}?v={{ file_exists(public_path('vendor/simo-services/css/brand.css')) ? filemtime(public_path('vendor/simo-services/css/brand.css')) : '1' }}" />
@@ -61,6 +63,10 @@
             return;
         }
 
+        if (! window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            return;
+        }
+
         if (navigator.connection && navigator.connection.saveData) {
             return;
         }
@@ -121,5 +127,28 @@
                 active = null;
             }
         });
+    });
+</script>
+
+{{-- Performance: pause infinite 3D/marquee animations when the tab is
+     hidden or the hero is off-screen, so scrolling stays light. --}}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var root = document.documentElement;
+
+        function sync() {
+            root.classList.toggle('simo-anim-paused', document.hidden);
+        }
+
+        document.addEventListener('visibilitychange', sync);
+        sync();
+
+        var hero = document.querySelector('.simo-neon-hero, .simo-offerbar');
+
+        if (hero && 'IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+                root.classList.toggle('simo-hero-offscreen', ! entries[0].isIntersecting);
+            }, { rootMargin: '120px' }).observe(hero);
+        }
     });
 </script>

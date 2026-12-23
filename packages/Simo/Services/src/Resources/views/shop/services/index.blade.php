@@ -145,7 +145,7 @@
                                     <img
                                         src="{{ asset('vendor/simo-services/images/'.\Simo\Services\Models\Service::HOLOGRAM_IMAGES[$category]) }}"
                                         alt="@lang('simo-services::app.shop.categories.'.$category)"
-                                        loading="{{ $index < 3 ? 'eager' : 'lazy' }}"
+                                        loading="{{ $index < 3 ? 'eager' : 'lazy' }}" decoding="async" @if ($index === 0) fetchpriority="high" @endif
                                     />
                                     <span class="hc-name">@lang('simo-services::app.shop.categories.'.$category)</span>
                                     <span class="hc-count">{{ $pillars[$category]->count() }} @lang('simo-services::app.shop.nav.services')</span>
@@ -199,7 +199,7 @@
                     ['saad/salon-confort.jpg', 'realisation-salon-confort', 'simo.services.pillar.salon'],
                 ] as $realisation)
                     <a href="{{ route($realisation[2]) }}" class="simo-real-card">
-                        <img src="{{ asset('vendor/simo-services/images/'.$realisation[0]) }}" alt="@lang('simo-services::app.shop.hub.'.$realisation[1])" loading="lazy" />
+                        <img src="{{ asset('vendor/simo-services/images/'.$realisation[0]) }}" alt="@lang('simo-services::app.shop.hub.'.$realisation[1])" loading="lazy" decoding="async" />
                         <div class="simo-real-body">
                             <h3>@lang('simo-services::app.shop.hub.'.$realisation[1])</h3>
                             <p>@lang('simo-services::app.shop.hub.'.$realisation[1].'-text')</p>
@@ -213,7 +213,7 @@
 
         <section class="simo-flagship mt-10 overflow-hidden rounded-2xl border border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/40 md:mt-14">
             <div class="grid md:grid-cols-2">
-                <img src="{{ asset('vendor/simo-services/images/saad/design-home.jpg') }}" alt="@lang('simo-services::app.shop.hub.design')" class="simo-hero-img w-full object-cover" />
+                <img src="{{ asset('vendor/simo-services/images/saad/design-home.jpg') }}" alt="@lang('simo-services::app.shop.hub.design')" class="simo-hero-img w-full object-cover" loading="lazy" decoding="async" />
 
                 <div class="p-6 md:p-10">
                     <p class="text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">

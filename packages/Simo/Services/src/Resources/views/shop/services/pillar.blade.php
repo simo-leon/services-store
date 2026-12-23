@@ -64,7 +64,7 @@
 
     <div class="mx-auto max-w-7xl px-4 py-6 md:py-10">
         <section class="relative overflow-hidden rounded-2xl">
-            <img src="{{ asset('vendor/simo-services/images/'.$category.'.jpg') }}" alt="@lang('simo-services::app.shop.categories.'.$category)" class="absolute inset-0 h-full w-full object-cover" />
+            <img src="{{ asset('vendor/simo-services/images/'.$category.'.jpg') }}" alt="@lang('simo-services::app.shop.categories.'.$category)" class="absolute inset-0 h-full w-full object-cover" fetchpriority="high" decoding="async" />
 
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-black/20"></div>
 
