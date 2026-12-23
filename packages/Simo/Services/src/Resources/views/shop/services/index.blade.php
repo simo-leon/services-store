@@ -460,7 +460,7 @@
             </h2>
 
             <div class="simo-faq-list">
-                @foreach ([1, 2, 3, 4, 5] as $question)
+                @foreach ([1, 2, 3, 4, 5, 6, 7, 8, 9] as $question)
                     <details class="simo-faq-item">
                         <summary>@lang('simo-services::app.shop.hub.faq-'.$question.'-q')</summary>
                         <p>@lang('simo-services::app.shop.hub.faq-'.$question.'-a')</p>
@@ -472,7 +472,7 @@
                 {!! json_encode([
                     '@context' => 'https://schema.org',
                     '@type' => 'FAQPage',
-                    'mainEntity' => collect([1, 2, 3, 4, 5])->map(fn ($question) => [
+                    'mainEntity' => collect([1, 2, 3, 4, 5, 6, 7, 8, 9])->map(fn ($question) => [
                         '@type' => 'Question',
                         'name' => trans('simo-services::app.shop.hub.faq-'.$question.'-q'),
                         'acceptedAnswer' => [
