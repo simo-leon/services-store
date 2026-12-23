@@ -67,10 +67,25 @@ return [
             ],
         ],
     ], [
+        'key' => 'general.services.google',
+        'name' => 'simo-services::app.configuration.services.google.title',
+        'info' => 'simo-services::app.configuration.services.google.title-info',
+        'sort' => 3,
+        'fields' => [
+            [
+                'name' => 'gtm_id',
+                'title' => 'simo-services::app.configuration.services.google.gtm-id',
+                'info' => 'simo-services::app.configuration.services.google.gtm-id-info',
+                'type' => 'text',
+                'default' => '',
+                'channel_based' => true,
+            ],
+        ],
+    ], [
         'key' => 'general.services.whatsapp-float',
         'name' => 'simo-services::app.configuration.services.whatsapp-float.title',
         'info' => 'simo-services::app.configuration.services.whatsapp-float.title-info',
-        'sort' => 3,
+        'sort' => 4,
         'fields' => [
             [
                 'name' => 'enabled',

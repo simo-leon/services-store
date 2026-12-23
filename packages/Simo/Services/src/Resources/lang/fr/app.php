@@ -120,6 +120,12 @@ return [
                 'domain-verification' => 'Code de vérification du domaine',
                 'domain-verification-info' => 'Le contenu de la balise meta facebook-domain-verification.',
             ],
+            'google' => [
+                'title' => 'Google (GTM / Ads)',
+                'title-info' => 'Google Tag Manager pour mesurer les conversions. Laisser vide jusqu’à la création des comptes.',
+                'gtm-id' => 'ID du conteneur GTM',
+                'gtm-id-info' => 'Ex. GTM-XXXXXXX. Quand il est rempli au bon format, GTM se charge sur toutes les pages.',
+            ],
             'whatsapp-float' => [
                 'title' => 'Bouton WhatsApp flottant',
                 'title-info' => 'Bouton WhatsApp sur toutes les pages de la boutique, avec un message pré-rempli selon la page.',

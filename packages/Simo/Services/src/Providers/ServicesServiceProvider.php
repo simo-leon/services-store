@@ -149,6 +149,7 @@ class ServicesServiceProvider extends ServiceProvider
 
         Event::listen('bagisto.shop.layout.head.after', function (ViewRenderEventManager $viewRenderEventManager) {
             $viewRenderEventManager->addTemplate('simo-services::shop.partials.meta-pixel');
+            $viewRenderEventManager->addTemplate('simo-services::shop.partials.google-tracking');
             $viewRenderEventManager->addTemplate('simo-services::shop.partials.brand-head');
         });
 

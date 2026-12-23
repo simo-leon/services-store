@@ -120,6 +120,12 @@ return [
                 'domain-verification' => 'رمز التحقق من الدومين',
                 'domain-verification-info' => 'محتوى وسم meta الخاص بـ facebook-domain-verification.',
             ],
+            'google' => [
+                'title' => 'Google (GTM / Ads)',
+                'title-info' => 'Google Tag Manager لقياس التحويلات. اتركه فارغا حتى إنشاء الحسابات.',
+                'gtm-id' => 'معرف حاوية GTM',
+                'gtm-id-info' => 'مثال: GTM-XXXXXXX. عند ملئه بصيغة صحيحة، يعمل GTM في كل الصفحات.',
+            ],
             'whatsapp-float' => [
                 'title' => 'زر واتساب العائم',
                 'title-info' => 'زر واتساب يظهر في كل صفحات المتجر، مع رسالة جاهزة حسب الصفحة.',
