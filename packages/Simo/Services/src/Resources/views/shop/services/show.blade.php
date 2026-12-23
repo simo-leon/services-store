@@ -142,6 +142,10 @@
                     @lang('simo-services::app.shop.common.devis-24h') · @lang('simo-services::app.shop.common.no-payment')
                 </p>
 
+                @if (in_array($service->slug, ['habillage-mural-mdf', 'placard-sur-mesure', 'dressing-sur-mesure', 'meuble-tv-sur-mesure']))
+                    @include('simo-services::shop.partials.mdf-estimator', ['mdfEstDefault' => $service->slug])
+                @endif
+
                 <section class="mt-10">
                     <h2 class="text-xl font-bold text-gray-900 dark:text-white">@lang('simo-services::app.shop.services.faq.title')</h2>
 

@@ -321,6 +321,8 @@
             </div>
         </section>
 
+        @include('simo-services::shop.partials.mdf-estimator')
+
         <section class="mt-12 md:mt-16">
             <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
                 @lang('simo-services::app.shop.hub.group-home-title')
