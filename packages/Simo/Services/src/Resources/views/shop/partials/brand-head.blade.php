@@ -52,3 +52,74 @@
         items.forEach(function (item) { observer.observe(item); });
     });
 </script>
+
+{{-- Site-wide 3D tilt (2026-12-23): light CSS-3D, no WebGL. Skips forms,
+     checkout/cart, header/footer; respects reduced motion and save-data. --}}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            return;
+        }
+
+        if (navigator.connection && navigator.connection.saveData) {
+            return;
+        }
+
+        if (/\/(checkout|cart)(\/|$)/.test(window.location.pathname)) {
+            return;
+        }
+
+        var selector = '.simo-reveal, .simo-real-card, .simo-step-card, .simo-why-card, .simo-trust-item, .simo-stat-card, .simo-guide-card, .simo-shop-cat, .simo-catalogue-item > article';
+        var active = null;
+        var frame = null;
+
+        document.addEventListener('pointermove', function (event) {
+            var card = event.target.closest(selector);
+
+            if (card && (card.closest('form, header, footer') || card.querySelector('input, select, textarea'))) {
+                card = null;
+            }
+
+            if (active && active !== card) {
+                active.classList.remove('simo-tilting');
+                active.style.transform = '';
+                active = null;
+            }
+
+            if (! card || frame) {
+                return;
+            }
+
+            var clientX = event.clientX;
+            var clientY = event.clientY;
+
+            frame = requestAnimationFrame(function () {
+                frame = null;
+
+                var rect = card.getBoundingClientRect();
+
+                if (! rect.width || ! rect.height) {
+                    return;
+                }
+
+                var x = (clientX - rect.left) / rect.width - 0.5;
+                var y = (clientY - rect.top) / rect.height - 0.5;
+                var max = window.innerWidth < 768 ? 6 : 10;
+
+                active = card;
+                card.classList.add('simo-tilting');
+                card.style.transform = 'rotateY(' + (x * max) + 'deg) rotateX(' + (-y * max * 0.8) + 'deg) translateZ(12px)';
+                card.style.setProperty('--shx', (-x * 26) + 'px');
+                card.style.setProperty('--shy', (18 - y * 14) + 'px');
+            });
+        }, { passive: true });
+
+        document.addEventListener('pointerleave', function () {
+            if (active) {
+                active.classList.remove('simo-tilting');
+                active.style.transform = '';
+                active = null;
+            }
+        });
+    });
+</script>

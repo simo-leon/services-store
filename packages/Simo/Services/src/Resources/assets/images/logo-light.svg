@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 100" role="img" aria-label="Squidlux">
+
+  <path d="M16 64 V37 L60 11 L104 37 V64" fill="none" stroke="#0a0a0a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="60" y1="19" x2="60" y2="31" stroke="#0a0a0a" stroke-width="2.5"/>
+  <path d="M51 43 L56.5 31 H63.5 L69 43 Z" fill="#00cfff"/>
+  <circle cx="60" cy="46.5" r="3" fill="#00cfff"/>
+  <rect x="29" y="53" width="29" height="19" rx="4" fill="none" stroke="#0a0a0a" stroke-width="4.5"/>
+  <rect x="62" y="53" width="29" height="19" rx="4" fill="none" stroke="#0a0a0a" stroke-width="4.5"/>
+  <path d="M66 68 V57 H87" fill="none" stroke="#ccff00" stroke-width="2.5"/>
+  <path d="M24 72 V60 a4 4 0 0 1 4-4 M96 72 V60 a4 4 0 0 0-4-4" fill="none" stroke="#0a0a0a" stroke-width="4.5" stroke-linecap="round"/>
+  <rect x="22" y="72" width="76" height="6" rx="3" fill="#0a0a0a"/>
+  <path d="M30 84 L27 89 M90 84 L93 89" stroke="#0a0a0a" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M10 94 H102 L109 99" fill="none" stroke="#ccff00" stroke-width="4" stroke-linecap="round"/>
+  <text x="132" y="68" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="54" font-weight="600" letter-spacing="-1" fill="#0a0a0a">Squidlux</text>
+</svg>

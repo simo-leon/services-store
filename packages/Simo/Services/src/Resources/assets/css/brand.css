@@ -3056,3 +3056,132 @@ footer a:hover {
     .simo-mdf-est-field-wide { grid-column: auto; }
     .simo-mdf-est-price { font-size: 2.4rem; }
 }
+
+/* --- Homepage full 3D (2026-12-23): CSS-3D depth everywhere, no WebGL,
+   ads-landing light. Scoped to .simo-home-3d (homepage only). --- */
+.simo-home-3d section { perspective: 1200px; }
+.simo-home-3d .simo-hero-title { text-shadow: 0 2px 0 rgba(204,255,0,.18), 0 14px 34px rgba(0,0,0,.65); }
+.simo-home-3d .simo-hero-stats > div,
+.simo-home-3d .simo-stat-card,
+.simo-home-3d .simo-trust-item,
+.simo-home-3d .simo-real-card,
+.simo-home-3d .simo-step-card,
+.simo-home-3d .simo-why-card,
+.simo-home-3d .simo-guide-card,
+.simo-home-3d .simo-shop-cat,
+.simo-home-3d .simo-faq-item,
+.simo-home-3d a.simo-reveal {
+    transform-style: preserve-3d;
+    transition: transform .22s ease-out, box-shadow .22s ease-out, border-color .22s ease-out;
+    box-shadow: 0 10px 26px rgba(0,0,0,.45);
+}
+.simo-home-3d .simo-tilting {
+    transition: transform .06s linear, box-shadow .06s linear;
+    box-shadow: var(--shx, 0) var(--shy, 18px) 34px rgba(0,0,0,.6), 0 0 0 1px rgba(204,255,0,.28), 0 0 22px rgba(204,255,0,.12);
+    border-color: rgba(204,255,0,.45);
+    will-change: transform;
+    z-index: 2;
+    position: relative;
+}
+.simo-home-3d .simo-real-card img { transform: translateZ(26px); }
+.simo-home-3d .simo-real-card:hover img { transform: translateZ(26px) scale(1.05); }
+.simo-home-3d .simo-real-body { transform: translateZ(42px); }
+.simo-home-3d .simo-step-num { transform: translateZ(52px); box-shadow: 0 10px 20px rgba(0,0,0,.5), 0 0 16px rgba(204,255,0,.22); }
+.simo-home-3d .simo-step-card h3, .simo-home-3d .simo-why-card h3 { transform: translateZ(34px); }
+.simo-home-3d .simo-trust-icon { transform: translateZ(40px); display: inline-block; }
+.simo-home-3d .simo-hero-stats b { display: inline-block; transform: translateZ(38px); text-shadow: 0 8px 18px rgba(0,0,0,.6); }
+.simo-home-3d .simo-mdf-est {
+    transform-style: preserve-3d;
+    box-shadow: 0 24px 48px rgba(0,0,0,.55), 0 0 0 1px rgba(204,255,0,.16), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.simo-home-3d .simo-mdf-est-price { display: inline-block; transform: translateZ(46px); text-shadow: 0 10px 24px rgba(0,0,0,.65); }
+.simo-home-3d .simo-mdf-est-result { transform: translateZ(24px); }
+.simo-home-3d .simo-guides-chips a {
+    display: inline-block; transform-style: preserve-3d;
+    transition: transform .2s ease-out, box-shadow .2s ease-out;
+    box-shadow: 0 8px 18px rgba(0,0,0,.45);
+}
+.simo-home-3d .simo-guides-chips a:hover { transform: translateY(-4px) rotateX(10deg) translateZ(14px); box-shadow: 0 16px 28px rgba(0,0,0,.55), 0 0 14px rgba(204,255,0,.16); }
+.simo-home-3d .simo-catalogue-carousel { perspective: 1100px; }
+.simo-home-3d .simo-catalogue-item { transform-style: preserve-3d; }
+.simo-home-3d .simo-catalogue-item > article {
+    transform: rotateY(var(--ry, 0deg)) scale(var(--cs, 1));
+    transition: box-shadow .2s ease-out;
+    box-shadow: 0 16px 34px rgba(0,0,0,.5);
+}
+.simo-home-3d .simo-flagship { transform-style: preserve-3d; box-shadow: 0 26px 52px rgba(0,0,0,.55); }
+.simo-home-3d .simo-flagship .simo-hero-img { transform: scale(1.12) translateY(var(--py, 0px)); will-change: transform; }
+.simo-home-3d h2 { text-shadow: 0 10px 26px rgba(0,0,0,.6); }
+.simo-home-3d .simo-btn-volt, .simo-home-3d .simo-btn-ghost {
+    transform-style: preserve-3d;
+    transition: transform .18s ease-out, box-shadow .18s ease-out;
+    box-shadow: 0 12px 26px rgba(0,0,0,.5);
+}
+.simo-home-3d .simo-btn-volt:hover, .simo-home-3d .simo-btn-ghost:hover { transform: translateY(-3px) rotateX(6deg) translateZ(10px); }
+.simo-home-3d .simo-chip-float { box-shadow: 0 14px 28px rgba(0,0,0,.55); }
+@keyframes simo-float-y { 0%,100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+.simo-home-3d .simo-trust-item { animation: simo-float-y 6s ease-in-out infinite; }
+.simo-home-3d .simo-trust-item:nth-child(2) { animation-delay: 1.2s; }
+.simo-home-3d .simo-trust-item:nth-child(3) { animation-delay: 2.4s; }
+.simo-home-3d .simo-trust-item:nth-child(4) { animation-delay: 3.6s; }
+.simo-home-3d .simo-trust-item.simo-tilting { animation: none; }
+@media (max-width: 767px) {
+    .simo-home-3d section { perspective: 900px; }
+    .simo-home-3d .simo-real-card img { transform: translateZ(14px); }
+    .simo-home-3d .simo-real-body { transform: translateZ(24px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .simo-home-3d *, .simo-home-3d *::before, .simo-home-3d *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+    .simo-home-3d .simo-real-card img, .simo-home-3d .simo-real-body,
+    .simo-home-3d .simo-step-num, .simo-home-3d .simo-mdf-est-price,
+    .simo-home-3d .simo-flagship .simo-hero-img { transform: none !important; }
+}
+
+/* --- Site-wide 3D identity (2026-12-23): every Squidlux page, shared
+   templates. Depth + tilt (JS in brand-head), priority MDF/salon/decor. --- */
+.simo-page-hero { transform-style: preserve-3d; box-shadow: 0 26px 52px rgba(0,0,0,.55); }
+main h1 { text-shadow: 0 3px 0 rgba(204,255,0,.14), 0 16px 36px rgba(0,0,0,.65); }
+.simo-reveal, .simo-catalogue-item > article {
+    transform-style: preserve-3d;
+    transition: transform .22s ease-out, box-shadow .22s ease-out, border-color .22s ease-out;
+    box-shadow: 0 12px 28px rgba(0,0,0,.48);
+}
+.simo-reveal img, .simo-catalogue-img { transform: translateZ(22px); }
+.simo-price { display: inline-block; transform: translateZ(36px); text-shadow: 0 8px 20px rgba(0,0,0,.6); }
+.simo-tilting {
+    transition: transform .06s linear, box-shadow .06s linear;
+    box-shadow: var(--shx, 0) var(--shy, 18px) 34px rgba(0,0,0,.6), 0 0 0 1px rgba(204,255,0,.28), 0 0 22px rgba(204,255,0,.12) !important;
+    border-color: rgba(204,255,0,.45) !important;
+    will-change: transform;
+    position: relative;
+    z-index: 2;
+}
+main table { box-shadow: 0 18px 40px rgba(0,0,0,.5); border-radius: 14px; overflow: hidden; }
+main table tbody tr { transition: transform .18s ease-out, background-color .18s ease-out; }
+main table tbody tr:hover { transform: translateZ(10px) scale(1.01); }
+main details { transform-style: preserve-3d; box-shadow: 0 10px 24px rgba(0,0,0,.45); transition: transform .2s ease-out, box-shadow .2s ease-out; }
+main details:hover { transform: translateY(-2px) rotateX(2deg); }
+main form.rounded-lg, .simo-mdf-est { box-shadow: 0 24px 48px rgba(0,0,0,.55), 0 0 0 1px rgba(204,255,0,.14); }
+.simo-btn-volt { transform-style: preserve-3d; transition: transform .18s ease-out, box-shadow .18s ease-out; box-shadow: 0 12px 26px rgba(0,0,0,.5); }
+.simo-btn-volt:hover { transform: translateY(-3px) rotateX(6deg) translateZ(10px); }
+.simo-home-3d .simo-guides-chips a { display: inline-flex; }
+.simo-holo-priority { width: 142px; margin: -102px 0 0 -71px; box-shadow: 0 0 34px rgba(204,255,0,.45); }
+.simo-holo-priority img { height: 96px; }
+.simo-holo-secondary { opacity: .82; }
+.simo-pillar-priority .simo-card-img { height: 230px; }
+.simo-pillar-priority a { border-color: rgba(204,255,0,.4); }
+.simo-pillar-secondary { opacity: .94; }
+.simo-pillar-secondary .simo-card-img { height: 130px; }
+.simo-pillar-secondary h3 { font-size: 1rem; }
+@media (max-width: 767px) {
+    .simo-pillar-priority .simo-card-img { height: 190px; }
+    .simo-holo-priority { width: 118px; margin: -88px 0 0 -59px; }
+    .simo-holo-priority img { height: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .simo-reveal, .simo-catalogue-item > article, main details, main table tbody tr,
+    .simo-btn-volt, .simo-price, .simo-reveal img { transform: none !important; transition: none !important; }
+}

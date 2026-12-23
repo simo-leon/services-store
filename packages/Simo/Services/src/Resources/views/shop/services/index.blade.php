@@ -47,15 +47,16 @@
         ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) !!}
     </script>
 
-    <div class="mx-auto max-w-7xl px-4 py-6 md:py-10">
+    <div class="simo-home-3d mx-auto max-w-7xl px-4 py-6 md:py-10">
         <div class="simo-offerbar" aria-hidden="true">
             <div class="simo-offerbar-track">
                 @for ($i = 0; $i < 2; $i++)
                     <span>⚡ @lang('simo-services::app.shop.common.devis-24h')</span>
                     <span>💵 @lang('simo-services::app.shop.common.no-payment')</span>
-                    <span>🛠️ @lang('simo-services::app.shop.categories.electricite')</span>
                     <span>🪵 @lang('simo-services::app.shop.categories.mdf')</span>
                     <span>🛋️ @lang('simo-services::app.shop.categories.salon')</span>
+                    <span>🎨 @lang('simo-services::app.shop.categories.design')</span>
+                    <span>💡 @lang('simo-services::app.shop.categories.electricite')</span>
                     <span>❄️ @lang('simo-services::app.shop.categories.climatisation')</span>
                     <span>📍 {{ $cities->count() }} @lang('simo-services::app.shop.hub.trust-cities')</span>
                 @endfor
@@ -116,9 +117,9 @@
                     <div class="simo-holo-beam"></div>
                     <div class="simo-holo-base"></div>
 
-                    <span class="simo-chip-float simo-chip-a">⚡ @lang('simo-services::app.shop.categories.electricite')</span>
-                    <span class="simo-chip-float simo-chip-b">🪵 @lang('simo-services::app.shop.categories.mdf')</span>
-                    <span class="simo-chip-float simo-chip-c">🛋️ @lang('simo-services::app.shop.categories.salon')</span>
+                    <span class="simo-chip-float simo-chip-a">🪵 @lang('simo-services::app.shop.categories.mdf')</span>
+                    <span class="simo-chip-float simo-chip-b">🛋️ @lang('simo-services::app.shop.categories.salon')</span>
+                    <span class="simo-chip-float simo-chip-c">🎨 @lang('simo-services::app.shop.categories.design')</span>
 
                     @foreach ([[12, 5, 7, 0], [30, 4, 9, 2], [55, 6, 8, 1], [72, 4, 10, 3], [86, 5, 7.5, 1.5], [42, 3, 11, 4]] as $particle)
                         <span
@@ -135,10 +136,10 @@
                         </div>
 
                         <div class="simo-holo-cylinder">
-                            @foreach (['electricite', 'mdf', 'salon', 'climatisation', 'design', 'industrie', 'maintenance', 'piscines'] as $index => $category)
+                            @foreach (['mdf', 'salon', 'design', 'electricite', 'climatisation', 'industrie', 'maintenance', 'piscines'] as $index => $category)
                                 <a
                                     href="{{ route('simo.services.pillar.'.$category) }}"
-                                    class="simo-holo-card"
+                                    class="simo-holo-card {{ $index < 3 ? 'simo-holo-priority' : 'simo-holo-secondary' }}"
                                     style="transform: rotateY({{ $index * 45 }}deg) translateZ(var(--radius));"
                                 >
                                     <img
@@ -157,17 +158,17 @@
         </section>
 
         <div class="mt-6 grid grid-cols-3 gap-3">
-            <div class="rounded-xl border border-gray-200 bg-white px-3 py-4 text-center dark:border-gray-700 dark:bg-gray-800">
+            <div class="simo-stat-card rounded-xl border border-gray-200 bg-white px-3 py-4 text-center dark:border-gray-700 dark:bg-gray-800">
                 <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ $pillars->flatten()->count() }}</p>
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">@lang('simo-services::app.shop.hub.trust-services')</p>
             </div>
 
-            <div class="rounded-xl border border-gray-200 bg-white px-3 py-4 text-center dark:border-gray-700 dark:bg-gray-800">
+            <div class="simo-stat-card rounded-xl border border-gray-200 bg-white px-3 py-4 text-center dark:border-gray-700 dark:bg-gray-800">
                 <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ $cities->count() }}</p>
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">@lang('simo-services::app.shop.hub.trust-cities')</p>
             </div>
 
-            <div class="rounded-xl border border-gray-200 bg-white px-3 py-4 text-center dark:border-gray-700 dark:bg-gray-800">
+            <div class="simo-stat-card rounded-xl border border-gray-200 bg-white px-3 py-4 text-center dark:border-gray-700 dark:bg-gray-800">
                 <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ collect($shopCategories)->sum('count') }}</p>
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">@lang('simo-services::app.shop.hub.trust-products')</p>
             </div>
@@ -181,17 +182,71 @@
             <div class="simo-trust-item"><span class="simo-trust-icon" aria-hidden="true">📍</span>@lang('simo-services::app.shop.hub.trust-base')</div>
         </section>
 
-        <section class="simo-guides-strip simo-reveal">
-            <h2>@lang('simo-services::app.shop.hub.guides-title')</h2>
+        <section class="mt-12 md:mt-16" id="realisations">
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+                @lang('simo-services::app.shop.hub.realisations-title')
+            </h2>
 
-            <div class="simo-guides-chips">
-                @foreach ($guides as $guide)
-                    <a href="{{ route('simo.guides.show', ['slug' => $guide]) }}">
-                        @lang('simo-services::app.shop.guides.'.$guide.'.title')
+            <p class="mt-2 max-w-2xl text-sm text-gray-600 dark:text-gray-300">
+                @lang('simo-services::app.shop.hub.realisations-subtitle')
+            </p>
+
+            <div class="simo-real-grid">
+                @foreach ([
+                    ['saad/mdf-habillage.jpg', 'realisation-habillage', 'simo.services.pillar.mdf'],
+                    ['saad/mdf-placard.jpg', 'realisation-placard', 'simo.services.pillar.mdf'],
+                    ['saad/salon-premium.jpg', 'realisation-salon-premium', 'simo.services.pillar.salon'],
+                    ['saad/salon-confort.jpg', 'realisation-salon-confort', 'simo.services.pillar.salon'],
+                ] as $realisation)
+                    <a href="{{ route($realisation[2]) }}" class="simo-real-card">
+                        <img src="{{ asset('vendor/simo-services/images/'.$realisation[0]) }}" alt="@lang('simo-services::app.shop.hub.'.$realisation[1])" loading="lazy" />
+                        <div class="simo-real-body">
+                            <h3>@lang('simo-services::app.shop.hub.'.$realisation[1])</h3>
+                            <p>@lang('simo-services::app.shop.hub.'.$realisation[1].'-text')</p>
+                        </div>
                     </a>
                 @endforeach
             </div>
         </section>
+
+        @include('simo-services::shop.partials.mdf-estimator')
+
+        <section class="simo-flagship mt-10 overflow-hidden rounded-2xl border border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/40 md:mt-14">
+            <div class="grid md:grid-cols-2">
+                <img src="{{ asset('vendor/simo-services/images/saad/design-home.jpg') }}" alt="@lang('simo-services::app.shop.hub.design')" class="simo-hero-img w-full object-cover" />
+
+                <div class="p-6 md:p-10">
+                    <p class="text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">
+                        @lang('simo-services::app.shop.hub.design')
+                    </p>
+
+                    <h2 class="mt-2 text-2xl font-bold text-gray-900 dark:text-white md:text-3xl">
+                        @lang('simo-services::app.shop.hub.flagship-title')
+                    </h2>
+
+                    <p class="mt-3 text-base text-gray-700 dark:text-gray-300">
+                        @lang('simo-services::app.shop.hub.flagship-subtitle')
+                    </p>
+
+                    <div class="mt-6 flex flex-wrap gap-3">
+                        <a
+                            href="{{ route('simo.services.pillar.design') }}"
+                            class="rounded-lg bg-gray-900 px-5 py-3 text-sm font-semibold text-white hover:bg-gray-700 dark:bg-white dark:text-gray-900"
+                        >
+                            @lang('simo-services::app.shop.hub.flagship-cta')
+                        </a>
+
+                        <a
+                            href="{{ route('simo.reservations.create', ['service' => 'conception-maison-complete']) }}"
+                            class="rounded-lg bg-white px-5 py-3 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 hover:bg-gray-100 dark:bg-gray-800 dark:text-white dark:ring-gray-600"
+                        >
+                            @lang('simo-services::app.shop.hub.cta')
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
 
         <section class="mt-10 md:mt-14" id="catalogues">
             <div class="flex flex-wrap items-end justify-between gap-3">
@@ -257,79 +312,25 @@
             </script>
         </section>
 
-        <section class="mt-10 overflow-hidden rounded-2xl border border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/40 md:mt-14">
-            <div class="grid md:grid-cols-2">
-                <img src="{{ asset('vendor/simo-services/images/saad/design-home.jpg') }}" alt="@lang('simo-services::app.shop.hub.design')" class="simo-hero-img w-full object-cover" />
+        <section class="simo-guides-strip simo-reveal">
+            <h2>@lang('simo-services::app.shop.hub.guides-title')</h2>
 
-                <div class="p-6 md:p-10">
-                    <p class="text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">
-                        @lang('simo-services::app.shop.hub.design')
-                    </p>
-
-                    <h2 class="mt-2 text-2xl font-bold text-gray-900 dark:text-white md:text-3xl">
-                        @lang('simo-services::app.shop.hub.flagship-title')
-                    </h2>
-
-                    <p class="mt-3 text-base text-gray-700 dark:text-gray-300">
-                        @lang('simo-services::app.shop.hub.flagship-subtitle')
-                    </p>
-
-                    <div class="mt-6 flex flex-wrap gap-3">
-                        <a
-                            href="{{ route('simo.services.pillar.design') }}"
-                            class="rounded-lg bg-gray-900 px-5 py-3 text-sm font-semibold text-white hover:bg-gray-700 dark:bg-white dark:text-gray-900"
-                        >
-                            @lang('simo-services::app.shop.hub.flagship-cta')
-                        </a>
-
-                        <a
-                            href="{{ route('simo.reservations.create', ['service' => 'conception-maison-complete']) }}"
-                            class="rounded-lg bg-white px-5 py-3 text-sm font-semibold text-gray-900 ring-1 ring-gray-300 hover:bg-gray-100 dark:bg-gray-800 dark:text-white dark:ring-gray-600"
-                        >
-                            @lang('simo-services::app.shop.hub.cta')
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <section class="mt-12 md:mt-16" id="realisations">
-            <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
-                @lang('simo-services::app.shop.hub.realisations-title')
-            </h2>
-
-            <p class="mt-2 max-w-2xl text-sm text-gray-600 dark:text-gray-300">
-                @lang('simo-services::app.shop.hub.realisations-subtitle')
-            </p>
-
-            <div class="simo-real-grid">
-                @foreach ([
-                    ['saad/mdf-habillage.jpg', 'realisation-habillage', 'simo.services.pillar.mdf'],
-                    ['saad/mdf-placard.jpg', 'realisation-placard', 'simo.services.pillar.mdf'],
-                    ['saad/salon-premium.jpg', 'realisation-salon-premium', 'simo.services.pillar.salon'],
-                    ['saad/salon-confort.jpg', 'realisation-salon-confort', 'simo.services.pillar.salon'],
-                ] as $realisation)
-                    <a href="{{ route($realisation[2]) }}" class="simo-real-card">
-                        <img src="{{ asset('vendor/simo-services/images/'.$realisation[0]) }}" alt="@lang('simo-services::app.shop.hub.'.$realisation[1])" loading="lazy" />
-                        <div class="simo-real-body">
-                            <h3>@lang('simo-services::app.shop.hub.'.$realisation[1])</h3>
-                            <p>@lang('simo-services::app.shop.hub.'.$realisation[1].'-text')</p>
-                        </div>
+            <div class="simo-guides-chips">
+                @foreach ($guides as $guide)
+                    <a href="{{ route('simo.guides.show', ['slug' => $guide]) }}">
+                        @lang('simo-services::app.shop.guides.'.$guide.'.title')
                     </a>
                 @endforeach
             </div>
         </section>
 
-        @include('simo-services::shop.partials.mdf-estimator')
-
         <section class="mt-12 md:mt-16">
             <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
-                @lang('simo-services::app.shop.hub.group-home-title')
+                @lang('simo-services::app.shop.hub.priority-title')
             </h2>
 
-            <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach (['electricite', 'mdf', 'salon', 'climatisation'] as $category)
+            <div class="simo-pillar-priority mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach (['mdf', 'salon', 'design'] as $category)
                     @include('simo-services::shop.partials.pillar-card', ['category' => $category, 'services' => $pillars[$category]])
                 @endforeach
             </div>
@@ -337,11 +338,11 @@
 
         <section class="mt-12 md:mt-16">
             <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
-                @lang('simo-services::app.shop.hub.group-pro-title')
+                @lang('simo-services::app.shop.hub.secondary-title')
             </h2>
 
-            <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach (['industrie', 'maintenance', 'piscines', 'puits'] as $category)
+            <div class="simo-pillar-secondary mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach (['electricite', 'climatisation', 'industrie', 'maintenance', 'piscines', 'puits'] as $category)
                     @include('simo-services::shop.partials.pillar-card', ['category' => $category, 'services' => $pillars[$category]])
                 @endforeach
             </div>
@@ -355,7 +356,7 @@
 
                 <div class="mt-6 flex gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-4 md:overflow-visible lg:grid-cols-8">
                     @foreach ($shopCategories as $shopCategory)
-                        <a href="{{ $shopCategory['url'] }}" class="group w-40 shrink-0 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition hover:shadow-md dark:border-gray-700 dark:bg-gray-800 md:w-auto">
+                        <a href="{{ $shopCategory['url'] }}" class="simo-shop-cat group w-40 shrink-0 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition hover:shadow-md dark:border-gray-700 dark:bg-gray-800 md:w-auto">
                             @if ($shopCategory['image'])
                                 <img src="{{ $shopCategory['image'] }}" alt="{{ $shopCategory['name'] }}" class="aspect-square w-full object-cover transition group-hover:scale-105" loading="lazy" />
                             @endif
@@ -404,7 +405,7 @@
 
             <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($guides as $guide)
-                    <a href="{{ route('simo.guides.show', ['slug' => $guide]) }}" class="rounded-lg border border-gray-200 bg-white p-5 hover:shadow-md dark:border-gray-700 dark:bg-gray-800">
+                    <a href="{{ route('simo.guides.show', ['slug' => $guide]) }}" class="simo-guide-card rounded-lg border border-gray-200 bg-white p-5 hover:shadow-md dark:border-gray-700 dark:bg-gray-800">
                         <p class="text-base font-bold text-gray-900 dark:text-white">@lang('simo-services::app.shop.guides.'.$guide.'.title')</p>
                         <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">@lang('simo-services::app.shop.guides.'.$guide.'.intro')</p>
                     </a>
@@ -589,6 +590,8 @@
     <script>
         (function () {
             var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var saveData = navigator.connection && navigator.connection.saveData;
+            var home = document.querySelector('.simo-home-3d');
             var holo = document.querySelector('[data-simo-holo]');
             var tilt = document.querySelector('[data-simo-holo-tilt]');
 
@@ -604,6 +607,61 @@
                 holo.addEventListener('pointerleave', function () {
                     tilt.style.transform = '';
                 });
+            }
+
+            if (home && ! reduced && ! saveData) {
+                var strip = home.querySelector('[data-simo-carousel]');
+
+                if (strip) {
+                    var coverFrame = null;
+                    var cover = function () {
+                        coverFrame = null;
+
+                        var center = strip.getBoundingClientRect().left + strip.clientWidth / 2;
+
+                        strip.querySelectorAll('.simo-catalogue-item > article').forEach(function (article) {
+                            var rect = article.getBoundingClientRect();
+                            var offset = (rect.left + rect.width / 2 - center) / strip.clientWidth;
+                            var clamped = Math.max(-1, Math.min(1, offset));
+
+                            article.style.setProperty('--ry', (clamped * -26) + 'deg');
+                            article.style.setProperty('--cs', String(1 - Math.abs(clamped) * 0.08));
+                        });
+                    };
+
+                    strip.addEventListener('scroll', function () {
+                        if (! coverFrame) {
+                            coverFrame = requestAnimationFrame(cover);
+                        }
+                    }, { passive: true });
+
+                    cover();
+                }
+
+                var flagship = home.querySelector('.simo-flagship');
+                var scrollFrame = null;
+
+                if (flagship) {
+                    window.addEventListener('scroll', function () {
+                        if (scrollFrame) {
+                            return;
+                        }
+
+                        scrollFrame = requestAnimationFrame(function () {
+                            scrollFrame = null;
+
+                            var rect = flagship.getBoundingClientRect();
+
+                            if (rect.bottom < 0 || rect.top > window.innerHeight) {
+                                return;
+                            }
+
+                            var progress = (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight;
+
+                            flagship.style.setProperty('--py', (progress * -22) + 'px');
+                        });
+                    }, { passive: true });
+                }
             }
 
             var revealItems = document.querySelectorAll('.simo-reveal');

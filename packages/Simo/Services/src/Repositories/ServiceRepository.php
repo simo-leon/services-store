@@ -24,6 +24,10 @@ class ServiceRepository extends Repository
 
     public function getAllActiveOrdered()
     {
-        return $this->model->active()->ordered()->get();
+        $priority = ['mdf' => 0, 'salon' => 1, 'design' => 2, 'electricite' => 3];
+
+        return $this->model->active()->ordered()->get()
+            ->sortBy(fn ($service) => $priority[$service->category] ?? 9)
+            ->values();
     }
 }
