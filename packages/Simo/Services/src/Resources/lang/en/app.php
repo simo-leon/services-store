@@ -156,7 +156,7 @@ return [
             'delivery-text' => 'A fixed delivery fee for small orders, waived when you choose installation.',
         ],
         'hub' => [
-            'title' => 'Squidlux | MDF and wood carpentry, fabric salons and banquettes, decor and lighting in Casablanca',
+            'title' => 'MDF and wood carpentry, fabric salons, decor and lighting in Casablanca',
             'subtitle' => 'Custom MDF and wood, Moroccan fabric salons and banquettes, decor and lighting — electricity and other services too. Written quote within 24 hours, pay on delivery — no online payment.',
             'electricite' => 'Electricity',
             'electricite-desc' => 'Repairs, new points, LED spots, panels and safety.',

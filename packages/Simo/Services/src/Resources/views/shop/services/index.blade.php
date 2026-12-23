@@ -113,67 +113,26 @@
                     </div>
                 </div>
 
-                <div class="simo-holo simo-holo-4" data-simo-holo>
-                    <div class="simo-holo-beam"></div>
-                    <div class="simo-holo-base"></div>
-
-                    <span class="simo-chip-float simo-chip-a">🪵 @lang('simo-services::app.shop.categories.mdf')</span>
-                    <span class="simo-chip-float simo-chip-b">🛋️ @lang('simo-services::app.shop.categories.salon')</span>
-                    <span class="simo-chip-float simo-chip-c">🎨 @lang('simo-services::app.shop.categories.design')</span>
-
-                    @foreach ([[12, 5, 7, 0], [30, 4, 9, 2], [55, 6, 8, 1], [72, 4, 10, 3], [86, 5, 7.5, 1.5], [42, 3, 11, 4]] as $particle)
-                        <span
-                            class="simo-particle"
-                            style="inset-inline-start: {{ $particle[0] }}%; bottom: 12%; width: {{ $particle[1] }}px; height: {{ $particle[1] }}px; animation-duration: {{ $particle[2] }}s; animation-delay: {{ $particle[3] }}s;"
-                        ></span>
+                <div class="simo-hero-cards">
+                    @foreach (['mdf', 'salon', 'design', 'electricite'] as $index => $category)
+                        <a
+                            href="{{ route('simo.services.pillar.'.$category) }}"
+                            class="simo-hero-card {{ $index < 3 ? 'is-priority' : 'is-secondary' }}"
+                        >
+                            <img
+                                src="{{ asset('vendor/simo-services/images/'.\Simo\Services\Models\Service::HOLOGRAM_IMAGES[$category]).'?v=20261223b' }}"
+                                alt="@lang('simo-services::app.shop.categories.'.$category)"
+                                loading="eager" decoding="async" @if ($index === 0) fetchpriority="high" @endif
+                            />
+                            <span class="simo-hero-card-body">
+                                <span class="simo-hero-card-name">@lang('simo-services::app.shop.categories.'.$category)</span>
+                                <span class="simo-hero-card-count">{{ $pillars[$category]->count() }} @lang('simo-services::app.shop.nav.services')</span>
+                            </span>
+                        </a>
                     @endforeach
-
-                    <div class="simo-holo-tilt" data-simo-holo-tilt>
-                        <div class="simo-holo-rings">
-                            <span class="simo-ring r1"></span>
-                            <span class="simo-ring r2"></span>
-                            <span class="simo-ring r3"></span>
-                        </div>
-
-                        <div class="simo-holo-cylinder">
-                            @foreach (['mdf', 'salon', 'design', 'electricite'] as $index => $category)
-                                <a
-                                    href="{{ route('simo.services.pillar.'.$category) }}"
-                                    class="simo-holo-card {{ $index < 3 ? 'simo-holo-priority' : 'simo-holo-secondary' }}"
-                                    style="transform: rotateY({{ $index * 90 }}deg) translateZ(var(--radius));"
-                                >
-                                    <img
-                                        src="{{ asset('vendor/simo-services/images/'.\Simo\Services\Models\Service::HOLOGRAM_IMAGES[$category]).'?v=20261223b' }}"
-                                        alt="@lang('simo-services::app.shop.categories.'.$category)"
-                                        loading="eager" decoding="async" @if ($index === 0) fetchpriority="high" @endif
-                                    />
-                                    <span class="hc-name">@lang('simo-services::app.shop.categories.'.$category)</span>
-                                    <span class="hc-count">{{ $pillars[$category]->count() }} @lang('simo-services::app.shop.nav.services')</span>
-                                </a>
-                            @endforeach
-                        </div>
-                    </div>
                 </div>
             </div>
         </section>
-
-        <div class="mt-6 grid grid-cols-3 gap-3">
-            <div class="simo-stat-card rounded-xl border border-gray-200 bg-white px-3 py-4 text-center dark:border-gray-700 dark:bg-gray-800">
-                <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ $pillars->flatten()->count() }}</p>
-                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">@lang('simo-services::app.shop.hub.trust-services')</p>
-            </div>
-
-            <div class="simo-stat-card rounded-xl border border-gray-200 bg-white px-3 py-4 text-center dark:border-gray-700 dark:bg-gray-800">
-                <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ $cities->count() }}</p>
-                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">@lang('simo-services::app.shop.hub.trust-cities')</p>
-            </div>
-
-            <div class="simo-stat-card rounded-xl border border-gray-200 bg-white px-3 py-4 text-center dark:border-gray-700 dark:bg-gray-800">
-                <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ collect($shopCategories)->sum('count') }}</p>
-                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">@lang('simo-services::app.shop.hub.trust-products')</p>
-            </div>
-        </div>
-
 
         <section class="simo-trust-strip" aria-label="@lang('simo-services::app.shop.hub.why-title')">
             <div class="simo-trust-item"><span class="simo-trust-icon" aria-hidden="true">📐</span>@lang('simo-services::app.shop.hub.trust-sur-mesure')</div>
@@ -592,23 +551,6 @@
             var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             var saveData = navigator.connection && navigator.connection.saveData;
             var home = document.querySelector('.simo-home-3d');
-            var holo = document.querySelector('[data-simo-holo]');
-            var tilt = document.querySelector('[data-simo-holo-tilt]');
-
-            if (holo && tilt && ! reduced) {
-                holo.addEventListener('pointermove', function (event) {
-                    var rect = holo.getBoundingClientRect();
-                    var x = (event.clientX - rect.left) / rect.width - 0.5;
-                    var y = (event.clientY - rect.top) / rect.height - 0.5;
-
-                    tilt.style.transform = 'rotateY(' + (x * 14) + 'deg) rotateX(' + (-y * 9) + 'deg)';
-                });
-
-                holo.addEventListener('pointerleave', function () {
-                    tilt.style.transform = '';
-                });
-            }
-
             if (home && ! reduced && ! saveData) {
                 var strip = home.querySelector('[data-simo-carousel]');
 

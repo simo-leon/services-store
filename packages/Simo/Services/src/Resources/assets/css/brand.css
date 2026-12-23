@@ -3208,3 +3208,176 @@ main form.rounded-lg, .simo-mdf-est { box-shadow: 0 24px 48px rgba(0,0,0,.55), 0
     .simo-holo-4 .simo-holo-card { width: 118px; margin: -86px 0 0 -59px; }
     .simo-holo-4 .simo-holo-card img { height: 76px; }
 }
+
+/* ==========================================================================
+   Clean premium pass (2026-12-23, Simo: "كلشي تخربق، عاود قاد على ذوقك").
+   Root causes fixed: logo 2 is already white artwork, so the legacy
+   invert filter turned it black on black and the legacy crop-window
+   (sized for the old padded logo) cut the wordmark off. Hero hologram
+   replaced by a clean priority-cards grid; title/stats/ticker/footer
+   rebalanced. Performance gains kept (no new assets/animations).
+   ========================================================================== */
+
+/* Logo: natural artwork, mark + wordmark fully visible */
+header a:has(> img[src*="squidlux-logo"]),
+footer a:has(> img[src*="squidlux-logo"]) {
+    display: inline-flex;
+    align-items: center;
+    overflow: visible;
+    width: auto;
+    height: auto;
+    flex-shrink: 0;
+    direction: ltr;
+}
+header img[src*="squidlux-logo"],
+footer img[src*="squidlux-logo"],
+img[src*="squidlux-logo"] {
+    filter: none !important;
+    opacity: 1 !important;
+    position: static;
+    left: auto;
+    top: auto;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    height: 40px;
+    object-fit: contain;
+}
+@media (min-width: 1024px) {
+    header img[src*="squidlux-logo"] { height: 46px; }
+}
+@media (max-width: 767px) {
+    header img[src*="squidlux-logo"] { height: 34px; }
+}
+
+/* Ticker: slim, clear of the header */
+.simo-offerbar {
+    margin-top: .35rem;
+    margin-bottom: 1rem;
+    border-radius: 14px;
+    font-size: .84rem;
+    font-weight: 800;
+}
+.simo-offerbar-track { padding: .42rem 0; gap: 2.2rem; }
+
+/* Hero: balanced two columns, readable title */
+.simo-neon-hero { padding: 2rem 1.6rem; border-radius: 24px; }
+.simo-hero-grid { gap: 2rem; }
+@media (min-width: 1024px) {
+    .simo-hero-grid { grid-template-columns: 1.05fr .95fr; min-height: 0; }
+}
+.simo-hero-title {
+    font-size: clamp(1.65rem, 2.55vw, 2.3rem);
+    line-height: 1.32;
+    max-width: 24ch;
+    margin: .9rem 0 .7rem;
+    text-shadow: none;
+}
+.simo-hero-lead { font-size: 1.02rem; line-height: 1.85; max-width: 560px; }
+.simo-hero-cta { margin: 1.3rem 0 .9rem; gap: .7rem; }
+.simo-btn-volt, .simo-btn-ghost { min-height: 52px; padding: .8rem 1.6rem; font-size: 1rem; }
+.simo-hero-note { font-size: .92rem; }
+
+/* Stats: number over label, grouped, correct RTL reading */
+.simo-hero-stats { gap: 1.4rem 2.2rem; margin-top: 1.4rem; }
+.simo-hero-stats > div { display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; }
+.simo-hero-stats b { font-size: 1.45rem; line-height: 1.15; text-shadow: none; }
+.simo-hero-stats small { font-size: .88rem; }
+@media (max-width: 767px) {
+    .simo-neon-hero { padding: 1.5rem 1.1rem; text-align: start; }
+    .simo-hero-title { font-size: clamp(1.45rem, 6.4vw, 1.8rem); max-width: none; }
+    .simo-hero-lead { margin-inline: 0; }
+    .simo-hero-cta, .simo-hero-stats { justify-content: flex-start; }
+    .simo-hero-cta a { flex: 1 1 auto; }
+}
+
+/* Hero priority cards: clean 2x2, photos fill the panel */
+.simo-hero-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .9rem;
+}
+.simo-hero-card {
+    display: block;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid var(--sql-border);
+    background-color: var(--sql-panel);
+    color: var(--sql-text) !important;
+    text-decoration: none !important;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.simo-hero-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(204, 255, 0, .55);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, .5);
+}
+.simo-hero-card img {
+    display: block;
+    width: 100%;
+    height: 148px;
+    object-fit: cover;
+}
+.simo-hero-card-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6rem;
+    padding: .75rem .95rem;
+}
+.simo-hero-card-name { font-weight: 900; font-size: .98rem; line-height: 1.35; }
+.simo-hero-card-count {
+    flex-shrink: 0;
+    font-weight: 900;
+    font-size: .82rem;
+    color: #0a0a0a;
+    background-color: var(--sql-volt);
+    border-radius: 999px;
+    padding: .18rem .6rem;
+}
+.simo-hero-card.is-secondary { opacity: .88; }
+@media (max-width: 767px) {
+    .simo-hero-cards { gap: .7rem; }
+    .simo-hero-card img { height: 104px; }
+    .simo-hero-card-body { padding: .6rem .75rem; }
+    .simo-hero-card-name { font-size: .88rem; }
+}
+
+/* Sections: calmer headings and rhythm */
+.simo-home-3d h2 { text-shadow: none; font-size: clamp(1.3rem, 2vw, 1.65rem); line-height: 1.35; }
+main h1 { text-shadow: none; }
+.simo-trust-strip { margin-top: 1.4rem; }
+.simo-trust-item { animation: none; }
+
+/* Footer: balanced columns, brand card aligned */
+footer > div:first-child {
+    max-width: 1400px;
+    margin-inline: auto;
+    align-items: start;
+    gap: 2.5rem;
+}
+footer .simo-brand-footer {
+    width: 340px;
+    max-width: 100%;
+    border-radius: 18px;
+    padding: 1.4rem;
+}
+footer ul { gap: .85rem !important; }
+footer li a { line-height: 1.5; }
+@media (max-width: 1060px) {
+    footer .simo-brand-footer { width: 100%; }
+}
+
+/* Inner pages: title scale in line with the hero */
+main h1 { font-size: clamp(1.5rem, 2.6vw, 2.15rem); line-height: 1.35; }
+.simo-page-hero { border-radius: 20px; }
+footer > div:first-child > div:first-child {
+    flex: 0 1 760px;
+    grid-template-columns: repeat(3, minmax(150px, 1fr));
+    column-gap: 2.5rem;
+}
+footer .simo-brand-footer { margin-inline-start: auto; }
+@media (max-width: 1060px) {
+    footer > div:first-child > div:first-child { flex-basis: auto; }
+    footer .simo-brand-footer { margin-inline-start: 0; }
+}

@@ -156,7 +156,7 @@ return [
             'delivery-text' => 'Frais de livraison fixes pour les petites commandes, offerts avec l’installation.',
         ],
         'hub' => [
-            'title' => 'Squidlux | Menuiserie MDF et bois, salons en tissu et banquettes, décoration et lumière à Casablanca',
+            'title' => 'Menuiserie MDF et bois, salons en tissu, décoration et lumière à Casablanca',
             'subtitle' => 'MDF et bois sur mesure, salons marocains en tissu et banquettes, décoration et éclairage — l’électricité et les autres services aussi. Devis écrit sous 24 h, paiement à la livraison — aucun paiement en ligne.',
             'electricite' => 'Électricité',
             'electricite-desc' => 'Réparations, nouveaux points, spots LED, tableaux et sécurité.',
