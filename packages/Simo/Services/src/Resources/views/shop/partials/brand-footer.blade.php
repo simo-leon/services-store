@@ -5,7 +5,7 @@
 
 <div class="simo-brand-footer grid max-w-[360px] content-start gap-3 rounded-xl border border-[#e9decc] bg-[#F1EADF] p-5 text-sm text-gray-800 max-1060:max-w-full">
     <div class="flex items-center gap-3">
-        <img src="{{ asset('vendor/simo-services/images/logo-mark.svg'?v=20261223b') }}" alt="{{ $business['name'] }}" class="h-10 w-12" />
+        <img src="{{ asset('vendor/simo-services/images/logo-mark.svg?v=20261223b') }}" alt="{{ $business['name'] }}" class="h-10 w-12" />
 
         <div>
             <p class="text-base font-bold text-navyBlue">{{ $business['name'] }}</p>

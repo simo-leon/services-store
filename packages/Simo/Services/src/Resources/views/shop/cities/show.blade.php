@@ -8,11 +8,11 @@
     <meta property="og:description" content="@lang('simo-services::app.shop.seo.city.description', ['city' => $city->nameFor(), 'travel_fee' => $city->travelFeeLabel()])" />
     <meta property="og:url" content="{{ url()->full() }}" />
     <meta property="og:locale" content="{{ app()->getLocale() === 'ar' ? 'ar_MA' : (app()->getLocale() === 'fr' ? 'fr_FR' : 'en_US') }}" />
-    <meta property="og:image" content="{{ asset('vendor/simo-services/images/hero.jpg'?v=20261223b') }}" />
+    <meta property="og:image" content="{{ asset('vendor/simo-services/images/hero.jpg?v=20261223b') }}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="@lang('simo-services::app.shop.seo.city.title', ['city' => $city->nameFor()])" />
     <meta name="twitter:description" content="@lang('simo-services::app.shop.seo.city.description', ['city' => $city->nameFor(), 'travel_fee' => $city->travelFeeLabel()])" />
-    <meta name="twitter:image" content="{{ asset('vendor/simo-services/images/hero.jpg'?v=20261223b') }}" />
+    <meta name="twitter:image" content="{{ asset('vendor/simo-services/images/hero.jpg?v=20261223b') }}" />
     <link rel="alternate" hreflang="fr" href="{{ route('simo.cities.show', ['slug' => $city->slug]) }}?locale=fr" />
     <link rel="alternate" hreflang="ar" href="{{ route('simo.cities.show', ['slug' => $city->slug]) }}?locale=ar" />
     <link rel="alternate" hreflang="en" href="{{ route('simo.cities.show', ['slug' => $city->slug]) }}?locale=en" />

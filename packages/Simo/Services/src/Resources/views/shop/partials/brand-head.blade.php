@@ -1,7 +1,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="icon" type="image/svg+xml" href="{{ asset('vendor/simo-services/images/logo-mark.svg'?v=20261223b') }}" />
-<link rel="icon" type="image/png" href="{{ asset('vendor/simo-services/images/logo-mark.png'?v=20261223b') }}" />
+<link rel="icon" type="image/svg+xml" href="{{ asset('vendor/simo-services/images/logo-mark.svg?v=20261223b') }}" />
+<link rel="icon" type="image/png" href="{{ asset('vendor/simo-services/images/logo-mark.png?v=20261223b') }}" />
 <link rel="stylesheet" href="{{ asset('vendor/simo-services/css/brand.css') }}?v={{ file_exists(public_path('vendor/simo-services/css/brand.css')) ? filemtime(public_path('vendor/simo-services/css/brand.css')) : '1' }}" />
 <meta name="theme-color" content="#0a0a0a" />
 <meta property="og:site_name" content="Squidlux" />

@@ -8,11 +8,11 @@
     <meta property="og:description" content="@lang('simo-services::app.shop.seo.reservation.description')" />
     <meta property="og:url" content="{{ url()->full() }}" />
     <meta property="og:locale" content="{{ app()->getLocale() === 'ar' ? 'ar_MA' : (app()->getLocale() === 'fr' ? 'fr_FR' : 'en_US') }}" />
-    <meta property="og:image" content="{{ asset('vendor/simo-services/images/hero.jpg'?v=20261223b') }}" />
+    <meta property="og:image" content="{{ asset('vendor/simo-services/images/hero.jpg?v=20261223b') }}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="@lang('simo-services::app.shop.seo.reservation.title')" />
     <meta name="twitter:description" content="@lang('simo-services::app.shop.seo.reservation.description')" />
-    <meta name="twitter:image" content="{{ asset('vendor/simo-services/images/hero.jpg'?v=20261223b') }}" />
+    <meta name="twitter:image" content="{{ asset('vendor/simo-services/images/hero.jpg?v=20261223b') }}" />
     <link rel="alternate" hreflang="fr" href="{{ route('simo.reservations.create') }}?locale=fr" />
     <link rel="alternate" hreflang="ar" href="{{ route('simo.reservations.create') }}?locale=ar" />
     <link rel="alternate" hreflang="en" href="{{ route('simo.reservations.create') }}?locale=en" />
@@ -30,7 +30,7 @@
             @lang('simo-services::app.shop.reservations.title')
         </p>
 
-        <img src="{{ asset('vendor/simo-services/images/hero.jpg'?v=20261223b') }}" alt="@lang('simo-services::app.shop.reservations.title')" class="simo-page-hero mt-6 w-full rounded-2xl object-cover" loading="lazy" />
+        <img src="{{ asset('vendor/simo-services/images/hero.jpg?v=20261223b') }}" alt="@lang('simo-services::app.shop.reservations.title')" class="simo-page-hero mt-6 w-full rounded-2xl object-cover" loading="lazy" />
 
         <h1 class="mt-6 text-3xl font-bold text-gray-900 dark:text-white">
             @lang('simo-services::app.shop.reservations.title')

@@ -12,11 +12,11 @@
     <meta property="og:description" content="@lang('simo-services::app.shop.seo.hub.description')" />
     <meta property="og:url" content="{{ url()->full() }}" />
     <meta property="og:locale" content="{{ app()->getLocale() === 'ar' ? 'ar_MA' : (app()->getLocale() === 'fr' ? 'fr_FR' : 'en_US') }}" />
-    <meta property="og:image" content="{{ asset('vendor/simo-services/images/hero.jpg'?v=20261223b') }}" />
+    <meta property="og:image" content="{{ asset('vendor/simo-services/images/hero.jpg?v=20261223b') }}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="@lang('simo-services::app.shop.seo.hub.title')" />
     <meta name="twitter:description" content="@lang('simo-services::app.shop.seo.hub.description')" />
-    <meta name="twitter:image" content="{{ asset('vendor/simo-services/images/hero.jpg'?v=20261223b') }}" />
+    <meta name="twitter:image" content="{{ asset('vendor/simo-services/images/hero.jpg?v=20261223b') }}" />
     <link rel="alternate" hreflang="fr" href="{{ route('shop.home.index') }}?locale=fr" />
     <link rel="alternate" hreflang="ar" href="{{ route('shop.home.index') }}?locale=ar" />
     <link rel="alternate" hreflang="en" href="{{ route('shop.home.index') }}?locale=en" />
@@ -213,7 +213,7 @@
 
         <section class="simo-flagship mt-10 overflow-hidden rounded-2xl border border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/40 md:mt-14">
             <div class="grid md:grid-cols-2">
-                <img src="{{ asset('vendor/simo-services/images/saad/design-home.jpg'?v=20261223b') }}" alt="@lang('simo-services::app.shop.hub.design')" class="simo-hero-img w-full object-cover" loading="lazy" decoding="async" />
+                <img src="{{ asset('vendor/simo-services/images/saad/design-home.jpg?v=20261223b') }}" alt="@lang('simo-services::app.shop.hub.design')" class="simo-hero-img w-full object-cover" loading="lazy" decoding="async" />
 
                 <div class="p-6 md:p-10">
                     <p class="text-xs font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">
