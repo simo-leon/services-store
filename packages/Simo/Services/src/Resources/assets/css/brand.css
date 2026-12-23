@@ -2810,3 +2810,145 @@ footer a:hover {
     border-color: rgba(204, 255, 0, .55) !important;
     color: #ffffff !important;
 }
+
+/* Decorat-inspired structure (2026-12-23): trust strip, realisations,
+   3-step process, why-us, FAQ — softened black/neon identity. */
+.simo-trust-strip {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: .75rem;
+    margin-top: 1.5rem;
+}
+.simo-trust-item {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    background: var(--sql-panel);
+    border: 1px solid var(--sql-border);
+    border-radius: .9rem;
+    padding: .8rem 1rem;
+    color: var(--sql-text);
+    font-size: .9rem;
+    font-weight: 600;
+}
+.simo-trust-item .simo-trust-icon {
+    color: var(--sql-volt);
+    font-size: 1.15rem;
+    line-height: 1;
+    flex: none;
+}
+.simo-real-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+}
+.simo-real-card {
+    display: block;
+    overflow: hidden;
+    border-radius: 1.1rem;
+    border: 1px solid var(--sql-border);
+    background: var(--sql-panel);
+    text-decoration: none;
+}
+.simo-real-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+    transition: transform .35s ease;
+}
+.simo-real-card:hover img {
+    transform: scale(1.04);
+}
+.simo-real-body {
+    padding: 1rem 1.1rem 1.15rem;
+}
+.simo-real-body h3 {
+    color: var(--sql-text);
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin: 0;
+}
+.simo-real-body p {
+    color: #b8b8b8;
+    font-size: .9rem;
+    margin: .35rem 0 0;
+}
+.simo-process-grid,
+.simo-why-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+}
+.simo-step-card,
+.simo-why-card {
+    background: var(--sql-panel);
+    border: 1px solid var(--sql-border);
+    border-radius: 1.1rem;
+    padding: 1.25rem;
+}
+.simo-step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 999px;
+    border: 1px solid rgba(204, 255, 0, .45);
+    color: var(--sql-volt);
+    font-weight: 800;
+    font-size: 1.05rem;
+    margin-bottom: .8rem;
+}
+.simo-step-card h3,
+.simo-why-card h3 {
+    color: var(--sql-text);
+    font-size: 1.02rem;
+    font-weight: 800;
+    margin: 0;
+}
+.simo-step-card p,
+.simo-why-card p {
+    color: #b8b8b8;
+    font-size: .92rem;
+    margin: .45rem 0 0;
+    line-height: 1.65;
+}
+.simo-faq-list {
+    margin-top: 1.5rem;
+    display: grid;
+    gap: .75rem;
+}
+.simo-faq-item {
+    background: var(--sql-panel);
+    border: 1px solid var(--sql-border);
+    border-radius: .9rem;
+    padding: 1rem 1.15rem;
+}
+.simo-faq-item summary {
+    color: var(--sql-text);
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+}
+.simo-faq-item summary::-webkit-details-marker {
+    display: none;
+}
+.simo-faq-item p {
+    color: #b8b8b8;
+    font-size: .92rem;
+    line-height: 1.7;
+    margin: .6rem 0 0;
+}
+@media (min-width: 768px) {
+    .simo-trust-strip { grid-template-columns: repeat(4, 1fr); }
+    .simo-real-grid { grid-template-columns: repeat(2, 1fr); }
+    .simo-process-grid { grid-template-columns: repeat(3, 1fr); }
+    .simo-why-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1100px) {
+    .simo-real-grid { grid-template-columns: repeat(4, 1fr); }
+    .simo-why-grid { grid-template-columns: repeat(4, 1fr); }
+}
