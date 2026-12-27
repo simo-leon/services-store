@@ -11,6 +11,7 @@ use Simo\Services\Console\InstallServicesCommand;
 use Simo\Services\Console\SeedTestDataCommand;
 use Simo\Services\Core\LatinDigitsCore;
 use Simo\Services\Http\Controllers\LegacyPageRedirectController;
+use Simo\Services\Http\Middleware\RedirectPublicPrefix;
 use Simo\Services\Http\Controllers\MinimalOnepageController;
 use Simo\Services\Http\Controllers\RandomRelatedProductController;
 use Simo\Services\Http\Requests\MinimalCartAddressRequest;
@@ -106,6 +107,8 @@ class ServicesServiceProvider extends ServiceProvider
         config(['carriers.flatrate.class' => FlatRate::class]);
 
         $this->makeHeaderOfferLocaleBased();
+
+        $this->app['router']->pushMiddlewareToGroup('web', RedirectPublicPrefix::class);
 
         Route::middleware(['web', 'shop'])->group(function () {
             $this->loadRoutesFrom(__DIR__.'/../Routes/shop-routes.php');
