@@ -152,7 +152,23 @@ class ServicesServiceProvider extends ServiceProvider
 
         Event::listen('bagisto.shop.layout.head.after', function (ViewRenderEventManager $viewRenderEventManager) {
             $viewRenderEventManager->addTemplate('simo-services::shop.partials.meta-pixel');
-            $viewRenderEventManager->addTemplate('simo-services::shop.partials.google-tracking');
+
+            /*
+             * Google tracking stays off until Simo creates the Google
+             * accounts and enters a GTM ID in admin. The view-exists
+             * check matters: addTemplate prints the template name as
+             * raw text when the view file is missing on the host
+             * (seen live 2026-12-27), so never register it blindly.
+             */
+            $gtmId = trim((string) core()->getConfigData('general.services.google.gtm_id'));
+
+            if (
+                preg_match('/^GTM-[A-Z0-9]+$/', $gtmId)
+                && view()->exists('simo-services::shop.partials.google-tracking')
+            ) {
+                $viewRenderEventManager->addTemplate('simo-services::shop.partials.google-tracking');
+            }
+
             $viewRenderEventManager->addTemplate('simo-services::shop.partials.brand-head');
         });
 
