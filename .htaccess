@@ -2,9 +2,10 @@
     RewriteEngine On
 
     # Canonical URLs never contain /public/: external requests to
-    # /public/... 301 to the clean path (THE_REQUEST is the original
-    # request line, so the internal rewrite below cannot loop).
-    RewriteCond %{THE_REQUEST} \s/+public/ [NC]
+    # /public/... 301 to the clean path. REDIRECT_STATUS is empty
+    # only on the initial request, so the internal rewrite below
+    # (which sets it) can never loop into this redirect.
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
     RewriteRule ^public/(.*)$ /$1 [R=301,L]
 
     RewriteCond %{REQUEST_URI} !^/public/
