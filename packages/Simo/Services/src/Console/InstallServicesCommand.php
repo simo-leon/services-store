@@ -247,7 +247,6 @@ class InstallServicesCommand extends Command
             'fr' => [
                 'column_1' => [
                     ['url' => '/', 'title' => 'Services'],
-                    ['url' => '/estimateur', 'title' => 'Estimateur de devis'],
                     ['url' => '/catalogues', 'title' => 'Catalogues PDF'],
                     ['url' => '/reservation', 'title' => 'Réserver une visite'],
                     ['url' => '/suivi', 'title' => 'Suivre ma réservation'],
@@ -270,7 +269,6 @@ class InstallServicesCommand extends Command
             'ar' => [
                 'column_1' => [
                     ['url' => '/', 'title' => 'الخدمات'],
-                    ['url' => '/estimateur', 'title' => 'حاسبة الثمن'],
                     ['url' => '/catalogues', 'title' => 'الكتالوجات PDF'],
                     ['url' => '/reservation', 'title' => 'احجز زيارة'],
                     ['url' => '/suivi', 'title' => 'تتبع حجزي'],
@@ -293,7 +291,6 @@ class InstallServicesCommand extends Command
             'en' => [
                 'column_1' => [
                     ['url' => '/', 'title' => 'Services'],
-                    ['url' => '/estimateur', 'title' => 'Price estimator'],
                     ['url' => '/catalogues', 'title' => 'PDF Catalogues'],
                     ['url' => '/reservation', 'title' => 'Book a visit'],
                     ['url' => '/suivi', 'title' => 'Track booking'],
