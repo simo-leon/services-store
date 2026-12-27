@@ -3381,3 +3381,17 @@ footer .simo-brand-footer { margin-inline-start: auto; }
     footer > div:first-child > div:first-child { flex-basis: auto; }
     footer .simo-brand-footer { margin-inline-start: 0; }
 }
+
+/* Top bar (2026-12-27): offer text + «احجز زيارة» link overlapped the
+   currency/locale switchers at narrow desktop widths — the offer <p>
+   had no min-width:0, gap or truncation inside the justify-between
+   flex row. Currency switcher removed; keep the row collision-proof. */
+.simo-topbar { gap: 1rem; }
+.simo-topbar-offer {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+}
+.simo-topbar > *:last-child { flex-shrink: 0; }

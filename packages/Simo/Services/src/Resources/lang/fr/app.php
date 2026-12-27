@@ -502,7 +502,7 @@ return [
                 'title' => 'Électricien et menuisier MDF à :quartier — Casablanca',
                 'intro' => 'Squidlux intervient à :quartier, Casablanca : électricité, menuiserie MDF sur mesure, aménagement de salon et climatisation. Réservez une visite gratuite, devis écrit sous 24 h, paiement à la livraison — aucun paiement en ligne.',
                 'services-title' => 'Nos services à :quartier',
-                'services-text' => 'Dépannage électrique, nouveaux points et prises, spots LED et tableaux électriques, placards, dressings et meubles TV en MDF sur mesure, salon marocain complet, pose et entretien de climatisation. Chaque service a un prix de départ clair sur sa page, et le prix final figure dans le devis écrit avant de commencer.',
+                'services-text' => 'Dépannage électrique, nouveaux points et prises, spots LED et tableaux électriques, placards, dressings et meubles TV en MDF sur mesure, salon marocain complet, pose et entretien de climatisation. Devis écrit gratuit sous 24 h avant de commencer.',
                 'prices-title' => 'Guides des prix',
                 'other-title' => 'Autres quartiers de Casablanca',
                 'whatsapp-message' => 'Bonjour, je suis à :quartier et je veux un devis. Voici les détails et les photos :',
@@ -515,7 +515,7 @@ return [
                     ],
                     [
                         'q' => 'Combien coûte le déplacement jusqu’à :quartier ?',
-                        'a' => 'Le déplacement dans Casablanca va de 0 à 50 DH selon le quartier et la taille des travaux, et il apparaît clairement dans le devis écrit avant tout début.',
+                        'a' => 'Les frais de déplacement sont confirmés dans le devis écrit gratuit sous 24 h, avant tout début — écrivez-nous sur WhatsApp au 0645174924.',
                     ],
                     [
                         'q' => 'Comment obtenir un devis ?',
@@ -1064,7 +1064,7 @@ return [
             ],
             'city' => [
                 'title' => 'Squidlux — Électricien & menuisier MDF à :city',
-                'description' => 'Électricité, menuiserie MDF et aménagement de salon à :city. Déplacement : :travel_fee. Réservez une visite, devis écrit en 24 h.',
+                'description' => 'Électricité, menuiserie MDF et aménagement de salon à :city. Réservez une visite, devis écrit gratuit sous 24 h.',
             ],
             'reservation' => [
                 'title' => 'Squidlux — Réserver une visite | Électricien & MDF à Casablanca',

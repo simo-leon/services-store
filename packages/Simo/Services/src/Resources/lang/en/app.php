@@ -502,7 +502,7 @@ return [
                 'title' => 'Electrician and MDF carpenter in :quartier — Casablanca',
                 'intro' => 'Squidlux works in :quartier, Casablanca: electrical work, made-to-measure MDF carpentry, salon furnishing and air conditioning. Book a free visit, written quote within 24 h, payment on delivery — no online payment.',
                 'services-title' => 'Our services in :quartier',
-                'services-text' => 'Electrical fault repair, new points and sockets, LED spots and electrical panels, made-to-measure MDF wardrobes, dressings and TV units, complete Moroccan salons, and air-conditioning installation and servicing. Every service shows a clear starting price on its page, and the final price is in the written quote before starting.',
+                'services-text' => 'Electrical fault repair, new points and sockets, LED spots and electrical panels, made-to-measure MDF wardrobes, dressings and TV units, complete Moroccan salons, and air-conditioning installation and servicing. Free written quote within 24 h before starting.',
                 'prices-title' => 'Price guides',
                 'other-title' => 'Other Casablanca neighbourhoods',
                 'whatsapp-message' => 'Hello, I am in :quartier and I want a quote. Here are the details and photos:',
@@ -515,7 +515,7 @@ return [
                     ],
                     [
                         'q' => 'How much is travel to :quartier?',
-                        'a' => 'Travel within Casablanca is 0 to 50 DH depending on the neighbourhood and job size, and it shows clearly in the written quote before any work starts.',
+                        'a' => 'Travel fees are confirmed in the free written quote within 24 h, before any work starts — message us on WhatsApp on 0645174924.',
                     ],
                     [
                         'q' => 'How do I get a quote?',
@@ -1064,7 +1064,7 @@ return [
             ],
             'city' => [
                 'title' => 'Squidlux — Electrician & MDF carpenter in :city',
-                'description' => 'Electricity, MDF woodwork and salon furnishing in :city. Travel :travel_fee. Book a visit, written quote in 24h.',
+                'description' => 'Electricity, MDF woodwork and salon furnishing in :city. Book a visit, free written quote within 24h.',
             ],
             'reservation' => [
                 'title' => 'Squidlux — Book a visit | Electrician & MDF in Casablanca',

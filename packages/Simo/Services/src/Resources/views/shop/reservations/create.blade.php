@@ -60,7 +60,7 @@
                 <select name="service_id" id="service_id" required class="mt-1 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white">
                     @foreach ($services as $service)
                         <option value="{{ $service->id }}" {{ $selectedService && $selectedService->id === $service->id ? 'selected' : '' }}>
-                            {{ $service->nameFor() }} — {{ $service->priceLabel() }}
+                            {{ $service->nameFor() }}
                         </option>
                     @endforeach
                 </select>
@@ -93,7 +93,7 @@
                 <select name="city" id="city" required class="mt-1 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white">
                     @foreach ($cities as $city)
                         <option value="{{ $city->slug }}" {{ old('city', $selectedCity ?? null) === $city->slug ? 'selected' : '' }}>
-                            {{ $city->nameFor() }} — {{ $city->travelFeeLabel() }}
+                            {{ $city->nameFor() }}
                         </option>
                     @endforeach
                 </select>

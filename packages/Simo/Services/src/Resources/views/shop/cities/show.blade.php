@@ -1,17 +1,17 @@
 @push('meta')
     <meta name="title" content="@lang('simo-services::app.shop.seo.city.title', ['city' => $city->nameFor()])" />
-    <meta name="description" content="@lang('simo-services::app.shop.seo.city.description', ['city' => $city->nameFor(), 'travel_fee' => $city->travelFeeLabel()])" />
+    <meta name="description" content="@lang('simo-services::app.shop.seo.city.description', ['city' => $city->nameFor()])" />
     <link rel="canonical" href="{{ url()->full() }}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Squidlux" />
     <meta property="og:title" content="@lang('simo-services::app.shop.seo.city.title', ['city' => $city->nameFor()])" />
-    <meta property="og:description" content="@lang('simo-services::app.shop.seo.city.description', ['city' => $city->nameFor(), 'travel_fee' => $city->travelFeeLabel()])" />
+    <meta property="og:description" content="@lang('simo-services::app.shop.seo.city.description', ['city' => $city->nameFor()])" />
     <meta property="og:url" content="{{ url()->full() }}" />
     <meta property="og:locale" content="{{ app()->getLocale() === 'ar' ? 'ar_MA' : (app()->getLocale() === 'fr' ? 'fr_FR' : 'en_US') }}" />
     <meta property="og:image" content="{{ asset('vendor/simo-services/images/hero.jpg?v=20261223b') }}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="@lang('simo-services::app.shop.seo.city.title', ['city' => $city->nameFor()])" />
-    <meta name="twitter:description" content="@lang('simo-services::app.shop.seo.city.description', ['city' => $city->nameFor(), 'travel_fee' => $city->travelFeeLabel()])" />
+    <meta name="twitter:description" content="@lang('simo-services::app.shop.seo.city.description', ['city' => $city->nameFor()])" />
     <meta name="twitter:image" content="{{ asset('vendor/simo-services/images/hero.jpg?v=20261223b') }}" />
     <link rel="alternate" hreflang="fr" href="{{ route('simo.cities.show', ['slug' => $city->slug]) }}?locale=fr" />
     <link rel="alternate" hreflang="ar" href="{{ route('simo.cities.show', ['slug' => $city->slug]) }}?locale=ar" />
@@ -50,11 +50,6 @@
         </p>
 
         <div class="mt-6 flex flex-wrap gap-4">
-            <div class="rounded-lg border border-gray-200 bg-white px-4 py-3 dark:border-gray-700 dark:bg-gray-800">
-                <p class="text-xs font-medium text-gray-500 dark:text-gray-400">@lang('simo-services::app.shop.cities.travel-fee')</p>
-                <p class="mt-1 text-base font-bold text-gray-900 dark:text-white">{{ $city->travelFeeLabel() }}</p>
-            </div>
-
             <div class="rounded-lg border border-gray-200 bg-white px-4 py-3 dark:border-gray-700 dark:bg-gray-800">
                 <p class="text-xs font-medium text-gray-500 dark:text-gray-400">@lang('simo-services::app.shop.cities.delay')</p>
                 <p class="mt-1 text-base font-bold text-gray-900 dark:text-white">{{ $city->text('delay') }}</p>

@@ -77,30 +77,11 @@
                 'message' => trans('simo-services::app.shop.quartiers.page.whatsapp-message', ['quartier' => $quartier]),
             ])
 
-            <a href="{{ route('simo.estimator.index') }}" class="rounded-md border border-gray-300 px-5 py-3 text-sm font-semibold text-gray-900 hover:bg-gray-100 dark:border-gray-600 dark:text-white dark:hover:bg-gray-800">
-                @lang('simo-services::app.shop.nav.estimator')
-            </a>
         </div>
 
         <p class="mt-6 text-sm text-gray-500 dark:text-gray-400">
             @lang('simo-services::app.shop.common.no-payment')
         </p>
-
-        <section class="mt-10">
-            <h2 class="text-xl font-bold text-gray-900 dark:text-white">
-                @lang('simo-services::app.shop.quartiers.page.prices-title')
-            </h2>
-
-            <div class="mt-4 space-y-2">
-                @foreach ($guides as $guide)
-                    <p class="text-base">
-                        <a href="{{ route('simo.guides.show', ['slug' => $guide]) }}" class="font-medium text-gray-900 underline dark:text-white">
-                            @lang('simo-services::app.shop.guides.'.$guide.'.title')
-                        </a>
-                    </p>
-                @endforeach
-            </div>
-        </section>
 
         <section class="mt-10">
             <h2 class="text-xl font-bold text-gray-900 dark:text-white">@lang('simo-services::app.shop.services.faq.title')</h2>

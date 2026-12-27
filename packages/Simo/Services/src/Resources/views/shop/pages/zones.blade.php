@@ -36,9 +36,6 @@
             @foreach ($cities as $city)
                 <a href="{{ route('simo.cities.show', ['slug' => $city->slug]) }}" class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm hover:shadow-md dark:border-gray-700 dark:bg-gray-800">
                     <h2 class="text-lg font-semibold text-gray-900 dark:text-white">{{ $city->nameFor() }}</h2>
-                    <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">
-                        @lang('simo-services::app.shop.cities.travel-fee') : {{ $city->travelFeeLabel() }}
-                    </p>
                     <p class="mt-1 text-sm text-gray-600 dark:text-gray-300">
                         @lang('simo-services::app.shop.cities.delay') : {{ $city->text('delay') }}
                     </p>
