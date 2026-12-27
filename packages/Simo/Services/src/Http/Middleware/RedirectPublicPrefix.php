@@ -25,7 +25,7 @@ class RedirectPublicPrefix
         if (str_starts_with($uri, '/public/') || $uri === '/public') {
             $clean = substr($uri, strlen('/public')) ?: '/';
 
-            return redirect($clean, 301);
+            return redirect($request->getSchemeAndHttpHost().$clean, 301);
         }
 
         return $next($request);
