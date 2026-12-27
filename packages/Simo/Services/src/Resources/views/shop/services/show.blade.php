@@ -17,18 +17,6 @@
         ],
     ];
 
-    if ($service->price_from) {
-        $serviceSchema['offers'] = [
-            '@type' => 'Offer',
-            'price' => $service->price_from,
-            'priceCurrency' => 'MAD',
-            'priceSpecification' => [
-                '@type' => 'PriceSpecification',
-                'price' => $service->price_from,
-                'priceCurrency' => 'MAD',
-            ],
-        ];
-    }
 @endphp
 
 @push('meta')
@@ -121,30 +109,11 @@
                     </div>
                 @endif
 
-                <div class="mt-8 overflow-x-auto rounded-lg border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-800">
-                    <table class="w-full text-sm">
-                        <thead>
-                            <tr class="border-b border-gray-200 text-start dark:border-gray-700">
-                                <th class="px-4 py-3 font-semibold text-gray-900 dark:text-white">@lang('simo-services::app.shop.nav.services')</th>
-                                <th class="px-4 py-3 font-semibold text-gray-900 dark:text-white">@lang('simo-services::app.shop.services.from')</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td class="px-4 py-3 font-medium text-gray-900 dark:text-white">{{ $service->nameFor() }}</td>
-                                <td class="whitespace-nowrap px-4 py-3 font-bold text-gray-900 dark:text-white">{{ $service->priceLabel() }}</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
 
                 <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">
                     @lang('simo-services::app.shop.common.devis-24h') · @lang('simo-services::app.shop.common.no-payment')
                 </p>
 
-                @if (in_array($service->slug, ['habillage-mural-mdf', 'placard-sur-mesure', 'dressing-sur-mesure', 'meuble-tv-sur-mesure']))
-                    @include('simo-services::shop.partials.mdf-estimator', ['mdfEstDefault' => $service->slug])
-                @endif
 
                 <section class="mt-10">
                     <h2 class="text-xl font-bold text-gray-900 dark:text-white">@lang('simo-services::app.shop.services.faq.title')</h2>
@@ -167,31 +136,6 @@
                     </div>
                 </section>
 
-                @php
-                    $serviceGuide = [
-                        'electricite' => 'prix-electricien-maroc',
-                        'mdf' => 'prix-placard-dressing-maroc',
-                        'salon' => 'prix-salon-marocain-maroc',
-                        'climatisation' => 'prix-climatisation-maroc',
-                        'design' => 'prix-design-maison-maroc',
-                        'industrie' => 'prix-electricite-industrielle-maroc',
-                        'maintenance' => 'prix-maintenance-maroc',
-                        'piscines' => 'prix-piscine-maroc',
-                        'puits' => 'prix-puits-maroc',
-                    ][$service->category] ?? null;
-                @endphp
-
-                @if ($serviceGuide)
-                    <section class="mt-10">
-                        <h2 class="text-xl font-bold text-gray-900 dark:text-white">@lang('simo-services::app.shop.hub.guides-title')</h2>
-
-                        <p class="mt-2 text-base">
-                            <a href="{{ route('simo.guides.show', ['slug' => $serviceGuide]) }}" class="font-medium text-gray-900 underline dark:text-white">
-                                @lang('simo-services::app.shop.guides.'.$serviceGuide.'.title')
-                            </a>
-                        </p>
-                    </section>
-                @endif
 
                 <section class="mt-10">
                     <h2 class="text-xl font-bold text-gray-900 dark:text-white">@lang('simo-services::app.shop.nav.zones')</h2>
@@ -222,8 +166,8 @@
 
             <div>
                 <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800">
-                    <p class="text-2xl font-bold text-gray-900 dark:text-white">
-                        {{ $service->priceLabel() }}
+                    <p class="text-lg font-bold text-gray-900 dark:text-white">
+                        @lang('simo-services::app.shop.common.devis-24h')
                     </p>
 
                     <a

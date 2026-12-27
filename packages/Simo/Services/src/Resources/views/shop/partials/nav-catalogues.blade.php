@@ -3,10 +3,6 @@
         @lang('simo-services::app.shop.nav.services')
     </a>
 
-    <a href="{{ route('simo.estimator.index') }}" class="flex items-center justify-between px-6 py-2 text-base font-medium text-gray-900 hover:bg-gray-100">
-        @lang('simo-services::app.shop.nav.estimator')
-    </a>
-
     <a href="{{ route('simo.catalogues.index') }}" class="flex items-center justify-between px-6 py-2 text-base font-medium text-amber-600 hover:bg-gray-100">
         @lang('simo-services::app.shop.nav.catalogues')
 
@@ -24,12 +20,6 @@
     <div class="group relative flex h-[77px] shrink-0 items-center border-b-4 border-transparent hover:border-b-4 hover:border-navyBlue">
         <a href="{{ route('simo.services.index') }}" class="inline-block whitespace-nowrap px-4 uppercase">
             @lang('simo-services::app.shop.nav.services')
-        </a>
-    </div>
-
-    <div class="group relative flex h-[77px] shrink-0 items-center border-b-4 border-transparent hover:border-b-4 hover:border-navyBlue">
-        <a href="{{ route('simo.estimator.index') }}" class="inline-block whitespace-nowrap px-4 uppercase">
-            @lang('simo-services::app.shop.nav.estimator')
         </a>
     </div>
 

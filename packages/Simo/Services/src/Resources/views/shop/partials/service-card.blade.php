@@ -10,8 +10,8 @@
             {{ $service->descriptionFor() }}
         </p>
 
-        <p class="simo-price mt-3 text-xl font-black">
-            {{ $service->priceLabel() }}
+        <p class="mt-3 text-sm font-semibold text-gray-900 dark:text-white">
+            @lang('simo-services::app.shop.common.devis-24h')
         </p>
 
         <a

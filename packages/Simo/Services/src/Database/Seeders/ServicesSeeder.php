@@ -44,9 +44,9 @@ class ServicesSeeder extends Seeder
                     'en' => 'We find the fault at your home: tripping breaker, partial outage, dead socket. The diagnosis fee is deducted if the work is done the same day.',
                 ],
                 'note' => [
-                    'fr' => 'Main-d’Åuvre uniquement. 100 DH dÃ©duits si travaux le jour mÃªme.',
-                    'ar' => 'اليد العاملة فقط. 100 درهم تخصم إذا تمت الأشغال في نفس اليوم.',
-                    'en' => 'Labour only. 100 DH deducted if the work is done the same day.',
+                    'fr' => 'Main-d’œuvre uniquement. Le diagnostic est déduit si les travaux sont faits le jour même.',
+                    'ar' => 'اليد العاملة فقط. ثمن التشخيص يخصم إذا تمت الأشغال في نفس اليوم.',
+                    'en' => 'Labour only. The diagnosis fee is deducted if the work is done the same day.',
                 ],
             ],
             [
@@ -154,9 +154,9 @@ class ServicesSeeder extends Seeder
                     'en' => 'Safe fitting of your chandelier, wall light or ceiling fan, even up high, with fixings matched to the weight.',
                 ],
                 'note' => [
-                    'fr' => '100–200 DH selon poids et hauteur.',
-                    'ar' => '100–200 درهم حسب الوزن والارتفاع.',
-                    'en' => '100–200 DH depending on weight and height.',
+                    'fr' => 'Selon le poids et la hauteur, prix exact dans le devis écrit gratuit.',
+                    'ar' => 'حسب الوزن والارتفاع، والثمن الدقيق في عرض السعر المكتوب المجاني.',
+                    'en' => 'Depending on weight and height, exact price in the free written quote.',
                 ],
             ],
             [

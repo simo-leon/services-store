@@ -122,7 +122,7 @@ return [
             'mdf' => 'MDF woodwork',
             'mdf-desc' => 'TV units, wardrobes, dressings and wall cladding, made to measure.',
             'salon' => 'Salon furnishing',
-            'salon-desc' => 'Complete salon packs, from 7,900 DH, MDF + electricity included.',
+            'salon-desc' => 'Complete salon packs, MDF + electricity included, free written quote within 24 hours.',
             'climatisation' => 'Air conditioning',
             'climatisation-desc' => 'Installation, servicing and repair of split air conditioners.',
             'design' => 'Complete home design',
@@ -230,7 +230,7 @@ return [
         'pillar-faq' => [
             'electricite' => [
                 'q1' => 'How much does an electrician cost?',
-                'a1' => 'It depends on the job: diagnosis 100 DH (deducted if we do the work), socket 50 DH, LED spot 60 DH, panel from 400 DH. The free written quote gives the exact price before we start.',
+                'a1' => 'It depends on the job. The free written quote within 24 hours gives the exact price before we start.',
                 'q2' => 'How soon can you come?',
                 'a2' => 'In Casablanca, often the same day or within 24 hours. In other cities, 24 to 72 hours depending on the city — see the city page for the exact delay.',
                 'q3' => 'Which neighbourhoods do you cover?',
@@ -240,7 +240,7 @@ return [
             ],
             'mdf' => [
                 'q1' => 'How much does custom MDF furniture cost?',
-                'a1' => 'TV unit from 2,500 DH, wardrobe from 2,200 DH/m², dressing from 2,800 DH/m². The exact price comes after measurements, in a free written quote.',
+                'a1' => 'It depends on the measurements and finishes. The exact price comes after measurements, in a free written quote within 24 hours.',
                 'q2' => 'How long does MDF furniture take?',
                 'a2' => 'After the visit and measurements, allow 1 to 2 weeks for cutting and fitting. The written quote gives the exact delay before we start.',
                 'q3' => 'Which neighbourhoods do you cover?',
@@ -250,7 +250,7 @@ return [
             ],
             'salon' => [
                 'q1' => 'How much does salon furnishing cost?',
-                'a1' => 'Essential 7,900 DH, Comfort 14,900 DH, Premium 24,900 DH. The written quote gives the exact price for your salon.',
+                'a1' => 'It depends on the salon size and finishes. The free written quote within 24 hours gives the exact price for your salon.',
                 'q2' => 'How long does a salon take?',
                 'a2' => 'Allow 1 to 2 weeks between the visit and delivery, depending on the salon size and finishes.',
                 'q3' => 'Which neighbourhoods do you cover?',
@@ -260,7 +260,7 @@ return [
             ],
             'climatisation' => [
                 'q1' => 'How much does air conditioner installation cost?',
-                'a1' => 'Split installation from 400 DH, servicing from 200 DH, repair from 150 DH. The free written quote gives the exact price.',
+                'a1' => 'It depends on the service and the air conditioner. The free written quote within 24 hours gives the exact price.',
                 'q2' => 'How soon can you come?',
                 'a2' => 'In Casablanca, often the same day or within 24 hours. In other cities, 24 to 72 hours depending on the city.',
                 'q3' => 'Which neighbourhoods do you cover?',
@@ -290,7 +290,7 @@ return [
             ],
             'maintenance' => [
                 'q1' => 'How much does maintenance cost?',
-                'a1' => 'Preventive check from 300 DH, urgent repair from 200 DH. The free written quote gives the exact price.',
+                'a1' => 'It depends on the service. The free written quote within 24 hours gives the exact price.',
                 'q2' => 'How soon can you come?',
                 'a2' => 'For an urgent job, the same day in Casablanca when possible. For a check, 24 to 72 hours depending on the city.',
                 'q3' => 'Which neighbourhoods do you cover?',
@@ -300,7 +300,7 @@ return [
             ],
             'piscines' => [
                 'q1' => 'How much does pool cleaning cost?',
-                'a1' => 'Cleaning from 300 DH, pump maintenance from 200 DH. The free written quote gives the exact price.',
+                'a1' => 'It depends on the pool size and pump condition. The free written quote within 24 hours gives the exact price.',
                 'q2' => 'How soon can you come?',
                 'a2' => '24 to 72 hours depending on the city. In summer, book ahead: it is the high season.',
                 'q3' => 'Which neighbourhoods do you cover?',
@@ -310,7 +310,7 @@ return [
             ],
             'puits' => [
                 'q1' => 'How much does well repair cost?',
-                'a1' => 'Repair from 500 DH, new pump installation from 800 DH (pump price not included, depends on the model).',
+                'a1' => 'It depends on the well and pump condition. The free written quote within 24 hours gives the exact price.',
                 'q2' => 'How soon can you come?',
                 'a2' => '24 to 72 hours depending on the city.',
                 'q3' => 'Which neighbourhoods do you cover?',
@@ -887,19 +887,19 @@ return [
             'pillar' => [
                 'electricite' => [
                     'title' => 'Squidlux — Electrician in Casablanca | Repairs, LED, panels',
-                    'description' => 'Electrician in Casablanca: repairs, new points, LED spots and panels. From 50 DH. Book a visit, written quote in 24h.',
+                    'description' => 'Electrician in Casablanca: repairs, new points, LED spots and panels. Book a visit, free written quote within 24 hours.',
                 ],
                 'mdf' => [
                     'title' => 'Squidlux — MDF carpenter in Casablanca | TV unit, wardrobe, dressing',
-                    'description' => 'Made-to-measure MDF in Casablanca: TV unit from 2,500 DH, wardrobe from 2,200 DH/m², dressing from 2,800 DH/m². Book a visit.',
+                    'description' => 'Made-to-measure MDF in Casablanca: TV unit, wardrobe, dressing and wall cladding. Book a visit, free written quote within 24 hours.',
                 ],
                 'salon' => [
-                    'title' => 'Squidlux — Salon furnishing in Casablanca | Packs from 7,900 DH',
-                    'description' => 'Complete Moroccan salon furnishing in Casablanca: MDF + electricity + LED. Packs from 7,900 DH. Book a visit, written quote in 24h.',
+                    'title' => 'Squidlux — Salon furnishing in Casablanca | Made-to-measure Moroccan salon',
+                    'description' => 'Complete Moroccan salon furnishing in Casablanca: MDF + electricity + LED. Book a visit, free written quote within 24 hours.',
                 ],
                 'climatisation' => [
                     'title' => 'Squidlux — Air conditioning in Casablanca | Installation, servicing, repair',
-                    'description' => 'Air conditioner installation from 400 DH in Casablanca: split installation, servicing from 200 DH, repair from 150 DH. Book a visit, written quote within 24 hours.',
+                    'description' => 'Air conditioner installation, servicing and repair in Casablanca. Book a visit, free written quote within 24 hours.',
                 ],
                 'design' => [
                     'title' => 'Squidlux — Complete home design in Casablanca | Designed from scratch, fully furnished',
@@ -911,19 +911,19 @@ return [
                 ],
                 'maintenance' => [
                     'title' => 'Squidlux — Maintenance in Casablanca | Contracts, inspections, emergency repair',
-                    'description' => 'Maintenance in Casablanca: maintenance contracts, preventive inspections from 300 DH and emergency repairs from 200 DH. Book a visit.',
+                    'description' => 'Maintenance in Casablanca: maintenance contracts, preventive inspections and emergency repairs. Book a visit, free written quote within 24 hours.',
                 ],
                 'piscines' => [
                     'title' => 'Squidlux — Swimming pools in Casablanca | Construction, cleaning, servicing',
-                    'description' => 'Swimming pools in Casablanca: construction, cleaning from 300 DH and pump servicing from 200 DH. Book a visit, written quote within 24 hours.',
+                    'description' => 'Swimming pools in Casablanca: construction, cleaning and pump servicing. Book a visit, free written quote within 24 hours.',
                 ],
                 'puits' => [
                     'title' => 'Squidlux — Wells in Casablanca | Well repair & pump installation',
-                    'description' => 'Well repair from 500 DH and well pump installation from 800 DH in Casablanca. Book a visit, written quote within 24 hours.',
+                    'description' => 'Well repair and well pump installation in Casablanca. Book a visit, free written quote within 24 hours.',
                 ],
             ],
             'service' => [
-                'title' => ':name | Squidlux — Casablanca, from :price DH',
+                'title' => ':name | Squidlux — Casablanca',
                 'description' => 'Squidlux — :name in Casablanca and 10 cities. :description',
             ],
             'city' => [

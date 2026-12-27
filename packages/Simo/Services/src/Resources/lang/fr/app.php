@@ -169,7 +169,7 @@ return [
             'mdf' => 'Menuiserie MDF',
             'mdf-desc' => 'Meubles TV, placards, dressings et habillages muraux, sur mesure.',
             'salon' => 'Aménagement de salon',
-            'salon-desc' => 'Packs salon complets, à partir de 7 900 DH, MDF + électricité inclus.',
+            'salon-desc' => 'Packs salon complets, MDF + électricité inclus, devis écrit gratuit sous 24 heures.',
             'climatisation' => 'Climatisation',
             'climatisation-desc' => 'Installation, entretien et dépannage de climatiseurs split.',
             'design' => 'Design de maison complète',
@@ -333,7 +333,7 @@ return [
         'pillar-faq' => [
             'electricite' => [
                 'q1' => 'Combien coûte un électricien ?',
-                'a1' => 'Ça dépend du travail : diagnostic 100 DH (déduit si on fait les travaux), prise 50 DH, spot LED 60 DH, tableau dès 400 DH. Le devis écrit gratuit donne le prix exact avant de commencer.',
+                'a1' => 'Ça dépend du travail. Le devis écrit gratuit sous 24 heures donne le prix exact avant de commencer.',
                 'q2' => 'Dans combien de temps pouvez-vous venir ?',
                 'a2' => 'À Casablanca, souvent le jour même ou sous 24 h. Dans les autres villes, de 24 à 72 h selon la ville — voir la page de la ville pour le délai exact.',
                 'q3' => 'Quels quartiers couvrez-vous ?',
@@ -343,7 +343,7 @@ return [
             ],
             'mdf' => [
                 'q1' => 'Combien coûte un meuble MDF sur mesure ?',
-                'a1' => 'Meuble TV à partir de 2 500 DH, placard à partir de 2 200 DH/m², dressing à partir de 2 800 DH/m². Le prix exact vient après les mesures, dans un devis écrit gratuit.',
+                'a1' => 'Selon les mesures et les finitions. Le prix exact vient après les mesures, dans un devis écrit gratuit sous 24 heures.',
                 'q2' => 'Quel est le délai pour un meuble MDF ?',
                 'a2' => 'Après la visite et les mesures, comptez 1 à 2 semaines pour la découpe et la pose. Le devis écrit donne le délai exact avant de commencer.',
                 'q3' => 'Quels quartiers couvrez-vous ?',
@@ -353,7 +353,7 @@ return [
             ],
             'salon' => [
                 'q1' => 'Combien coûte l’aménagement d’un salon ?',
-                'a1' => 'Essentiel 7 900 DH, Confort 14 900 DH, Premium 24 900 DH. Le devis écrit donne le prix exact pour votre salon.',
+                'a1' => 'Selon la taille du salon et les finitions. Le devis écrit gratuit sous 24 heures donne le prix exact pour votre salon.',
                 'q2' => 'Quel est le délai pour un salon ?',
                 'a2' => 'Comptez 1 à 2 semaines entre la visite et la livraison, selon la taille du salon et les finitions.',
                 'q3' => 'Quels quartiers couvrez-vous ?',
@@ -363,7 +363,7 @@ return [
             ],
             'climatisation' => [
                 'q1' => 'Combien coûte l’installation d’un climatiseur ?',
-                'a1' => 'Installation d’un split à partir de 400 DH, entretien à partir de 200 DH, dépannage à partir de 150 DH. Le devis écrit gratuit donne le prix exact.',
+                'a1' => 'Selon le service et le climatiseur. Le devis écrit gratuit sous 24 heures donne le prix exact.',
                 'q2' => 'Dans combien de temps pouvez-vous venir ?',
                 'a2' => 'À Casablanca, souvent le jour même ou sous 24 h. Dans les autres villes, de 24 à 72 h selon la ville.',
                 'q3' => 'Quels quartiers couvrez-vous ?',
@@ -393,7 +393,7 @@ return [
             ],
             'maintenance' => [
                 'q1' => 'Combien coûte la maintenance ?',
-                'a1' => 'Contrôle préventif à partir de 300 DH, dépannage urgent à partir de 200 DH. Le devis écrit gratuit donne le prix exact.',
+                'a1' => 'Selon le service. Le devis écrit gratuit sous 24 heures donne le prix exact.',
                 'q2' => 'Dans combien de temps pouvez-vous venir ?',
                 'a2' => 'Pour un urgent, le jour même à Casablanca quand c’est possible. Pour un contrôle, sous 24 à 72 h selon la ville.',
                 'q3' => 'Quels quartiers couvrez-vous ?',
@@ -403,7 +403,7 @@ return [
             ],
             'piscines' => [
                 'q1' => 'Combien coûte le nettoyage d’une piscine ?',
-                'a1' => 'Nettoyage à partir de 300 DH, entretien de pompe à partir de 200 DH. Le devis écrit gratuit donne le prix exact.',
+                'a1' => 'Selon la taille de la piscine et l’état de la pompe. Le devis écrit gratuit sous 24 heures donne le prix exact.',
                 'q2' => 'Dans combien de temps pouvez-vous venir ?',
                 'a2' => 'Sous 24 à 72 h selon la ville. En été, prévoyez un peu d’avance : c’est la haute saison.',
                 'q3' => 'Quels quartiers couvrez-vous ?',
@@ -413,7 +413,7 @@ return [
             ],
             'puits' => [
                 'q1' => 'Combien coûte la réparation d’un puits ?',
-                'a1' => 'Réparation à partir de 500 DH, installation d’une pompe neuve à partir de 800 DH (hors prix de la pompe, selon le modèle).',
+                'a1' => 'Selon l’état du puits et de la pompe. Le devis écrit gratuit sous 24 heures donne le prix exact.',
                 'q2' => 'Dans combien de temps pouvez-vous venir ?',
                 'a2' => 'Sous 24 à 72 h selon la ville.',
                 'q3' => 'Quels quartiers couvrez-vous ?',
@@ -1023,19 +1023,19 @@ return [
             'pillar' => [
                 'electricite' => [
                     'title' => 'Électricien Casablanca — Squidlux | Réparations, LED, tableaux',
-                    'description' => 'Électricien à Casablanca : réparations, nouveaux points, spots LED et tableaux. À partir de 50 DH. Réservez une visite, devis écrit en 24 h.',
+                    'description' => 'Électricien à Casablanca : réparations, nouveaux points, spots LED et tableaux. Réservez une visite, devis écrit gratuit sous 24 heures.',
                 ],
                 'mdf' => [
                     'title' => 'Menuisier MDF Casablanca — Squidlux | Meuble TV, placard, dressing',
-                    'description' => 'MDF sur mesure à Casablanca : meuble TV à partir de 2 500 DH, placard à partir de 2 200 DH/m², dressing à partir de 2 800 DH/m². Réservez une visite.',
+                    'description' => 'MDF sur mesure à Casablanca : meuble TV, placard, dressing et habillage mural. Réservez une visite, devis écrit gratuit sous 24 heures.',
                 ],
                 'salon' => [
-                    'title' => 'Aménagement salon Casablanca — Squidlux | Packs dès 7 900 DH',
-                    'description' => 'Aménagement complet de salon marocain à Casablanca : MDF + électricité + LED. Packs dès 7 900 DH. Réservez une visite, devis écrit en 24 h.',
+                    'title' => 'Aménagement salon Casablanca — Squidlux | Salon marocain sur mesure',
+                    'description' => 'Aménagement complet de salon marocain à Casablanca : MDF + électricité + LED. Réservez une visite, devis écrit gratuit sous 24 heures.',
                 ],
                 'climatisation' => [
                     'title' => 'Climatisation Casablanca — Squidlux | Installation, entretien, dépannage',
-                    'description' => 'Installation de climatiseur à partir de 400 DH à Casablanca : pose de split, entretien à partir de 200 DH, dépannage à partir de 150 DH. Réservez une visite, devis écrit sous 24 h.',
+                    'description' => 'Installation, entretien et dépannage de climatiseurs à Casablanca : pose de split, entretien et dépannage. Réservez une visite, devis écrit gratuit sous 24 heures.',
                 ],
                 'design' => [
                     'title' => 'Design maison complète Casablanca — Squidlux | Conçue de zéro, entièrement meublée',
@@ -1047,19 +1047,19 @@ return [
                 ],
                 'maintenance' => [
                     'title' => 'Maintenance maison Casablanca — Squidlux | Contrats, contrôles, dépannage urgent',
-                    'description' => 'Maintenance à Casablanca : contrats de maintenance, contrôles préventifs à partir de 300 DH et dépannages urgents à partir de 200 DH. Réservez une visite.',
+                    'description' => 'Maintenance à Casablanca : contrats de maintenance, contrôles préventifs et dépannages urgents. Réservez une visite, devis écrit gratuit sous 24 heures.',
                 ],
                 'piscines' => [
                     'title' => 'Piscine Casablanca — Squidlux | Construction, nettoyage, entretien',
-                    'description' => 'Piscines à Casablanca : construction, nettoyage à partir de 300 DH et entretien de pompe à partir de 200 DH. Réservez une visite, devis écrit sous 24 h.',
+                    'description' => 'Piscines à Casablanca : construction, nettoyage et entretien de pompe. Réservez une visite, devis écrit gratuit sous 24 heures.',
                 ],
                 'puits' => [
                     'title' => 'Réparation puits Casablanca — Squidlux | Réparation de puits & pompe',
-                    'description' => 'Réparation de puits à partir de 500 DH et installation de pompe de puits à partir de 800 DH à Casablanca. Réservez une visite, devis écrit sous 24 h.',
+                    'description' => 'Réparation de puits et installation de pompe de puits à Casablanca. Réservez une visite, devis écrit gratuit sous 24 heures.',
                 ],
             ],
             'service' => [
-                'title' => ':name | Squidlux — Casablanca, dès :price DH',
+                'title' => ':name | Squidlux — Casablanca',
                 'description' => 'Squidlux — :name à Casablanca et dans 10 villes. :description',
             ],
             'city' => [

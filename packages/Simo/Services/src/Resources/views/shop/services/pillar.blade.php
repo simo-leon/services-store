@@ -93,27 +93,6 @@
                     </a>
                 </div>
 
-                @php
-                    $pillarGuide = [
-                        'electricite' => 'prix-electricien-maroc',
-                        'mdf' => 'prix-placard-dressing-maroc',
-                        'salon' => 'prix-salon-marocain-maroc',
-                        'climatisation' => 'prix-climatisation-maroc',
-                        'design' => 'prix-design-maison-maroc',
-                        'industrie' => 'prix-electricite-industrielle-maroc',
-                        'maintenance' => 'prix-maintenance-maroc',
-                        'piscines' => 'prix-piscine-maroc',
-                        'puits' => 'prix-puits-maroc',
-                    ][$category] ?? null;
-                @endphp
-
-                @if ($pillarGuide)
-                    <p class="mt-4 text-sm">
-                        <a href="{{ route('simo.guides.show', ['slug' => $pillarGuide]) }}" class="font-medium text-white underline">
-                            @lang('simo-services::app.shop.guides.'.$pillarGuide.'.title')
-                        </a>
-                    </p>
-                @endif
             </div>
         </section>
 
@@ -147,9 +126,9 @@
             </section>
         @endif
 
-        @if ($category === 'mdf')
-            @include('simo-services::shop.partials.mdf-estimator')
-        @endif
+        <p class="mt-10 text-sm text-gray-500 dark:text-gray-400">
+            @lang('simo-services::app.shop.common.devis-24h') · @lang('simo-services::app.shop.common.no-payment')
+        </p>
 
         <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             @foreach ($services as $service)

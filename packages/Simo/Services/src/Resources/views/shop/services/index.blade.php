@@ -41,7 +41,6 @@
                 'addressCountry' => 'MA',
             ],
             'areaServed' => $cities->map(fn ($city) => $city->nameFor())->all(),
-            ...($priceRange ? ['priceRange' => $priceRange] : []),
             'currenciesAccepted' => 'MAD',
             'paymentAccepted' => 'Cash',
         ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT) !!}
@@ -82,10 +81,6 @@
                     <div class="simo-hero-cta">
                         <a href="{{ route('simo.reservations.create') }}" class="simo-btn-volt">
                             @lang('simo-services::app.shop.hub.cta')
-                        </a>
-
-                        <a href="{{ route('simo.estimator.index') }}" class="simo-btn-ghost">
-                            @lang('simo-services::app.shop.nav.estimator')
                         </a>
 
                         @include('simo-services::shop.partials.whatsapp-button')
@@ -168,7 +163,10 @@
             </div>
         </section>
 
-        @include('simo-services::shop.partials.mdf-estimator')
+        <section class="simo-trust-strip mt-10 md:mt-14" aria-label="@lang('simo-services::app.shop.common.devis-24h')">
+            <div class="simo-trust-item"><span class="simo-trust-icon" aria-hidden="true">💬</span>@lang('simo-services::app.shop.common.devis-24h')</div>
+            <div class="simo-trust-item">@include('simo-services::shop.partials.whatsapp-button')</div>
+        </section>
 
         <section class="simo-flagship mt-10 overflow-hidden rounded-2xl border border-amber-200 bg-amber-50 dark:border-amber-800 dark:bg-amber-950/40 md:mt-14">
             <div class="grid md:grid-cols-2">
@@ -271,17 +269,6 @@
             </script>
         </section>
 
-        <section class="simo-guides-strip simo-reveal">
-            <h2>@lang('simo-services::app.shop.hub.guides-title')</h2>
-
-            <div class="simo-guides-chips">
-                @foreach ($guides as $guide)
-                    <a href="{{ route('simo.guides.show', ['slug' => $guide]) }}">
-                        @lang('simo-services::app.shop.guides.'.$guide.'.title')
-                    </a>
-                @endforeach
-            </div>
-        </section>
 
         <section class="mt-12 md:mt-16">
             <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
@@ -329,48 +316,8 @@
                 </div>
             </section>
 
-            <section class="mt-12 md:mt-16">
-                <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
-                    @lang('simo-services::app.shop.hub.boutique-title')
-                </h2>
-
-                <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">
-                    @lang('simo-services::app.shop.hub.boutique-subtitle')
-                </p>
-            </section>
-
-            @foreach ($shopCategories as $shopCategory)
-                <section class="mt-10 md:mt-12">
-                    <div class="flex flex-wrap items-end justify-between gap-3">
-                        <div>
-                            <h3 class="text-xl font-bold text-gray-900 dark:text-white">{{ $shopCategory['name'] }}</h3>
-                            <p class="mt-1 text-sm text-gray-600 dark:text-gray-300">@lang('simo-services::app.shop.hub.products-count', ['count' => $shopCategory['count']])</p>
-                        </div>
-
-                        <a href="{{ $shopCategory['url'] }}" class="text-sm font-medium text-gray-900 underline dark:text-white">
-                            @lang('simo-services::app.shop.hub.category-view-all')
-                        </a>
-                    </div>
-
-                    <v-shop-category-grid :category-id="{{ $shopCategory['id'] }}" :limit="4"></v-shop-category-grid>
-                </section>
-            @endforeach
         @endif
 
-        <section class="mt-12 md:mt-16">
-            <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
-                @lang('simo-services::app.shop.hub.guides-title')
-            </h2>
-
-            <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach ($guides as $guide)
-                    <a href="{{ route('simo.guides.show', ['slug' => $guide]) }}" class="simo-guide-card rounded-lg border border-gray-200 bg-white p-5 hover:shadow-md dark:border-gray-700 dark:bg-gray-800">
-                        <p class="text-base font-bold text-gray-900 dark:text-white">@lang('simo-services::app.shop.guides.'.$guide.'.title')</p>
-                        <p class="mt-2 text-sm text-gray-600 dark:text-gray-300">@lang('simo-services::app.shop.guides.'.$guide.'.intro')</p>
-                    </a>
-                @endforeach
-            </div>
-        </section>
 
         @include('simo-services::shop.partials.inquiry-form')
 
@@ -454,97 +401,13 @@
                         href="{{ route('simo.cities.show', ['slug' => $city->slug]) }}"
                         class="rounded-full border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-800 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
                     >
-                        {{ $city->nameFor() }} · {{ $city->travelFeeLabel() }}
+                        {{ $city->nameFor() }}
                     </a>
                 @endforeach
             </div>
         </section>
     </div>
 
-    @pushOnce('scripts')
-        <script type="text/x-template" id="v-shop-category-grid-template">
-            <div>
-                <template v-if="isLoading">
-                    <div class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-                        <x-shop::shimmer.products.cards.grid count="4" />
-                    </div>
-                </template>
-
-                <template v-else-if="products.length">
-                    <div class="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-                        <x-shop::products.card ::mode="'grid'" v-for="product in products" />
-                    </div>
-                </template>
-
-                <template v-else-if="hasError">
-                    <p class="mt-6 text-sm text-gray-500 dark:text-gray-400">
-                        @lang('simo-services::app.shop.hub.products-error')
-                    </p>
-                </template>
-
-                <template v-else>
-                    <p class="mt-6 text-sm text-gray-500 dark:text-gray-400">
-                        @lang('simo-services::app.shop.hub.boutique-empty')
-                    </p>
-                </template>
-            </div>
-        </script>
-
-        <script type="module">
-            app.component('v-shop-category-grid', {
-                template: '#v-shop-category-grid-template',
-
-                props: {
-                    categoryId: {
-                        type: Number,
-                        required: true,
-                    },
-
-                    limit: {
-                        type: Number,
-                        default: 4,
-                    },
-                },
-
-                data() {
-                    return {
-                        isLoading: true,
-
-                        hasError: false,
-
-                        products: [],
-                    };
-                },
-
-                mounted() {
-                    this.getProducts();
-                },
-
-                methods: {
-                    getProducts() {
-                        this.$axios.get("{{ route('shop.api.products.index') }}", {
-                            params: {
-                                category_id: this.categoryId,
-                                limit: this.limit,
-                            },
-                        })
-                            .then(response => {
-                                this.isLoading = false;
-
-                                this.hasError = false;
-
-                                this.products = (response.data.data ?? []).slice(0, this.limit);
-                            })
-                            .catch(() => {
-                                this.isLoading = false;
-
-                                this.hasError = true;
-                            });
-                    },
-                },
-            });
-        </script>
-    @endPushOnce
 
     <script>
         (function () {
