@@ -1,25 +1,29 @@
 @php
     $business = \Simo\Services\Support\PhoneHelper::businessConfig();
+    // This view serves both / and /services: SEO URLs follow the actual route,
+    // otherwise /services would declare the homepage as its canonical/hreflang set.
+    $seoBaseUrl = request()->routeIs('simo.services.index') ? route('simo.services.index') : route('shop.home.index');
 @endphp
 
 @push('meta')
     <meta name="title" content="@lang('simo-services::app.shop.seo.hub.title')" />
     <meta name="description" content="@lang('simo-services::app.shop.seo.hub.description')" />
-    <link rel="canonical" href="{{ url()->full() }}" />
+    <link rel="canonical" href="{{ $seoBaseUrl }}?locale={{ app()->getLocale() }}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="{{ $business['name'] }}" />
     <meta property="og:title" content="@lang('simo-services::app.shop.seo.hub.title')" />
     <meta property="og:description" content="@lang('simo-services::app.shop.seo.hub.description')" />
-    <meta property="og:url" content="{{ url()->full() }}" />
+    <meta property="og:url" content="{{ $seoBaseUrl }}?locale={{ app()->getLocale() }}" />
     <meta property="og:locale" content="{{ app()->getLocale() === 'ar' ? 'ar_MA' : (app()->getLocale() === 'fr' ? 'fr_FR' : 'en_US') }}" />
     <meta property="og:image" content="{{ asset('vendor/simo-services/images/hero.jpg?v=20261223b') }}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="@lang('simo-services::app.shop.seo.hub.title')" />
     <meta name="twitter:description" content="@lang('simo-services::app.shop.seo.hub.description')" />
     <meta name="twitter:image" content="{{ asset('vendor/simo-services/images/hero.jpg?v=20261223b') }}" />
-    <link rel="alternate" hreflang="fr" href="{{ route('shop.home.index') }}?locale=fr" />
-    <link rel="alternate" hreflang="ar" href="{{ route('shop.home.index') }}?locale=ar" />
-    <link rel="alternate" hreflang="en" href="{{ route('shop.home.index') }}?locale=en" />
+    <link rel="alternate" hreflang="fr" href="{{ $seoBaseUrl }}?locale=fr" />
+    <link rel="alternate" hreflang="ar" href="{{ $seoBaseUrl }}?locale=ar" />
+    <link rel="alternate" hreflang="x-default" href="{{ $seoBaseUrl }}?locale=ar" />
+    <link rel="alternate" hreflang="en" href="{{ $seoBaseUrl }}?locale=en" />
 @endPush
 
 <x-shop::layouts :has-feature="false">

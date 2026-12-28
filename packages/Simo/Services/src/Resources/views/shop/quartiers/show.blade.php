@@ -10,12 +10,12 @@
 @push('meta')
     <meta name="title" content="{{ $pageTitle }}" />
     <meta name="description" content="{{ $pageDescription }}" />
-    <link rel="canonical" href="{{ url()->full() }}" />
+    <link rel="canonical" href="{{ route('simo.quartiers.show', ['slug' => $slug]) }}?locale={{ app()->getLocale() }}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Squidlux" />
     <meta property="og:title" content="{{ $pageTitle }}" />
     <meta property="og:description" content="{{ $pageDescription }}" />
-    <meta property="og:url" content="{{ url()->full() }}" />
+    <meta property="og:url" content="{{ route('simo.quartiers.show', ['slug' => $slug]) }}?locale={{ app()->getLocale() }}" />
     <meta property="og:locale" content="{{ app()->getLocale() === 'ar' ? 'ar_MA' : (app()->getLocale() === 'fr' ? 'fr_FR' : 'en_US') }}" />
     <meta property="og:image" content="{{ asset('vendor/simo-services/images/hero.jpg?v=20261223b') }}" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -23,6 +23,7 @@
     <meta name="twitter:description" content="{{ $pageDescription }}" />
     <link rel="alternate" hreflang="fr" href="{{ route('simo.quartiers.show', ['slug' => $slug]) }}?locale=fr" />
     <link rel="alternate" hreflang="ar" href="{{ route('simo.quartiers.show', ['slug' => $slug]) }}?locale=ar" />
+    <link rel="alternate" hreflang="x-default" href="{{ route('simo.quartiers.show', ['slug' => $slug]) }}?locale=ar" />
     <link rel="alternate" hreflang="en" href="{{ route('simo.quartiers.show', ['slug' => $slug]) }}?locale=en" />
     <script type="application/ld+json">
         {!! json_encode([

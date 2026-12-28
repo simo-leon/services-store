@@ -22,12 +22,12 @@
 @push('meta')
     <meta name="title" content="@lang('simo-services::app.shop.seo.service.title', ['name' => $service->nameFor(), 'price' => $service->price_from])" />
     <meta name="description" content="@lang('simo-services::app.shop.seo.service.description', ['name' => $service->nameFor(), 'description' => $service->descriptionFor()])" />
-    <link rel="canonical" href="{{ url()->full() }}" />
+    <link rel="canonical" href="{{ route('simo.services.show', ['slug' => $service->slug]) }}?locale={{ app()->getLocale() }}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Squidlux" />
     <meta property="og:title" content="@lang('simo-services::app.shop.seo.service.title', ['name' => $service->nameFor(), 'price' => $service->price_from])" />
     <meta property="og:description" content="@lang('simo-services::app.shop.seo.service.description', ['name' => $service->nameFor(), 'description' => $service->descriptionFor()])" />
-    <meta property="og:url" content="{{ url()->full() }}" />
+    <meta property="og:url" content="{{ route('simo.services.show', ['slug' => $service->slug]) }}?locale={{ app()->getLocale() }}" />
     <meta property="og:locale" content="{{ app()->getLocale() === 'ar' ? 'ar_MA' : (app()->getLocale() === 'fr' ? 'fr_FR' : 'en_US') }}" />
     <meta property="og:image" content="{{ $service->imageUrl() }}" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -36,6 +36,7 @@
     <meta name="twitter:image" content="{{ $service->imageUrl() }}" />
     <link rel="alternate" hreflang="fr" href="{{ route('simo.services.show', ['slug' => $service->slug]) }}?locale=fr" />
     <link rel="alternate" hreflang="ar" href="{{ route('simo.services.show', ['slug' => $service->slug]) }}?locale=ar" />
+    <link rel="alternate" hreflang="x-default" href="{{ route('simo.services.show', ['slug' => $service->slug]) }}?locale=ar" />
     <link rel="alternate" hreflang="en" href="{{ route('simo.services.show', ['slug' => $service->slug]) }}?locale=en" />
 
     <script type="application/ld+json">

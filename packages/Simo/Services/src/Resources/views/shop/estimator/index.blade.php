@@ -10,6 +10,22 @@
 @push('meta')
     <meta name="title" content="@lang('simo-services::app.shop.estimator.seo-title')" />
     <meta name="description" content="@lang('simo-services::app.shop.estimator.seo-description')" />
+    <link rel="canonical" href="{{ route('simo.estimator.index') }}?locale={{ app()->getLocale() }}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Squidlux" />
+    <meta property="og:title" content="@lang('simo-services::app.shop.estimator.seo-title')" />
+    <meta property="og:description" content="@lang('simo-services::app.shop.estimator.seo-description')" />
+    <meta property="og:url" content="{{ route('simo.estimator.index') }}?locale={{ app()->getLocale() }}" />
+    <meta property="og:locale" content="{{ app()->getLocale() === 'ar' ? 'ar_MA' : (app()->getLocale() === 'fr' ? 'fr_FR' : 'en_US') }}" />
+    <meta property="og:image" content="{{ asset('vendor/simo-services/images/hero.jpg?v=20261223b') }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@lang('simo-services::app.shop.estimator.seo-title')" />
+    <meta name="twitter:description" content="@lang('simo-services::app.shop.estimator.seo-description')" />
+    <meta name="twitter:image" content="{{ asset('vendor/simo-services/images/hero.jpg?v=20261223b') }}" />
+    <link rel="alternate" hreflang="fr" href="{{ route('simo.estimator.index') }}?locale=fr" />
+    <link rel="alternate" hreflang="ar" href="{{ route('simo.estimator.index') }}?locale=ar" />
+    <link rel="alternate" hreflang="x-default" href="{{ route('simo.estimator.index') }}?locale=ar" />
+    <link rel="alternate" hreflang="en" href="{{ route('simo.estimator.index') }}?locale=en" />
 @endPush
 
 <x-shop::layouts :has-feature="false">
