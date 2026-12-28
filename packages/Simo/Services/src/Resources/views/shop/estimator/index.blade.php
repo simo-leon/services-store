@@ -134,7 +134,7 @@
                     salon: @json(trans('simo-services::app.shop.estimator.types.salon')),
                 };
                 const travelTemplate = @json(trans('simo-services::app.shop.estimator.travel-included'));
-                const freeTravelLabel = @json(trans('simo-services::app.shop.cities.free-travel'));
+                const freeTravelLabel = @json(trans('simo-services::app.shop.cities.travel_free'));
                 const bookBaseUrl = @json(route('simo.reservations.create'));
 
                 function formatMoney(val) {
